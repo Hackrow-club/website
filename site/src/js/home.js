@@ -1,0 +1,129 @@
+// Home page: hero intro, then the scroll story. One fixed canvas holds the 3D H;
+// each section writes to the same `h` state and the canvas just draws it.
+import gsap from 'gsap';
+import { reduced } from './site.js';
+import { initHero } from './hero.js';
+import '../styles/home.css';
+
+const root = document.documentElement;
+const canvas = document.getElementById('gl');
+
+// op opacity, sc scale, rx/ry rotation, px/py offset (screens). See h3d.js.
+const h = { op: 0, sc: 1.1, rx: 0.1, ry: -0.5, px: 0, py: 0 };
+
+initHero({ reduced });
+
+/* ---------- 3D: load after first paint, fall back to a still ---------- */
+
+function wantsStill() {
+  const weakPhone = matchMedia('(max-width: 700px)').matches && (navigator.hardwareConcurrency || 8) <= 4;
+  return reduced || weakPhone;
+}
+
+async function start3D() {
+  if (wantsStill()) return root.classList.add('no-3d');
+  try {
+    const { createH, webglAvailable } = await import('./h3d.js');
+    if (!webglAvailable()) return root.classList.add('no-3d');
+    createH(canvas, h);
+  } catch (err) {
+    console.warn('3D H not started:', err);
+    root.classList.add('no-3d');
+  }
+}
+if (reduced) root.classList.add('no-3d');
+else requestAnimationFrame(() => setTimeout(start3D, 0));
+
+/* ---------- Scroll story (skipped entirely for reduced motion) ---------- */
+
+if (!reduced) {
+  const mm = gsap.matchMedia();
+  mm.add({ wide: '(min-width: 701px)', narrow: '(max-width: 700px)' }, (ctx) => {
+    const narrow = ctx.conditions.narrow;
+
+    // 6.1 The logo and buttons fade up and out; the H takes the centre.
+    gsap
+      .timeline({ scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } })
+      .to('.hero .stage, .hero .cue', { opacity: 0, y: -48, ease: 'none' }, 0)
+      .fromTo(h, { op: 0, sc: 1.1, rx: 0.1, ry: -0.5 }, { op: 1, sc: 1.1, rx: 0.12, ry: -0.2, ease: 'none', immediateRender: false }, 0);
+
+    // 6.2 Statements, one at a time, on ink. The H sits small behind them.
+    const lines = gsap.utils.toArray('.st-line');
+    const statements = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: {
+        trigger: '.statements-stage',
+        start: 'top top',
+        end: narrow ? '+=200%' : '+=300%',
+        pin: true,
+        scrub: 0.6,
+      },
+    });
+    statements.to(h, { op: 0.24, sc: 0.5, rx: 0.1, ry: -0.2, duration: 0.06, immediateRender: false }, 0);
+    lines.forEach((line, i) => {
+      const t = i * 0.3;
+      statements.fromTo(line, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.07, ease: 'power2.out' }, t + 0.02);
+      if (i < lines.length - 1) statements.to(line, { opacity: 0.2, duration: 0.06 }, t + 0.28);
+    });
+    // after the last one: it goes, and the ink fades to paper in place
+    statements
+      .to(lines[lines.length - 1], { opacity: 0, duration: 0.05 }, 0.86)
+      .to('.statements-bg', { opacity: 0, duration: 0.12 }, 0.88);
+
+    // 6.3 What HackRow is. The H turns about 120 degrees per beat and tilts a little.
+    const beats = gsap.utils.toArray('.beat');
+    const showBeat = (index) =>
+      beats.forEach((el, i) =>
+        gsap.to(el, {
+          opacity: i === index ? 1 : 0,
+          y: i === index ? 0 : 12,
+          duration: i === index ? 0.45 : 0.3,
+          ease: 'power2.out',
+          overwrite: true,
+        })
+      );
+    let current = -2;
+    const what = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: {
+        trigger: '.what-stage',
+        start: 'top top',
+        end: narrow ? '+=300%' : '+=400%',
+        pin: true,
+        scrub: 0.8,
+        onUpdate: ({ progress: p }) => {
+          const index = p < 0.04 ? -1 : p < 0.28 ? 0 : p < 0.52 ? 1 : p < 0.76 ? 2 : -1;
+          if (index !== current) {
+            current = index;
+            showBeat(index);
+          }
+        },
+      },
+    });
+    const big = narrow ? 1.2 : 1.5;
+    what
+      .to(h, { op: 1, sc: big, duration: 0.08, immediateRender: false }, 0)
+      .to(h, { ry: -0.2 + Math.PI * 2, duration: 0.7 }, 0.04) // three beats, 120 degrees each
+      .to(h, { rx: 0.21, duration: 0.1, ease: 'power1.inOut' }, 0.04)
+      .to(h, { rx: -0.21, duration: 0.24, ease: 'power1.inOut' }, 0.14)
+      .to(h, { rx: 0.21, duration: 0.24, ease: 'power1.inOut' }, 0.38)
+      .to(h, { rx: 0, duration: 0.12, ease: 'power1.inOut' }, 0.62)
+      // last beat: a giant word, the H passes in front of it, then shrinks toward the event card
+      .to('.giant-word', { opacity: 1, duration: 0.04 }, 0.74)
+      .to(h, { px: narrow ? -0.18 : -0.22, duration: 0.04 }, 0.74)
+      .to(h, { px: narrow ? 0.18 : 0.22, duration: 0.1 }, 0.78)
+      .to(h, { px: 0, py: 0.55, sc: 0.15, op: 0, duration: 0.12, ease: 'power2.in' }, 0.88)
+      .to('.giant-word', { opacity: 0, duration: 0.04 }, 0.96);
+
+    // 6.4 The event card grows until it fills the screen.
+    gsap.fromTo(
+      '.event-card-wrap',
+      { scale: 0.62 },
+      {
+        scale: 1,
+        ease: 'none',
+        scrollTrigger: { trigger: '.event-stage', start: 'top top', end: '+=100%', pin: true, scrub: 0.6 },
+      }
+    );
+  });
+}

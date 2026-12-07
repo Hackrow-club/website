@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HackRow hero preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400..600&family=Tektur:wght@700..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, built, confident. A club for people who make things.
+   IDEA: a technical drawing on paper that turns into the real thing.
+   PICTURE: the HackRow H, drawn, then solid, then 3D.
+   COLOUR and TYPE: HackRow kit only. Paper, ink, green, mint, one amber. Tektur + Onest.
+   LAYOUT: hairline grid frame, slim header, centred hero, sticky 3D stage below. */
+:root{--paper:#FBFBF7;--ink:#11261E;--green:#13805A;--mint:#DDF1E6;--amber:#F2B33D;--muted:#3A4A43;--line:rgba(17,38,30,.12)}
+html[data-mode=dark]{--paper:#11261E;--ink:#FBFBF7;--muted:#C9D6CF;--line:rgba(251,251,247,.14);--mint:#1B3A2E}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip;transition:background .25s ease-out,color .25s ease-out}
+.frame{position:fixed;inset:0;pointer-events:none;z-index:1;
+  background-image:linear-gradient(var(--line),var(--line)),linear-gradient(var(--line),var(--line)),linear-gradient(var(--line),var(--line));
+  background-size:1px 100%,1px 100%,100% 1px;background-repeat:no-repeat;background-position:48px 0,calc(100% - 48px) 0,0 56px}
+header{position:fixed;top:0;left:0;right:0;height:56px;display:flex;align-items:center;gap:24px;padding:0 24px 0 72px;z-index:5;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(6px)}
+header .logo{height:20px;opacity:0}
+header nav{display:flex;gap:24px;margin-left:auto;font-size:14px}
+header nav a{color:var(--ink);text-decoration:none}
+.inv{display:flex;align-items:center;gap:8px;font-size:14px;background:none;border:0;color:var(--ink);font:inherit;cursor:pointer;padding:8px}
+.inv i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ink);background:var(--paper)}
+html[data-mode=dark] .inv i{background:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;font:600 15px Onest,sans-serif;text-decoration:none;border:0;cursor:pointer;
+  clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);transition:transform .1s ease-out}
+.btn:active{transform:scale(.97)}
+.btn.g{background:var(--green);color:#fff}
+.btn.o{background:var(--ink);color:var(--paper)}
+.btn:focus-visible,.inv:focus-visible,.ctl button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.rail{position:fixed;left:0;top:56px;bottom:0;width:48px;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:16px 0 24px;font-size:12px;color:var(--muted)}
+.rail span{writing-mode:vertical-rl;transform:rotate(180deg)}
+.rail b{width:16px;height:2px;background:var(--ink);box-shadow:0 5px 0 var(--ink)}
+.hero{position:relative;height:100svh;min-height:560px;display:grid;place-items:center;overflow:hidden}
+.stage{position:relative;width:min(820px,78vw);margin-top:-24px}
+#logo{width:100%;height:auto;overflow:visible;display:block}
+#logo .guide{stroke:var(--ink);stroke-width:1;stroke-dasharray:3 4;opacity:0;vector-effect:non-scaling-stroke}
+#logo .out{fill:none;stroke:var(--ink);stroke-width:1.5;vector-effect:non-scaling-stroke}
+#logo .hd{fill:var(--paper);stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke;opacity:0}
+#logo .fillg{fill:var(--green);opacity:0}
+#logo .bar{fill:var(--amber)}
+#ackrow use[fill="#11261E"]{fill:var(--ink)}
+.under{text-align:center;margin-top:40px;opacity:0}
+.under p{margin:0 0 24px;font-size:18px;color:var(--muted)}
+.under .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+#marks{position:absolute;inset:0;opacity:0}
+#marks svg{position:absolute}
+.cue{position:absolute;bottom:72px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--muted);opacity:0}
+.spin{position:relative;height:300vh}
+.sticky{position:sticky;top:0;height:100svh;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%}
+.beat{position:absolute;top:42%;width:min(300px,32vw);opacity:0}
+.beat h2{font:800 clamp(26px,3vw,40px)/1.1 Tektur,sans-serif;letter-spacing:-.01em;margin:0 0 12px}
+.beat p{margin:0;color:var(--muted)}
+.beat.l{left:max(9vw,72px)}.beat.r{right:max(7vw,24px)}
+.end{height:60vh;display:grid;place-items:center;color:var(--muted);font-size:14px}
+.ctl{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:9;display:flex;gap:4px;align-items:center;background:var(--ink);color:var(--paper);padding:6px;font-size:13px;
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.ctl span{padding:0 10px;opacity:.75}
+.ctl button{height:36px;padding:0 14px;border:0;background:transparent;color:var(--paper);font:600 13px Onest,sans-serif;cursor:pointer;white-space:nowrap}
+.ctl button[aria-pressed=true]{background:var(--green)}
+.note{position:fixed;top:68px;right:24px;z-index:6;max-width:300px;font-size:13px;color:var(--muted);text-align:right}
+@media(max-width:700px){
+  header{padding:0 12px 0 16px;gap:12px}header nav a{display:none}.inv{font-size:0;gap:0}.rail{display:none}
+  .frame{background-position:-10px 0,calc(100% + 10px) 0,0 56px}
+  .stage{width:88vw}.note{display:none}
+  .beat{width:auto;left:24px!important;right:24px!important;top:auto;bottom:96px}
+  .ctl span{display:none}
+}
+</style>
+</head>
+<body>
+<div class="frame"></div>
+<header>
+  <svg class="logo" id="hlogo" viewBox="0 0 717.19 100" aria-label="HackRow"></svg>
+  <nav><a href="#">About</a><a href="#">Team</a><a href="#">Sponsors</a></nav>
+  <button class="inv" id="inv" type="button" aria-pressed="false"><i></i>Invert colours</button>
+  <a class="btn g" href="#">Register</a>
+</header>
+<div class="rail" aria-hidden="true"><b></b><span>Contents</span></div>
+<p class="note" id="note">Preview of the hero intro. Words in [brackets] are placeholders.</p>
+
+<section class="hero" aria-label="Hero">
+  <div id="marks" aria-hidden="true"></div>
+  <div class="stage" id="stage">
+    <svg id="logo" viewBox="0 0 717.19 100" role="img" aria-label="HackRow">
+      <g id="guides"></g>
+      <g id="hg">
+        <polygon class="fillg" id="pL" points="0,0 36,0 46,10 46,90 36,100 0,100 0,78 20,78 20,22 0,22"/>
+        <polygon class="fillg" id="pR" points="118,0 82,0 72,10 72,90 82,100 118,100 118,78 98,78 98,22 118,22"/>
+        <polygon class="out" id="oL" points="0,0 36,0 46,10 46,90 36,100 0,100 0,78 20,78 20,22 0,22"/>
+        <polygon class="out" id="oR" points="118,0 82,0 72,10 72,90 82,100 118,100 118,78 98,78 98,22 118,22"/>
+        <rect class="bar" id="bar" x="46" y="39" width="26" height="22"/>
+        <g id="handles"></g>
+      </g>
+      <g id="ackrow"><g transform="translate(131 0) scale(0.952381) translate(-46.25 -67.5)">
+<defs>
+<clipPath id="clip_1">
+<path transform="matrix(.24,0,0,.24,0,0)" d="M0 0H4375V1250H0Z" clip-rule="evenodd"/>
+</clipPath>
+<g id="font_2_2">
+<path transform="matrix(.001,0,0,-.001,0,0)" d="M8 0 152.40625-700H505.59376L650 0H443.59376L420-140H238L214.40625 0H8ZM259.59376-275.59376H398.40626L351.79689-548.40628H306.20314L259.59376-275.59376Z"/>
+</g>
+<g id="font_2_5">
+<path transform="matrix(.001,0,0,-.001,0,0)" d="M40-136V-564L176-700H522V-523.59378H242V-176.40625H532V0H176L40-136Z"/>
+</g>
+<g id="font_2_13">
+<path transform="matrix(.001,0,0,-.001,0,0)" d="M44 0V-700H238V-439H315.79689L433.40626-700H645.7969L483.79689-370 660.7969 0H445.59376L322.59376-271H238V0H44Z"/>
+</g>
+<g id="font_2_20">
+<path transform="matrix(.001,0,0,-.001,0,0)" d="M238-336H428V-548H238V-336ZM622-564V-326.40626L536.59378-241 657 0H439.20314L358.20314-184H238V0H44V-700H486L622-564Z"/>
+</g>
+<g id="font_2_17">
+<path transform="matrix(.001,0,0,-.001,0,0)" d="M40-136V-564L176-700H504L640-564V-136L504 0H176L40-136ZM242-532V-168H438V-532H242Z"/>
+</g>
+<g id="font_2_25">
+<path transform="matrix(.001,0,0,-.001,0,0)" d="M116 0 4-700H213.79688L277.20314-208H298L364-590H488L554-208H574.7969L638.2031-700H848L736 0H485.79689L426-335.20314 366.20314 0H116Z"/>
+</g>
+</defs>
+<g clip-path="url(#clip_1)">
+<use data-text="A" xlink:href="#font_2_2" transform="matrix(150,0,0,-150,45,172.5)" fill="#11261E"/>
+<use data-text="C" xlink:href="#font_2_5" transform="matrix(150,0,0,-150,144.9,172.5)" fill="#11261E"/>
+<use data-text="K" xlink:href="#font_2_13" transform="matrix(150,0,0,-150,230.09999,172.5)" fill="#11261E"/>
+<use data-text="R" xlink:href="#font_2_20" transform="matrix(150,0,0,-150,330.90235,172.5)" fill="#13805A"/>
+<use data-text="O" xlink:href="#font_2_17" transform="matrix(150,0,0,-150,431.10234,172.5)" fill="#13805A"/>
+<use data-text="W" xlink:href="#font_2_25" transform="matrix(150,0,0,-150,534.6023,172.5)" fill="#13805A"/>
+</g>
+</g></g>
+    </svg>
+    <div class="under" id="under">
+      <p>[One line on what HackRow is]</p>
+      <div class="row"><a class="btn g" href="#">Register</a><a class="btn o" href="#">Sponsor us</a></div>
+    </div>
+  </div>
+  <div class="cue" id="cue">Scroll to see the 3D H</div>
+</section>
+
+<section class="spin" id="spin" aria-label="The H turning">
+  <div class="sticky">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="beat l" id="b0"><h2>[What HackRow runs]</h2><p>[Two short lines from the Content team.]</p></div>
+    <div class="beat r" id="b1"><h2>[Who it is for]</h2><p>[Two short lines from the Content team.]</p></div>
+    <div class="beat l" id="b2"><h2>[How to take part]</h2><p>[Two short lines from the Content team.]</p></div>
+  </div>
+</section>
+<div class="end">End of preview. The rest of the page is in DESIGN-FLOW.md.</div>
+
+<div class="ctl" role="group" aria-label="Preview controls">
+  <span>Preview</span>
+  <button type="button" id="tC" aria-pressed="true">A + B</button>
+  <button type="button" id="tA" aria-pressed="false">Hero A</button>
+  <button type="button" id="tB" aria-pressed="false">Hero B</button>
+  <button type="button" id="rp">Replay</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+gsap.registerPlugin(ScrollTrigger);
+
+// header logo = copy of the full logo
+$('hlogo').innerHTML=$('hg').outerHTML.replace(/id="[^"]+"/g,'').replace(/class="out"/g,'style="display:none"').replace(/class="fillg"/g,'fill="#13805A"').replace('class="bar"','fill="#F2B33D"')+$('ackrow').outerHTML.replace(/id="[^"]+"/g,'');
+
+// construction guides and handles for the H
+const G=$('guides'),Hd=$('handles');
+[0,22,39,61,78,100].forEach(y=>{const l=document.createElementNS(NS,'line');l.setAttribute('x1',-300);l.setAttribute('x2',420);l.setAttribute('y1',y);l.setAttribute('y2',y);l.setAttribute('class','guide');G.appendChild(l)});
+[0,20,46,72,98,118].forEach(x=>{const l=document.createElementNS(NS,'line');l.setAttribute('y1',-60);l.setAttribute('y2',160);l.setAttribute('x1',x);l.setAttribute('x2',x);l.setAttribute('class','guide');G.appendChild(l)});
+const pts=$('oL').getAttribute('points')+' '+$('oR').getAttribute('points');
+pts.trim().split(/\s+/).forEach(p=>{const[x,y]=p.split(',').map(Number);const r=document.createElementNS(NS,'rect');r.setAttribute('x',x-1.6);r.setAttribute('y',y-1.6);r.setAttribute('width',3.2);r.setAttribute('height',3.2);r.setAttribute('class','hd');Hd.appendChild(r)});
+[$('oL'),$('oR')].forEach(o=>{const L=o.getTotalLength();o.style.strokeDasharray=L;o.style.strokeDashoffset=L});
+
+// H-centred offset: shift the logo so the H sits in the middle
+const shiftX=()=>{const w=$('logo').getBoundingClientRect().width;return w*(717.19/2-59)/717.19};
+
+// Hero B: rows of small H marks
+const markSVG='<svg viewBox="0 0 118 100" width="W" height="H"><polygon points="0,0 36,0 46,10 46,90 36,100 0,100 0,78 20,78 20,22 0,22" fill="C"/><polygon points="118,0 82,0 72,10 72,90 82,100 118,100 118,78 98,78 98,22 118,22" fill="C"/><rect x="46" y="39" width="26" height="22" fill="C"/></svg>';
+let row=[],centre=null;
+function buildMarks(){
+  const M=$('marks');M.innerHTML='';row=[];
+  const W=innerWidth<700?22:28,Hh=Math.round(W*100/118),gx=W*1.7,gy=Hh*2.1;
+  const cols=Math.ceil(innerWidth/gx)+1,rows=Math.ceil(innerHeight/gy)+1;
+  const r0=$('stage').getBoundingClientRect(),hero=document.querySelector('.hero').getBoundingClientRect();
+  const lr=$('logo').getBoundingClientRect();
+  const midRow=Math.round((lr.top+lr.height/2-hero.top-Hh/2)/gy);
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+    const d=document.createElement('div');d.style.position='absolute';
+    const off=(j%2)*gx/2;d.style.left=(i*gx+off-gx/2)+'px';d.style.top=(j*gy)+'px';
+    d.innerHTML=markSVG.replace('W',W).replace('H',Hh).replaceAll('C','var(--mint)');
+    d.dataset.r=j;d.dataset.c=i;M.appendChild(d);if(j===midRow){row.push(d);const L=document.createElement('div');L.className='lit';L.style.cssText='position:absolute;left:0;top:0;opacity:0';L.innerHTML=markSVG.replace('W',W).replace('H',Hh).replace('C','#13805A').replace('C','#13805A').replace('C','#F2B33D');d.appendChild(L)}
+  }
+  const mid=innerWidth/2;centre=row.reduce((a,b)=>Math.abs(b.offsetLeft+W/2-mid)<Math.abs(a.offsetLeft+W/2-mid)?b:a,row[0]);
+  return {W,Hh};
+}
+
+let tl;
+function reset(){
+  if(tl)tl.kill();
+  gsap.set(['#under','#cue','.guide','.hd','#hlogo'],{opacity:0});
+  gsap.set('.fillg',{opacity:0});gsap.set('.out',{opacity:1});
+  [$('oL'),$('oR')].forEach(o=>o.style.strokeDashoffset=o.getTotalLength());
+  gsap.set('#bar',{attr:{x:46,width:26},opacity:0});
+  gsap.set('#ackrow',{opacity:0,x:-40});
+  gsap.set('#logo',{x:shiftX(),scale:1,transformOrigin:'50% 50%'});
+  gsap.set('#stage',{x:0,y:0,scale:1});
+  gsap.set('#marks',{opacity:0});
+}
+function finish(){
+  gsap.set('.fillg',{opacity:1});gsap.set('.out,.guide,.hd',{opacity:0});
+  gsap.set('#bar',{opacity:1});gsap.set('#ackrow',{opacity:1,x:0});gsap.set('#logo',{x:0});
+  gsap.set(['#under','#cue','#hlogo'],{opacity:1});
+}
+function logoOut(t){ // shared ending: ACKROW slides out, logo re-centres, buttons in
+  t.to('#logo',{x:0,duration:.7,ease:'power3.inOut'},'out')
+   .to('#ackrow',{opacity:1,x:0,duration:.6,ease:'power3.out'},'out+=.15')
+   .to('#under',{opacity:1,y:0,duration:.4,ease:'power2.out'},'out+=.55')
+   .fromTo('#under .btn',{opacity:0,y:16},{opacity:1,y:0,duration:.4,stagger:.06,ease:'power2.out'},'out+=.6')
+   .to(['#cue','#hlogo'],{opacity:1,duration:.4},'out+=.9');
+}
+function playA(){
+  reset();$('note').textContent='Hero A: drawn, then built. Words in [brackets] are placeholders.';
+  if(reduce){finish();return}
+  tl=gsap.timeline({delay:.3});
+  tl.to('.guide',{opacity:.35,duration:.4,stagger:.02,ease:'power2.out'})
+    .to(['#oL','#oR'],{strokeDashoffset:0,duration:.9,ease:'power2.out'},'<.1')
+    .to('.hd',{opacity:1,duration:.2,stagger:.012},'<.3')
+    .addLabel('streak')
+    .fromTo('#bar',{attr:{x:-700,width:600},opacity:1},{attr:{x:46,width:26},duration:.6,ease:'expo.out',immediateRender:false},'streak')
+    .to('.fillg',{opacity:1,duration:.5,ease:'power3.out'},'streak+=.45')
+    .to(['.out','.hd'],{opacity:0,duration:.4},'streak+=.55')
+    .to('.guide',{opacity:0,duration:.5},'streak+=.6')
+    .fromTo('#hg',{scale:1,svgOrigin:'59 50'},{scale:1.04,duration:.18,yoyo:true,repeat:1,ease:'power2.out'},'streak+=.5')
+    .addLabel('out','+=.15');
+  logoOut(tl);
+}
+function playB(){
+  reset();$('note').textContent='Hero B: the row lights up. Words in [brackets] are placeholders.';
+  const {W}=buildMarks();
+  if(reduce){finish();gsap.set('#marks',{opacity:.6});return}
+  // put the logo H on top of the centre mark, small
+  gsap.set(['.out'],{opacity:0});gsap.set('.fillg',{opacity:0});
+  const lr=$('logo').getBoundingClientRect(),hW=lr.width*118/717.19;
+  const s=W/hW;const cr=centre.getBoundingClientRect();
+  const st=$('stage').getBoundingClientRect().top;
+  const dx=(cr.left+cr.width/2)-(lr.left+lr.width/2),dy=(cr.top+cr.height/2)-(st+s*lr.height/2);
+  gsap.set('#stage',{x:dx,y:dy,scale:s,transformOrigin:'50% 0%'});
+  const marks=[...document.querySelectorAll('#marks>div')];
+  tl=window.heroTL=gsap.timeline({delay:.2});
+  tl.to('#marks',{opacity:1,duration:.3})
+    .fromTo(marks,{opacity:0},{opacity:1,duration:.4,stagger:{amount:.5,from:'center'},ease:'power2.out'},'<');
+  const lit=row.filter(d=>d.offsetLeft<=centre.offsetLeft).slice(-12);
+  tl.addLabel('run','-=.1');
+  lit.forEach((d,i)=>{const t='run+='+(i*0.045);
+    tl.to(d.querySelector('.lit'),{opacity:1,duration:.08},t).to(d.querySelector('.lit'),{opacity:0,duration:.35},t+'+=.12');});
+  const tLit='run+='+(lit.length*0.045);
+  tl.to(centre.querySelector('.lit'),{opacity:1,duration:.15},tLit)
+    .set('.fillg',{opacity:1},tLit+'+=.2').set('#bar',{opacity:1},tLit+'+=.2').set(centre,{opacity:0},tLit+'+=.2')
+    .to('#stage',{y:'-=14',duration:.2,ease:'power2.out'},tLit+'+=.25')
+    .to('#stage',{x:0,y:0,scale:1,duration:.9,ease:'power3.inOut'},tLit+'+=.45')
+    .to(marks.filter(m=>m!==centre),{opacity:.35,duration:.6},tLit+'+=.25')
+    .addLabel('out',tLit+'+=1.25');
+  logoOut(tl);
+}
+function playC(){
+  reset();$('note').textContent='Hero A + B: the row lights up, then the H is drawn and built. Words in [brackets] are placeholders.';
+  buildMarks();gsap.set('.out',{opacity:0});
+  if(reduce){finish();gsap.set('#marks',{opacity:.35});return}
+  const marks=[...document.querySelectorAll('#marks>div')];
+  tl=window.heroTL=gsap.timeline({delay:.2});
+  tl.to('#marks',{opacity:1,duration:.3})
+    .fromTo(marks,{opacity:0},{opacity:1,duration:.4,stagger:{amount:.5,from:'center'},ease:'power2.out'},'<');
+  const lit=row.filter(d=>d.offsetLeft<=centre.offsetLeft).slice(-12);
+  tl.addLabel('run','-=.1');
+  lit.forEach((d,i)=>{const t='run+='+(i*0.07);
+    tl.to(d.querySelector('.lit'),{opacity:1,duration:.08},t).to(d.querySelector('.lit'),{opacity:0,duration:.35},t+'+=.12');});
+  const tLit='run+='+(lit.length*0.07);
+  tl.to(centre.querySelector('.lit'),{opacity:1,duration:.15},tLit)
+    .to(centre,{scale:1.5,opacity:0,duration:.4,ease:'power2.out'},tLit+'+=.45')
+    .to(marks.filter(m=>m!==centre),{opacity:.35,duration:.6},tLit+'+=.45')
+    .addLabel('draw',tLit+'+=.55')
+    .set('.out',{opacity:1},'draw')
+    .to('.guide',{opacity:.35,duration:.4,stagger:.02,ease:'power2.out'},'draw')
+    .to(['#oL','#oR'],{strokeDashoffset:0,duration:.9,ease:'power2.out'},'draw+=.1')
+    .to('.hd',{opacity:1,duration:.2,stagger:.012},'draw+=.4')
+    .addLabel('streak','draw+=1.1')
+    .fromTo('#bar',{attr:{x:-700,width:600},opacity:1},{attr:{x:46,width:26},duration:.6,ease:'expo.out',immediateRender:false},'streak')
+    .to('.fillg',{opacity:1,duration:.5,ease:'power3.out'},'streak+=.45')
+    .to(['.out','.hd'],{opacity:0,duration:.4},'streak+=.55')
+    .to('.guide',{opacity:0,duration:.5},'streak+=.6')
+    .fromTo('#hg',{scale:1,svgOrigin:'59 50'},{scale:1.04,duration:.18,yoyo:true,repeat:1,ease:'power2.out'},'streak+=.5')
+    .addLabel('out','streak+=.95');
+  logoOut(tl);
+}
+let mode='C';
+const setMode=m=>{mode=m;['A','B','C'].forEach(k=>$('t'+k).setAttribute('aria-pressed',m===k));scrollTo(0,0);({A:playA,B:playB,C:playC})[m]()};
+$('tA').onclick=()=>setMode('A');$('tC').onclick=()=>setMode('C');$('tB').onclick=()=>setMode('B');$('rp').onclick=()=>setMode(mode);
+$('inv').onclick=()=>{const d=document.documentElement,on=d.dataset.mode!=='dark';d.dataset.mode=on?'dark':'';$('inv').setAttribute('aria-pressed',on);paint()};
+addEventListener('resize',()=>{clearTimeout(window._r);window._r=setTimeout(()=>setMode(mode),200)});
+
+// 3D H: two brackets and the bar, extruded
+const cv=$('gl');let R,scene,cam,H3,mats;
+try{
+  R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,1.5));
+  scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(30,1,1,2000);cam.position.set(0,0,520);
+  const shp=p=>{const a=p.split(' ').map(s=>s.split(',').map(Number));const s=new THREE.Shape();a.forEach(([x,y],i)=>i?s.lineTo(x-59,50-y):s.moveTo(x-59,50-y));return s};
+  const ex={depth:24,bevelEnabled:true,bevelThickness:2,bevelSize:1.5,bevelSegments:2};
+  mats={g:new THREE.MeshStandardMaterial({color:0x13805A,roughness:.6,metalness:0}),a:new THREE.MeshStandardMaterial({color:0xF2B33D,roughness:.55,metalness:0})};
+  H3=new THREE.Group();
+  [$('pL'),$('pR')].forEach(p=>{const m=new THREE.Mesh(new THREE.ExtrudeGeometry(shp(p.getAttribute('points')),ex),mats.g);m.position.z=-12;H3.add(m)});
+  const bs=new THREE.Shape();bs.moveTo(-13,11);bs.lineTo(13,11);bs.lineTo(13,-11);bs.lineTo(-13,-11);
+  const bar=new THREE.Mesh(new THREE.ExtrudeGeometry(bs,{...ex,depth:18}),mats.a);bar.position.z=-9;H3.add(bar);
+  scene.add(H3);
+  scene.add(new THREE.HemisphereLight(0xffffff,0xdde8e0,.5));
+  const k=new THREE.DirectionalLight(0xffffff,.65);k.position.set(200,260,400);scene.add(k);
+  const f=new THREE.DirectionalLight(0xffffff,.3);f.position.set(-300,-100,200);scene.add(f);
+}catch(e){cv.replaceWith(Object.assign(document.createElement('p'),{textContent:'3D not available on this device; the site would show a still image here.',style:'position:absolute;top:45%;width:100%;text-align:center'}))}
+let prog=0,vis=false;
+function paint(){if(!R)return;const w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*R.getPixelRatio())){R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  const small=w<700;H3.scale.setScalar(small?0.75:1.15);H3.position.y=small?60:0;
+  H3.rotation.y=-0.5+prog*Math.PI*2*0.9;H3.rotation.x=0.18*Math.sin(prog*Math.PI*3)+0.08;R.render(scene,cam)}
+ScrollTrigger.create({trigger:'#spin',start:'top top',end:'bottom bottom',scrub:reduce?false:0.8,
+  onUpdate:s=>{prog=reduce?0:s.progress;const b=Math.min(2,Math.floor(s.progress*3));['b0','b1','b2'].forEach((id,i)=>gsap.to('#'+id,{opacity:i===b?1:0,y:i===b?0:12,duration:i===b?.45:.3,ease:'power2.out',overwrite:true}));paint()},
+  onToggle:s=>{vis=s.isActive}});
+new ResizeObserver(paint).observe(cv);
+setMode('C');paint();
+}
+</script>
+</body>
+</html>

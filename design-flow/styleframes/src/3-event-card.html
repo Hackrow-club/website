@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Onest:wght@400..600&family=Tektur:wght@700..800&display=swap" rel="stylesheet"><link rel="stylesheet" href="sf.css"><title>Styleframe: event card</title><style>
+.page{height:900px}
+.card{position:absolute;left:96px;right:96px;top:104px;bottom:72px;background:var(--mint);padding:64px;overflow:hidden}
+.info{display:flex;flex-direction:column;gap:24px;position:relative;z-index:2;height:100%;max-width:520px}
+.tag{font:700 14px Tektur,sans-serif;letter-spacing:.05em;color:var(--green)}
+.info h2{font-size:64px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:12px 24px;margin:8px 0 0;font-size:16px}
+dt{color:var(--muted)}dd{margin:0;font-weight:600}
+.info .btn{align-self:flex-start;margin-top:auto}
+.date{position:absolute;right:64px;bottom:40px;font:800 200px/0.9 Tektur,sans-serif;letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
+.date span{position:absolute;inset:0;color:transparent;-webkit-text-stroke:1.5px var(--green)}
+.date .o1{transform:translate(-24px,-64px)}.date .o2{transform:translate(-48px,-128px);opacity:.5}
+.sticker{position:absolute;right:56px;top:72px;width:136px;height:136px;border-radius:50%;background:var(--amber);display:grid;place-items:center;transform:rotate(-12deg);z-index:3;
+  font:800 22px Tektur,sans-serif;color:var(--ink)}
+.sticker::after{content:"";position:absolute;inset:8px;border-radius:50%;border:1.5px dashed var(--ink);opacity:.5}
+.note{position:absolute;left:96px;bottom:32px;font-size:13px;color:var(--muted)}
+</style></head><body><div class="page"><div class="frame"></div><header><img src="../../../../brand/kit/01-logo/hackrow-logo.svg" alt="HackRow"><nav><a href="#">About</a><a href="#">Team</a><a href="#">Sponsors</a></nav><div class="inv"><i></i><span>Invert colours</span></div><a class="btn g" href="#">Register</a></header><div class="rail"><b></b><span>Contents</span></div>
+<div class="card cut">
+  <div class="info">
+    <p class="tag">The first HackRow hackathon</p>
+    <h2>[Event name]</h2>
+    <dl><dt>Date</dt><dd>[date]</dd><dt>City</dt><dd>[city]</dd><dt>Venue</dt><dd>[venue]</dd><dt>Format</dt><dd>In person</dd></dl>
+    <a class="btn g" href="#">Register</a>
+  </div>
+  <div class="date"><span class="o2">[date]</span><span class="o1">[date]</span>[date]</div>
+</div>
+<div class="sticker">Register</div>
+<p class="note">Home 6.4: the card has grown to fill the screen. The amber sticker is the page's one highlight.</p>
+</div></body></html>

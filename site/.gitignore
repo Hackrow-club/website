@@ -1,0 +1,9 @@
+node_modules
+dist
+.env
+.env.local
+public/brand
+public/favicon*
+public/apple-touch-icon.png
+public/icon-*.png
+public/maskable-icon*

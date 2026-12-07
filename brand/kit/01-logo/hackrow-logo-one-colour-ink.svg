@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 717.190 100" width="2869" height="400"><title>HackRow</title><g transform="translate(0 0) scale(1.0)"><polygon points="0,0 36,0 46,10 46,90 36,100 0,100 0,78 20,78 20,22 0,22" fill="#11261E"/><polygon points="118,0 82,0 72,10 72,90 82,100 118,100 118,78 98,78 98,22 118,22" fill="#11261E"/><rect x="46" y="39" width="26" height="22" fill="#11261E"/></g><g transform="translate(131 0) scale(0.952381) translate(-46.25 -67.5)">
+<defs>
+<clipPath id="clip_1">
+<path transform="matrix(.24,0,0,.24,0,0)" d="M0 0H4375V1250H0Z" clip-rule="evenodd"/>
+</clipPath>
+<g id="font_2_2">
+<path transform="matrix(.001,0,0,-.001,0,0)" d="M8 0 152.40625-700H505.59376L650 0H443.59376L420-140H238L214.40625 0H8ZM259.59376-275.59376H398.40626L351.79689-548.40628H306.20314L259.59376-275.59376Z"/>
+</g>
+<g id="font_2_5">
+<path transform="matrix(.001,0,0,-.001,0,0)" d="M40-136V-564L176-700H522V-523.59378H242V-176.40625H532V0H176L40-136Z"/>
+</g>
+<g id="font_2_13">
+<path transform="matrix(.001,0,0,-.001,0,0)" d="M44 0V-700H238V-439H315.79689L433.40626-700H645.7969L483.79689-370 660.7969 0H445.59376L322.59376-271H238V0H44Z"/>
+</g>
+<g id="font_2_20">
+<path transform="matrix(.001,0,0,-.001,0,0)" d="M238-336H428V-548H238V-336ZM622-564V-326.40626L536.59378-241 657 0H439.20314L358.20314-184H238V0H44V-700H486L622-564Z"/>
+</g>
+<g id="font_2_17">
+<path transform="matrix(.001,0,0,-.001,0,0)" d="M40-136V-564L176-700H504L640-564V-136L504 0H176L40-136ZM242-532V-168H438V-532H242Z"/>
+</g>
+<g id="font_2_25">
+<path transform="matrix(.001,0,0,-.001,0,0)" d="M116 0 4-700H213.79688L277.20314-208H298L364-590H488L554-208H574.7969L638.2031-700H848L736 0H485.79689L426-335.20314 366.20314 0H116Z"/>
+</g>
+</defs>
+<g clip-path="url(#clip_1)">
+<use data-text="A" xlink:href="#font_2_2" transform="matrix(150,0,0,-150,45,172.5)" fill="#11261E"/>
+<use data-text="C" xlink:href="#font_2_5" transform="matrix(150,0,0,-150,144.9,172.5)" fill="#11261E"/>
+<use data-text="K" xlink:href="#font_2_13" transform="matrix(150,0,0,-150,230.09999,172.5)" fill="#11261E"/>
+<use data-text="R" xlink:href="#font_2_20" transform="matrix(150,0,0,-150,330.90235,172.5)" fill="#11261E"/>
+<use data-text="O" xlink:href="#font_2_17" transform="matrix(150,0,0,-150,431.10234,172.5)" fill="#11261E"/>
+<use data-text="W" xlink:href="#font_2_25" transform="matrix(150,0,0,-150,534.6023,172.5)" fill="#11261E"/>
+</g>
+</g></svg>

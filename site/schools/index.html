@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schools | HackRow</title>
+  <meta name="description" content="[One line for schools, from the Programs team]">
+  <meta property="og:title" content="Schools | HackRow">
+  <meta property="og:description" content="[One line for schools, from the Programs team]">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/og.png">
+  <meta name="theme-color" content="#FBFBF7">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <!--include:theme-script-->
+  <script type="module" src="/src/js/schools.js"></script>
+</head>
+<body data-page="schools">
+<!--include:header page=schools-->
+<!--include:drawer-->
+
+<main id="main" class="schools-page">
+  <section class="schools wrap" id="register-school" data-section data-title="Register your school">
+    <div class="schools-copy">
+      <h1>[Schools heading]</h1>
+      <p>[Two lines for schools: what taking part involves, from the Programs team.]</p>
+      <p class="note">This form is for a teacher or school contact. Please don’t send student details here.</p>
+    </div>
+    <form class="form" id="school-form" novalidate>
+      <div class="field">
+        <label for="sc-school">School name</label>
+        <input id="sc-school" name="schoolName" type="text" autocomplete="organization" maxlength="150" required aria-describedby="sc-school-error">
+        <p class="error" id="sc-school-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="sc-city">City</label>
+        <input id="sc-city" name="city" type="text" autocomplete="address-level2" maxlength="80" required aria-describedby="sc-city-error">
+        <p class="error" id="sc-city-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="sc-state">State</label>
+        <input id="sc-state" name="state" type="text" autocomplete="address-level1" maxlength="80" required aria-describedby="sc-state-error">
+        <p class="error" id="sc-state-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="sc-name">Contact person</label>
+        <input id="sc-name" name="contactName" type="text" autocomplete="name" maxlength="100" required aria-describedby="sc-name-error">
+        <p class="error" id="sc-name-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="sc-role">Their role at the school</label>
+        <input id="sc-role" name="contactRole" type="text" maxlength="100" required aria-describedby="sc-role-error">
+        <p class="error" id="sc-role-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="sc-email">Email</label>
+        <input id="sc-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="sc-email-error">
+        <p class="error" id="sc-email-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="sc-phone">Phone</label>
+        <input id="sc-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" required aria-describedby="sc-phone-error">
+        <p class="error" id="sc-phone-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="sc-count">Students you expect to bring</label>
+        <input id="sc-count" name="studentsExpected" type="number" inputmode="numeric" min="1" max="5000" required aria-describedby="sc-count-error">
+        <p class="error" id="sc-count-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="sc-msg">Anything else we should know</label>
+        <textarea id="sc-msg" name="message" maxlength="2000" aria-describedby="sc-msg-error"></textarea>
+        <p class="error" id="sc-msg-error" hidden></p>
+      </div>
+      <div class="hp" aria-hidden="true"><label for="sc-site">Website</label><input id="sc-site" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <button class="btn btn--green" type="submit">Register your school</button>
+      <p class="status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+
+<!--include:footer-->
+</body>
+</html>

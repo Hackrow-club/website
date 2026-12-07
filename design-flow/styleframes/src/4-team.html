@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Onest:wght@400..600&family=Tektur:wght@700..800&display=swap" rel="stylesheet"><link rel="stylesheet" href="sf.css"><title>Styleframe: team page</title><style>
+.page{padding:136px 96px 96px 120px}
+.top{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:64px}
+.top h1{font-size:88px}
+.top p{font-size:18px;color:var(--muted);max-width:44ch;justify-self:end}
+.row{display:grid;grid-template-columns:200px 1fr;gap:32px;padding:32px 0;border-top:1px solid var(--line);position:relative}
+.row h3{font-size:28px;padding-top:8px}
+.tiles{display:flex;gap:48px;padding-left:16px;position:relative}
+.tiles::before{content:"";position:absolute;left:96px;right:0;top:96px;height:1px;background:var(--ink);opacity:.2}
+.p{margin:0;width:160px;position:relative}
+.ph{height:192px;background:var(--mint);display:grid;place-items:center;color:var(--muted);font-size:13px;--c:20px;clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c))}
+figcaption{margin-top:12px;display:flex;flex-direction:column;line-height:1.3}
+figcaption b{font-weight:600}figcaption span{font-size:14px;color:var(--muted)}
+.lead::before,.lead::after{content:"";position:absolute;top:-8px;height:208px;width:12px;border:3px solid var(--green);z-index:2}
+.lead::before{left:-16px;border-right:0}.lead::after{right:-16px;border-left:0}
+.row:last-child .tiles{transform:translateX(48px);opacity:.5}
+.note{margin-top:32px;font-size:13px;color:var(--muted)}
+@media(max-width:700px){
+  .page{padding:104px 16px 48px}.top{grid-template-columns:1fr;gap:16px;margin-bottom:32px}.top h1{font-size:48px}.top p{justify-self:start;font-size:16px}
+  .row{grid-template-columns:1fr;gap:16px;padding:24px 0}.row h3{font-size:24px;padding:0}
+  .tiles{overflow:hidden;gap:24px;padding-left:16px}.p{flex:0 0 136px;width:136px}.ph{height:164px}
+  .lead::before,.lead::after{height:180px}.tiles::before{top:82px}
+}
+</style></head><body><div class="page"><div class="frame"></div><header><img src="../../../../brand/kit/01-logo/hackrow-logo.svg" alt="HackRow"><nav><a href="#">About</a><a href="#" class="on">Team</a><a href="#">Sponsors</a></nav><div class="inv"><i></i><span>Invert colours</span></div><a class="btn g" href="#">Register</a></header><div class="rail"><b></b><span>Contents</span></div>
+<div class="top"><h1>[Team heading]</h1><p>[One line on who runs HackRow, from the Content team.]</p></div>
+<section class="row"><h3>Leadership</h3><div class="tiles"><figure class="p lead"><div class="ph cut">[photo]</div><figcaption><b>[Name]</b><span>[Lead]</span></figcaption></figure><figure class="p"><div class="ph cut">[photo]</div><figcaption><b>[Name]</b><span>[Role]</span></figcaption></figure></div></section><section class="row"><h3>Outreach</h3><div class="tiles"><figure class="p lead"><div class="ph cut">[photo]</div><figcaption><b>[Name]</b><span>[Lead]</span></figcaption></figure><figure class="p"><div class="ph cut">[photo]</div><figcaption><b>[Name]</b><span>[Role]</span></figcaption></figure><figure class="p"><div class="ph cut">[photo]</div><figcaption><b>[Name]</b><span>[Role]</span></figcaption></figure><figure class="p"><div class="ph cut">[photo]</div><figcaption><b>[Name]</b><span>[Role]</span></figcaption></figure></div></section><section class="row"><h3>Tech</h3><div class="tiles"><figure class="p lead"><div class="ph cut">[photo]</div><figcaption><b>[Name]</b><span>[Lead]</span></figcaption></figure><figure class="p"><div class="ph cut">[photo]</div><figcaption><b>[Name]</b><span>[Role]</span></figcaption></figure><figure class="p"><div class="ph cut">[photo]</div><figcaption><b>[Name]</b><span>[Role]</span></figcaption></figure><figure class="p"><div class="ph cut">[photo]</div><figcaption><b>[Name]</b><span>[Role]</span></figcaption></figure><figure class="p"><div class="ph cut">[photo]</div><figcaption><b>[Name]</b><span>[Role]</span></figcaption></figure></div></section><section class="row"><h3>Design</h3><div class="tiles"><figure class="p lead"><div class="ph cut">[photo]</div><figcaption><b>[Name]</b><span>[Lead]</span></figcaption></figure><figure class="p"><div class="ph cut">[photo]</div><figcaption><b>[Name]</b><span>[Role]</span></figcaption></figure><figure class="p"><div class="ph cut">[photo]</div><figcaption><b>[Name]</b><span>[Role]</span></figcaption></figure></div></section>
+<p class="note">Team page: one row per team. The lead's tile has the green ]-[ frame. A hairline links each row back to its lead. The last row is shown mid slide-in. Only people who send the bios form appear.</p>
+</div></body></html>

@@ -1,0 +1,14 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Start HackRow Vite dev server",
+			"type": "shell",
+			"command": "npm --prefix site run dev -- --host 127.0.0.1",
+			"args": [],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}

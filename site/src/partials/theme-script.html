@@ -1,0 +1,9 @@
+<script>
+  /* Runs before first paint: saved or system colour mode, and whether motion is allowed. */
+  try {
+    var d = document.documentElement, m = localStorage.getItem('hr-mode');
+    if (!m) m = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    if (m === 'dark') d.dataset.mode = 'dark';
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion');
+  } catch (e) {}
+</script>

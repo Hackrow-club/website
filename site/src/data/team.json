@@ -1,0 +1,20 @@
+{
+  "_how_to_use": "Each team is one row. Until real people exist, 'placeholders' draws that many bracket tiles (the first is the lead). To add someone, replace 'placeholders' with a 'people' list. The first person is the lead. Only add people who have sent the bios form. Photos go in public/team/.",
+  "teams": [
+    { "id": "leadership", "name": "Leadership", "placeholders": 2 },
+    { "id": "outreach", "name": "Outreach", "placeholders": 4 },
+    { "id": "operations", "name": "Operations", "placeholders": 3 },
+    { "id": "design", "name": "Design", "placeholders": 3 },
+    { "id": "tech", "name": "Tech", "placeholders": 5 },
+    { "id": "programs", "name": "Programs", "placeholders": 3 },
+    { "id": "content", "name": "Content", "placeholders": 3 },
+    { "id": "partnerships", "name": "Partnerships", "placeholders": 3 }
+  ],
+  "_person_example": {
+    "name": "Full name",
+    "role": "Role",
+    "photo": "/team/full-name.jpg",
+    "bio": "From the bios form.",
+    "links": [{ "label": "LinkedIn", "href": "https://example.com" }]
+  }
+}

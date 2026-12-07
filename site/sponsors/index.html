@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sponsor us | HackRow</title>
+  <meta name="description" content="[Two lines on why to sponsor HackRow]">
+  <meta property="og:title" content="Sponsor us | HackRow">
+  <meta property="og:description" content="[Two lines on why to sponsor HackRow]">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/og.png">
+  <meta name="theme-color" content="#FBFBF7">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <!--include:theme-script-->
+  <script type="module" src="/src/js/sponsors.js"></script>
+</head>
+<body data-page="sponsors">
+<!--include:header page=sponsors-->
+<!--include:drawer-->
+
+<main id="main" class="sponsors-page">
+
+  <!-- 8.1 Top -->
+  <section class="sp-top on-dark" id="top" data-section data-title="Sponsor HackRow">
+    <div class="sp-top-bg" aria-hidden="true"></div>
+    <div class="sp-top-inner wrap">
+      <h1>[Sponsor HackRow]</h1>
+      <p>[Two lines on why, from the Partnerships team.]</p>
+      <div class="sp-actions">
+        <a class="btn btn--paper" href="mailto:hello@hackrow.club">Email us</a>
+        <a class="btn btn--green" href="#" data-pending>[Download the sponsor deck]</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8.2 Why sponsor -->
+  <section class="sp-why wrap" id="why" data-section data-title="Why sponsor">
+    <h2 data-reveal>[Why sponsor heading]</h2>
+    <div class="why-grid">
+      <article data-reveal><h3>[Reason one]</h3><p>[One or two lines from the sponsor deck.]</p></article>
+      <article data-reveal><h3>[Reason two]</h3><p>[One or two lines from the sponsor deck.]</p></article>
+      <article data-reveal><h3>[Reason three]</h3><p>[One or two lines from the sponsor deck.]</p></article>
+    </div>
+  </section>
+
+  <!-- 8.3 What you get -->
+  <section class="sp-perks wrap" id="perks" data-section data-title="What you get">
+    <h2 data-reveal>[What you get heading]</h2>
+    <div class="perks">
+      <ul class="perk-list" data-perks>
+        <li><button type="button" class="perk is-on" data-title="[Logo on the site]" data-detail="[One line of detail from the deck.]"><span>[Logo on the site]</span><em>[One line of detail from the deck.]</em></button></li>
+        <li><button type="button" class="perk" data-title="[A booth]" data-detail="[One line of detail from the deck.]"><span>[A booth]</span><em>[One line of detail from the deck.]</em></button></li>
+        <li><button type="button" class="perk" data-title="[A talk]" data-detail="[One line of detail from the deck.]"><span>[A talk]</span><em>[One line of detail from the deck.]</em></button></li>
+        <li><button type="button" class="perk" data-title="[Prizes]" data-detail="[One line of detail from the deck.]"><span>[Prizes]</span><em>[One line of detail from the deck.]</em></button></li>
+        <li><button type="button" class="perk" data-title="[Item five]" data-detail="[One line of detail from the deck.]"><span>[Item five]</span><em>[One line of detail from the deck.]</em></button></li>
+        <li><button type="button" class="perk" data-title="[Item six]" data-detail="[One line of detail from the deck.]"><span>[Item six]</span><em>[One line of detail from the deck.]</em></button></li>
+      </ul>
+      <div class="perk-circle" aria-live="polite">
+        <div class="perk-circle-inner">
+          <h3 data-circle-title>[Logo on the site]</h3>
+          <p data-circle-detail>[One line of detail from the deck.]</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8.4 Tiers (the sponsor wall stays out until sponsors have signed) -->
+  <section class="sp-tiers wrap" id="tiers" data-section data-title="Tiers">
+    <h2 data-reveal>[Tiers heading]</h2>
+    <div class="tabs" role="tablist" aria-label="Sponsor tiers">
+      <button role="tab" id="tab-1" aria-selected="true" aria-controls="panel-tiers" data-tier="1">[Tier one]</button>
+      <button role="tab" id="tab-2" aria-selected="false" aria-controls="panel-tiers" tabindex="-1" data-tier="2">[Tier two]</button>
+      <button role="tab" id="tab-3" aria-selected="false" aria-controls="panel-tiers" tabindex="-1" data-tier="3">[Tier three]</button>
+    </div>
+    <div class="tier-panel" id="panel-tiers" role="tabpanel" aria-labelledby="tab-1">
+      <svg class="tier-stack" viewBox="0 0 300 220" role="img" aria-label="The H mark stacked in layers, one more layer for each tier" data-stack></svg>
+      <ul class="tier-lines" data-lines>
+        <li>[What this tier includes]</li>
+        <li>[What this tier includes]</li>
+        <li>[What this tier includes]</li>
+      </ul>
+    </div>
+    <div class="table-scroll">
+      <table class="compare">
+        <thead><tr><th scope="col"><span class="sr-only">Benefit</span></th><th scope="col">[Tier one]</th><th scope="col">[Tier two]</th><th scope="col">[Tier three]</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">[Benefit]</th><td>[Detail]</td><td>[Detail]</td><td>[Detail]</td></tr>
+          <tr><th scope="row">[Benefit]</th><td>[Detail]</td><td>[Detail]</td><td>[Detail]</td></tr>
+          <tr><th scope="row">[Benefit]</th><td>[Detail]</td><td>[Detail]</td><td>[Detail]</td></tr>
+          <tr><th scope="row">[Benefit]</th><td>[Detail]</td><td>[Detail]</td><td>[Detail]</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 8.5 Contact -->
+  <section class="sp-contact wrap" id="contact" data-section data-title="Contact">
+    <div class="contact-panel cut">
+      <div class="contact-copy" data-reveal>
+        <h2>[Contact heading]</h2>
+        <p>Or write to <a href="mailto:hello@hackrow.club">hello@hackrow.club</a>.</p>
+      </div>
+      <form class="form" id="sponsor-form" novalidate>
+        <div class="field">
+          <label for="s-name">Your name</label>
+          <input id="s-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="s-name-error">
+          <p class="error" id="s-name-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="s-org">Company or organisation</label>
+          <input id="s-org" name="organisation" type="text" autocomplete="organization" maxlength="150" required aria-describedby="s-org-error">
+          <p class="error" id="s-org-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="s-email">Email</label>
+          <input id="s-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="s-email-error">
+          <p class="error" id="s-email-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="s-msg">Message</label>
+          <textarea id="s-msg" name="message" maxlength="2000" aria-describedby="s-msg-error"></textarea>
+          <p class="error" id="s-msg-error" hidden></p>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="s-site">Website</label><input id="s-site" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <button class="btn btn--green" type="submit">Send</button>
+        <p class="status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!--include:footer-->
+</body>
+</html>

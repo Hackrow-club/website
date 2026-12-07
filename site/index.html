@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HackRow</title>
+  <meta name="description" content="[One line on what HackRow is]">
+  <meta property="og:title" content="HackRow">
+  <meta property="og:description" content="[One line on what HackRow is]">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/og.png">
+  <meta name="theme-color" content="#FBFBF7">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <!--include:theme-script-->
+  <script type="module" src="/src/js/home.js"></script>
+</head>
+<body data-page="home">
+<!--include:header page=home-->
+<!--include:drawer-->
+
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<main id="main">
+
+  <!-- 6.1 Intro and hero -->
+  <section class="hero" id="hero" data-section data-title="Intro">
+    <div class="field" id="field" aria-hidden="true"></div>
+    <div class="stage" id="stage">
+      <h1 class="hero-logo">
+        <svg id="logo" viewBox="0 0 717.19 100" role="img" aria-label="HackRow">
+          <g id="guides"></g>
+          <g id="hg">
+            <polygon class="fillg" id="pL" points="0,0 36,0 46,10 46,90 36,100 0,100 0,78 20,78 20,22 0,22"/>
+            <polygon class="fillg" id="pR" points="118,0 82,0 72,10 72,90 82,100 118,100 118,78 98,78 98,22 118,22"/>
+            <polygon class="out" id="oL" points="0,0 36,0 46,10 46,90 36,100 0,100 0,78 20,78 20,22 0,22"/>
+            <polygon class="out" id="oR" points="118,0 82,0 72,10 72,90 82,100 118,100 118,78 98,78 98,22 118,22"/>
+            <rect class="bar" id="bar" x="46" y="39" width="26" height="22"/>
+            <g id="handles"></g>
+          </g>
+          <g id="ackrow">
+            <g transform="translate(131 0) scale(0.952381) translate(-46.25 -67.5)">
+              <defs>
+                <clipPath id="clip_1"><path transform="matrix(.24,0,0,.24,0,0)" d="M0 0H4375V1250H0Z" clip-rule="evenodd"/></clipPath>
+                <g id="font_2_2"><path transform="matrix(.001,0,0,-.001,0,0)" d="M8 0 152.40625-700H505.59376L650 0H443.59376L420-140H238L214.40625 0H8ZM259.59376-275.59376H398.40626L351.79689-548.40628H306.20314L259.59376-275.59376Z"/></g>
+                <g id="font_2_5"><path transform="matrix(.001,0,0,-.001,0,0)" d="M40-136V-564L176-700H522V-523.59378H242V-176.40625H532V0H176L40-136Z"/></g>
+                <g id="font_2_13"><path transform="matrix(.001,0,0,-.001,0,0)" d="M44 0V-700H238V-439H315.79689L433.40626-700H645.7969L483.79689-370 660.7969 0H445.59376L322.59376-271H238V0H44Z"/></g>
+                <g id="font_2_20"><path transform="matrix(.001,0,0,-.001,0,0)" d="M238-336H428V-548H238V-336ZM622-564V-326.40626L536.59378-241 657 0H439.20314L358.20314-184H238V0H44V-700H486L622-564Z"/></g>
+                <g id="font_2_17"><path transform="matrix(.001,0,0,-.001,0,0)" d="M40-136V-564L176-700H504L640-564V-136L504 0H176L40-136ZM242-532V-168H438V-532H242Z"/></g>
+                <g id="font_2_25"><path transform="matrix(.001,0,0,-.001,0,0)" d="M116 0 4-700H213.79688L277.20314-208H298L364-590H488L554-208H574.7969L638.2031-700H848L736 0H485.79689L426-335.20314 366.20314 0H116Z"/></g>
+              </defs>
+              <g clip-path="url(#clip_1)">
+                <use href="#font_2_2" transform="matrix(150,0,0,-150,45,172.5)" fill="#11261E"/>
+                <use href="#font_2_5" transform="matrix(150,0,0,-150,144.9,172.5)" fill="#11261E"/>
+                <use href="#font_2_13" transform="matrix(150,0,0,-150,230.09999,172.5)" fill="#11261E"/>
+                <use href="#font_2_20" transform="matrix(150,0,0,-150,330.90235,172.5)" fill="#13805A"/>
+                <use href="#font_2_17" transform="matrix(150,0,0,-150,431.10234,172.5)" fill="#13805A"/>
+                <use href="#font_2_25" transform="matrix(150,0,0,-150,534.6023,172.5)" fill="#13805A"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </h1>
+      <div class="under">
+        <p>Open student hackathon club.</p>
+        <div class="row">
+          <a class="btn btn--green" href="/register/">Register</a>
+          <a class="btn btn--ink" href="/sponsors/">Sponsor us</a>
+        </div>
+      </div>
+    </div>
+    <p class="cue">Scroll</p>
+  </section>
+
+  <!-- 6.2 Statements, one at a time -->
+  <section class="statements" id="statements">
+    <div class="statements-bg" aria-hidden="true"></div>
+    <div class="statements-stage on-dark">
+      <img class="ghost" src="/brand/hackrow-icon-mark.svg" alt="" width="520" height="520">
+      <h2 class="st-line">Students teaming up to build from scratch.</h2>
+      <h2 class="st-line">Working prototypes guided by real engineers.</h2>
+      <h2 class="st-line">Open doors for first-time and seasoned builders.</h2>
+    </div>
+  </section>
+
+  <!-- 6.3 What HackRow is -->
+  <section class="what" id="about" data-section data-title="What HackRow is">
+    <div class="what-stage">
+      <div class="still" aria-hidden="true"><img src="/brand/hackrow-icon-mark.svg" alt="" width="520" height="520"></div>
+      <div class="beat beat--l">
+        <h2>[What HackRow runs]</h2>
+        <p>[Two short lines from the Content team.]</p>
+      </div>
+      <div class="beat beat--r">
+        <h2>[Who it is for]</h2>
+        <p>[Two short lines from the Content team.]</p>
+      </div>
+      <div class="beat beat--l">
+        <h2>[How to take part]</h2>
+        <p>[Two short lines from the Content team.]</p>
+      </div>
+      <p class="giant-word" aria-hidden="true">[Word]</p>
+    </div>
+  </section>
+
+  <!-- 6.4 The first hackathon -->
+  <section class="event" id="event" data-section data-title="The first hackathon">
+    <div class="event-stage">
+      <div class="event-card-wrap">
+        <article class="event-card cut">
+          <div class="event-info">
+            <p class="tag">The first HackRow hackathon</p>
+            <h2>[Event name]</h2>
+            <dl>
+              <dt>Date</dt><dd>[date]</dd>
+              <dt>City</dt><dd>[city]</dd>
+              <dt>Venue</dt><dd>[venue]</dd>
+              <dt>Format</dt><dd>In person</dd>
+            </dl>
+            <a class="btn btn--green" href="/register/">Register</a>
+          </div>
+          <p class="event-date" aria-hidden="true"><span class="o2">[date]</span><span class="o1">[date]</span>[date]</p>
+        </article>
+        <a class="sticker" href="/register/" aria-label="Register for the first HackRow hackathon">Register</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6.5 Who runs HackRow (disc wheel): left out until real team photos exist. -->
+
+  <!-- 6.6 Sponsor call -->
+  <section class="sponsor-call on-dark" id="sponsor-call" data-section data-title="Sponsor us">
+    <div class="sponsor-call-bg" aria-hidden="true"></div>
+    <div class="sponsor-panel cut" data-reveal>
+      <h2>[Sponsor the first HackRow]</h2>
+      <p>[Two lines on why, from the Content and Partnerships teams.]</p>
+      <div class="sponsor-actions">
+        <a class="btn btn--paper" href="/sponsors/">Sponsor us</a>
+        <a class="sponsor-mail" href="mailto:hello@hackrow.club">hello@hackrow.club</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!--include:footer-->
+</body>
+</html>

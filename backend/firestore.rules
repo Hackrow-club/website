@@ -1,0 +1,17 @@
+rules_version = '2';
+
+// All writes go through the Cloud Functions (Admin SDK, which bypasses these rules),
+// so the browser can never read or write registrations directly.
+// The only thing the public can read is the event listing.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /events/{eventId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

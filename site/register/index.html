@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register | HackRow</title>
+  <meta name="description" content="[One line on the first HackRow hackathon]">
+  <meta property="og:title" content="Register | HackRow">
+  <meta property="og:description" content="[One line on the first HackRow hackathon]">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/og.png">
+  <meta name="theme-color" content="#FBFBF7">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <!--include:theme-script-->
+  <script type="module" src="/src/js/register.js"></script>
+</head>
+<body data-page="register">
+<!--include:header page=register-->
+<!--include:drawer-->
+
+<main id="main" class="register-page">
+
+  <!-- 9.1 Event block -->
+  <section class="reg-event wrap" id="event" data-section data-title="The event">
+    <div class="reg-card-wrap">
+      <article class="reg-card cut">
+        <div class="reg-info">
+          <p class="tag">The first HackRow hackathon</p>
+          <h1>[Event name]</h1>
+          <dl>
+            <dt>Date</dt><dd>[date]</dd>
+            <dt>City</dt><dd>[city]</dd>
+            <dt>Venue</dt><dd>[venue]</dd>
+            <dt>Format</dt><dd>In person</dd>
+            <dt>Who can take part</dt><dd>[Eligibility, from the Programs team]</dd>
+          </dl>
+        </div>
+        <p class="reg-date" aria-hidden="true"><span class="o2">[date]</span><span class="o1">[date]</span>[date]</p>
+      </article>
+      <a class="sticker" href="#notify" aria-label="Get notified when registration opens">Register</a>
+    </div>
+  </section>
+
+  <!-- 9.2 Get notified (shown until registration opens) -->
+  <section class="reg-notify wrap" id="notify" data-section data-title="Get notified">
+    <div class="notify-copy" data-reveal>
+      <h2>Get notified</h2>
+      <p>Registration isn’t open yet. Leave your name and email and we’ll write to you the day it opens.</p>
+    </div>
+    <form class="form" id="notify-form" novalidate>
+      <div class="field">
+        <label for="n-name">Your name</label>
+        <input id="n-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="n-name-error">
+        <p class="error" id="n-name-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="n-email">Email</label>
+        <input id="n-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="n-email-error">
+        <p class="error" id="n-email-error" hidden></p>
+      </div>
+      <div class="hp" aria-hidden="true"><label for="n-site">Website</label><input id="n-site" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <button class="btn btn--green" type="submit">Get notified</button>
+      <p class="status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <!-- 9.4 Registration form (replaces Get notified once the backend says registration is open) -->
+  <section class="reg-notify wrap" id="register-now" data-section data-title="Register" hidden>
+    <div class="notify-copy">
+      <h2>Register</h2>
+      <p>[Registration intro, from the Programs team.]</p>
+    </div>
+    <form class="form" id="register-form" novalidate>
+      <div class="field">
+        <label for="r-name">Your name</label>
+        <input id="r-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="r-name-error">
+        <p class="error" id="r-name-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="r-email">Email</label>
+        <input id="r-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="r-email-error">
+        <p class="error" id="r-email-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="r-phone">Phone</label>
+        <input id="r-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" aria-describedby="r-phone-error">
+        <p class="error" id="r-phone-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="r-org">School or college</label>
+        <input id="r-org" name="organisation" type="text" autocomplete="organization" maxlength="150" required aria-describedby="r-org-error">
+        <p class="error" id="r-org-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="r-city">City</label>
+        <input id="r-city" name="city" type="text" autocomplete="address-level2" maxlength="80" required aria-describedby="r-city-error">
+        <p class="error" id="r-city-error" hidden></p>
+      </div>
+      <div class="hp" aria-hidden="true"><label for="r-site">Website</label><input id="r-site" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <button class="btn btn--green" type="submit">Register</button>
+      <p class="status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <!-- 9.3 FAQ: left out until the Programs team has approved answers. -->
+
+</main>
+
+<!--include:footer-->
+</body>
+</html>

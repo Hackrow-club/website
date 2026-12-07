@@ -1,0 +1,248 @@
+/* Team page: HackRow is rows. One row per team, the lead framed by green brackets. */
+
+.page-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s12);
+  align-items: end;
+  padding-top: var(--s24);
+  padding-bottom: var(--s16);
+}
+
+.page-head h1 {
+  font-size: clamp(48px, 6.5vw, 88px);
+}
+
+.page-head p {
+  justify-self: end;
+  max-width: 44ch;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.rows {
+  padding-bottom: var(--s24);
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: var(--s8);
+  padding: var(--s8) 0;
+  border-top: 1px solid var(--line);
+}
+
+.row-name {
+  padding-top: var(--s2);
+  font-size: 28px;
+}
+
+.tiles {
+  overflow: hidden;
+  padding: var(--s3) var(--s16) var(--s3) var(--s4);
+  margin: calc(var(--s3) * -1) 0;
+}
+
+.tiles-track {
+  position: relative;
+  display: flex;
+  gap: var(--s12);
+  width: max-content;
+}
+
+/* hairline from every tile back to the row's lead */
+.tiles-track::before {
+  content: '';
+  position: absolute;
+  left: 96px;
+  right: 0;
+  top: 96px;
+  height: 1px;
+  background: var(--fg);
+  opacity: 0.2;
+}
+
+.person {
+  position: relative;
+  width: 160px;
+  margin: 0;
+}
+
+.person-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ph {
+  --c: 20px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 192px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.ph img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+figcaption {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--s3);
+  line-height: 1.3;
+}
+
+figcaption b {
+  font-weight: 600;
+}
+
+figcaption span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.person-btn:focus-visible .ph {
+  outline: 2px solid var(--hr-green);
+  outline-offset: -4px;
+}
+
+/* the lead: a green ]  [ frame */
+.lead::before,
+.lead::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--s2) * -1);
+  z-index: 2;
+  width: 12px;
+  height: 208px;
+  border: 3px solid var(--hr-green);
+  pointer-events: none;
+}
+
+.lead::before {
+  left: calc(var(--s4) * -1);
+  border-right: 0;
+}
+
+.lead::after {
+  right: calc(var(--s4) * -1);
+  border-left: 0;
+}
+
+.motion .row .tiles {
+  opacity: 0;
+}
+
+/* ---------- Bio card ---------- */
+
+.bio-card {
+  --c: 28px;
+  width: min(520px, calc(100% - var(--s8)));
+  padding: var(--s12);
+  border: 0;
+  background: var(--surface);
+  color: var(--fg);
+}
+
+.bio-card::backdrop {
+  background: rgba(17, 38, 30, 0.5);
+}
+
+.bio-card h3 {
+  font-size: 32px;
+}
+
+.bio-card p + p {
+  margin-top: var(--s4);
+}
+
+.bio-role {
+  color: var(--muted);
+}
+
+.bio-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s4);
+}
+
+.bio-links a {
+  color: var(--fg);
+  text-underline-offset: 3px;
+}
+
+.bio-close {
+  margin-top: var(--s8);
+}
+
+@media (max-width: 900px) {
+  .page-head {
+    grid-template-columns: 1fr;
+    gap: var(--s4);
+    padding-top: var(--s16);
+    padding-bottom: var(--s8);
+  }
+
+  .page-head p {
+    justify-self: start;
+    font-size: 16px;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+    gap: var(--s4);
+    padding: var(--s6) 0;
+  }
+
+  .row-name {
+    padding: 0;
+    font-size: 24px;
+  }
+
+  .tiles {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-right: var(--s6);
+    margin-right: calc(var(--s6) * -1);
+  }
+
+  .tiles-track {
+    gap: var(--s6);
+  }
+
+  .person {
+    flex: 0 0 140px;
+    width: 140px;
+    scroll-snap-align: start;
+  }
+
+  .ph {
+    height: 164px;
+  }
+
+  .lead::before,
+  .lead::after {
+    height: 180px;
+  }
+
+  .tiles-track::before {
+    left: 84px;
+    top: 82px;
+  }
+
+  .bio-card {
+    padding: var(--s8) var(--s6);
+  }
+}

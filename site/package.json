@@ -1,0 +1,23 @@
+{
+  "name": "hackrow-website",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "sync-brand": "node scripts/sync-brand.mjs",
+    "predev": "node scripts/sync-brand.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/sync-brand.mjs",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check:content": "node scripts/check-placeholders.mjs"
+  },
+  "dependencies": {
+    "gsap": "^3.12.5",
+    "lenis": "^1.1.13",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0"
+  }
+}

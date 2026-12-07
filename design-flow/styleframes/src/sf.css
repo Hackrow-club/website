@@ -1,0 +1,31 @@
+/* Shared look for the HackRow styleframes. Kit colours and fonts only. */
+:root{--paper:#FBFBF7;--ink:#11261E;--green:#13805A;--mint:#DDF1E6;--amber:#F2B33D;--muted:#3A4A43;--line:rgba(17,38,30,.12)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif}
+h1,h2,h3{font-family:Tektur,Onest,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.frame{position:absolute;inset:0;pointer-events:none;z-index:6;
+  background-image:linear-gradient(var(--line),var(--line)),linear-gradient(var(--line),var(--line)),linear-gradient(var(--line),var(--line));
+  background-size:1px 100%,1px 100%,100% 1px;background-repeat:no-repeat;background-position:48px 0,calc(100% - 48px) 0,0 56px}
+header{position:absolute;top:0;left:0;right:0;height:56px;display:flex;align-items:center;gap:24px;padding:0 24px 0 72px;z-index:7;background:var(--paper)}
+header img{height:20px;display:block}
+header nav{display:flex;gap:24px;margin-left:auto;font-size:14px}
+header nav a{color:var(--ink);text-decoration:none}
+header nav a.on{color:var(--green);font-weight:600}
+.inv{display:flex;align-items:center;gap:8px;font-size:14px}
+.inv i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;font:600 15px Onest,sans-serif;text-decoration:none;
+  clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.btn.g{background:var(--green);color:#fff}
+.btn.o{background:var(--ink);color:var(--paper)}
+.btn.p{background:var(--paper);color:var(--ink)}
+.rail{position:absolute;left:0;top:56px;bottom:0;width:48px;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:16px 0 24px;font-size:12px;color:var(--muted)}
+.rail span{writing-mode:vertical-rl;transform:rotate(180deg)}
+.rail b{width:16px;height:2px;background:var(--ink);box-shadow:0 5px 0 var(--ink)}
+.cut{clip-path:polygon(28px 0,100% 0,100% calc(100% - 28px),calc(100% - 28px) 100%,0 100%,0 28px)}
+.page{position:relative;width:100%;overflow:hidden}
+@media(max-width:700px){
+  header{padding:0 12px 0 16px;gap:12px}header nav{display:none}.inv span{display:none}.inv{margin-left:auto}.rail{display:none}
+  .frame{background-position:-10px 0,calc(100% + 10px) 0,0 56px}
+}

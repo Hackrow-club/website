@@ -1,0 +1,326 @@
+/* Sponsors page */
+
+section[id] {
+  scroll-margin-top: var(--header);
+}
+
+/* 8.1 Top: ink, diagonal cut at the bottom */
+.sp-top {
+  position: relative;
+  color: var(--on-dark);
+}
+
+.sp-top-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--dark);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--s24)), 0 100%);
+}
+
+.sp-top-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s6);
+  max-width: 880px;
+  padding-top: var(--s24);
+  padding-bottom: calc(var(--s24) + var(--s24));
+}
+
+.sp-top h1 {
+  font-size: clamp(48px, 6.5vw, 88px);
+}
+
+.sp-top p {
+  max-width: 52ch;
+  color: var(--on-dark-muted);
+  font-size: 18px;
+}
+
+.sp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  margin-top: var(--s2);
+}
+
+.sp-why,
+.sp-perks,
+.sp-tiers,
+.sp-contact {
+  padding-top: var(--s24);
+}
+
+.sp-why h2,
+.sp-perks h2,
+.sp-tiers h2 {
+  margin-bottom: var(--s12);
+  font-size: clamp(32px, 4vw, 48px);
+}
+
+/* 8.2 Why */
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s12);
+  border-top: 1px solid var(--line);
+  padding-top: var(--s8);
+}
+
+.why-grid h3 {
+  margin-bottom: var(--s3);
+  font-size: 24px;
+}
+
+.why-grid p {
+  color: var(--muted);
+}
+
+/* 8.3 What you get: grid on the left, the item under the cursor in a big circle on the right */
+.perks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: var(--s16);
+  align-items: start;
+}
+
+.perk-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+.perk-list li {
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.perk {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  min-height: 128px;
+  padding: var(--s6);
+  border: 0;
+  background: none;
+  color: var(--fg);
+  font: 800 20px/1.2 var(--hr-font-head);
+  letter-spacing: -0.01em;
+  text-align: left;
+  cursor: pointer;
+  transition: opacity 150ms ease-out;
+}
+
+.perk em {
+  display: none;
+}
+
+.perk-list:hover .perk:not(:hover):not(:focus-visible),
+.perk-list:focus-within .perk:not(.is-on):not(:focus-visible) {
+  opacity: 0.55;
+}
+
+.perk:focus-visible {
+  outline-offset: -4px;
+}
+
+.perk-circle {
+  position: sticky;
+  top: calc(var(--header) + var(--s12));
+  display: grid;
+  place-items: center;
+  width: 360px;
+  height: 360px;
+  border: 1.5px solid var(--fg);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.perk-circle-inner {
+  width: 72%;
+  text-align: center;
+}
+
+.perk-circle h3 {
+  margin-bottom: var(--s3);
+  font-size: 28px;
+}
+
+.perk-circle p {
+  color: var(--muted);
+}
+
+/* 8.4 Tiers */
+.tabs {
+  display: flex;
+  gap: var(--s2);
+  margin-bottom: var(--s8);
+}
+
+.tabs button {
+  --cut: 12px;
+  height: 44px;
+  padding: 0 var(--s6);
+  border: 0;
+  background: var(--surface);
+  color: var(--fg);
+  font: 600 15px/1 var(--hr-font-text);
+  cursor: pointer;
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+}
+
+.tabs button[aria-selected='true'] {
+  background: var(--hr-green);
+  color: #fff;
+}
+
+.tabs button:focus-visible {
+  outline-offset: -5px;
+}
+
+.tier-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  gap: var(--s16);
+  align-items: center;
+  margin-bottom: var(--s16);
+  padding: var(--s12);
+  border: 1px solid var(--line);
+}
+
+.tier-stack {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.tier-lines {
+  display: grid;
+  gap: var(--s4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 18px;
+}
+
+.tier-lines li {
+  padding-top: var(--s4);
+  border-top: 1px solid var(--line);
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.compare {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.compare th,
+.compare td {
+  padding: var(--s4);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.compare thead th {
+  font: 800 16px/1.2 var(--hr-font-head);
+}
+
+.compare tbody th {
+  font-weight: 600;
+}
+
+/* 8.5 Contact */
+.sp-contact {
+  padding-bottom: var(--s24);
+}
+
+.contact-panel {
+  --c: 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+  gap: var(--s16);
+  padding: var(--s16);
+  background: var(--surface);
+}
+
+/* the panel is mint, so the fields sit on paper */
+.contact-panel .field input,
+.contact-panel .field textarea {
+  background: var(--bg);
+}
+
+.contact-panel h2 {
+  margin-bottom: var(--s4);
+  font-size: clamp(28px, 3.5vw, 40px);
+}
+
+.contact-panel a {
+  color: var(--fg);
+  font-size: 20px;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .sp-top-inner {
+    padding-top: var(--s16);
+    padding-bottom: calc(var(--s16) + var(--s24));
+  }
+
+  .why-grid {
+    grid-template-columns: 1fr;
+    gap: var(--s8);
+  }
+
+  /* no hover circle on touch: a plain list with the detail shown */
+  .perks {
+    grid-template-columns: 1fr;
+  }
+
+  .perk-circle {
+    display: none;
+  }
+
+  .perk-list {
+    grid-template-columns: 1fr;
+  }
+
+  .perk {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s2);
+    min-height: 0;
+    cursor: default;
+  }
+
+  .perk em {
+    display: block;
+    color: var(--muted);
+    font: 400 16px/1.5 var(--hr-font-text);
+  }
+
+  .tier-panel {
+    grid-template-columns: 1fr;
+    gap: var(--s8);
+    padding: var(--s6);
+  }
+
+  .tier-stack {
+    max-width: 280px;
+  }
+
+  .contact-panel {
+    grid-template-columns: 1fr;
+    gap: var(--s8);
+    padding: var(--s8) var(--s6);
+  }
+}

@@ -1,0 +1,90 @@
+/* Shared form styles: mint fields with cut corners, ink labels, green submit. */
+
+.form {
+  display: grid;
+  gap: var(--s6);
+  align-content: start;
+}
+
+.field {
+  display: grid;
+  gap: var(--s2);
+}
+
+.field label {
+  font-weight: 600;
+}
+
+.field input,
+.field select,
+.field textarea {
+  --c: 12px;
+  width: 100%;
+  padding: 0 var(--s4);
+  border: 0;
+  background: var(--surface);
+  color: var(--fg);
+  font: 400 16px/1.5 var(--hr-font-text); /* 16 px so phones do not zoom */
+  clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c));
+}
+
+.field input,
+.field select {
+  height: 48px;
+}
+
+.field textarea {
+  min-height: 128px;
+  padding: var(--s3) var(--s4);
+  resize: vertical;
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  outline: 2px solid var(--hr-green);
+  outline-offset: -4px;
+}
+
+:root[data-mode='dark'] .field input:focus-visible,
+:root[data-mode='dark'] .field select:focus-visible,
+:root[data-mode='dark'] .field textarea:focus-visible {
+  outline-color: var(--hr-mint);
+}
+
+.field [aria-invalid='true'] {
+  box-shadow: inset 0 -3px 0 var(--fg);
+}
+
+.field .hint {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.error {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.error::before {
+  content: '! ';
+}
+
+.form .btn {
+  justify-self: start;
+}
+
+.status {
+  min-height: 1.5em;
+  font-weight: 600;
+  outline: 0;
+}
+
+/* Honeypot: off screen, not display:none, so simple bots still fill it in. */
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

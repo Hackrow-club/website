@@ -1,0 +1,48 @@
+/* Schools page */
+
+.schools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+  gap: var(--s16);
+  align-items: start;
+  padding-top: var(--s24);
+  padding-bottom: var(--s24);
+}
+
+.schools-copy {
+  display: grid;
+  gap: var(--s6);
+  position: sticky;
+  top: calc(var(--header) + var(--s12));
+}
+
+.schools-copy h1 {
+  font-size: clamp(40px, 5.5vw, 72px);
+}
+
+.schools-copy p {
+  max-width: 44ch;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.schools-copy .note {
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .schools {
+    grid-template-columns: 1fr;
+    gap: var(--s8);
+    padding-top: var(--s16);
+    padding-bottom: var(--s16);
+  }
+
+  .schools-copy {
+    position: static;
+  }
+
+  .schools-copy p {
+    font-size: 16px;
+  }
+}

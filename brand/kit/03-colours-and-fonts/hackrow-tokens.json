@@ -1,0 +1,29 @@
+{
+  "name": "HackRow",
+  "palette": "Field Green",
+  "colours": {
+    "paper": { "hex": "#FBFBF7", "role": "page background" },
+    "ink":   { "hex": "#11261E", "role": "text and dark surfaces" },
+    "green": { "hex": "#13805A", "role": "brand colour, buttons, large blocks" },
+    "mint":  { "hex": "#DDF1E6", "role": "soft fills, tags, cards" },
+    "amber": { "hex": "#F2B33D", "role": "the bar in the H, one highlight per design, never text on light" },
+    "white": { "hex": "#FFFFFF", "role": "text on green and ink" },
+    "muted": { "hex": "#3A4A43", "role": "secondary text on paper" }
+  },
+  "contrast": {
+    "ink/paper": 15.34, "ink/mint": 13.49, "white/ink": 15.91,
+    "green/paper": 4.75, "white/green": 4.93,
+    "mint/green": 4.18, "green/mint": 4.18,
+    "ink/amber": 8.55, "amber/green": 2.65, "amber/paper": 1.79
+  },
+  "fonts": {
+    "headline": { "family": "Tektur", "weights": [700, 800], "width": 100, "source": "https://fonts.google.com/specimen/Tektur" },
+    "text":     { "family": "Onest",  "weights": [400, 500, 600], "source": "https://fonts.google.com/specimen/Onest" },
+    "css": "https://fonts.googleapis.com/css2?family=Onest:wght@400..700&family=Tektur:wdth,wght@75..100,400..900&display=swap"
+  },
+  "logo": {
+    "mark": "Bracket H: ] - [ with an amber bar, used as the first letter",
+    "wordmark": "ACKROW in Tektur 800, ACK in ink, ROW in green",
+    "name_in_text": "HackRow"
+  }
+}
