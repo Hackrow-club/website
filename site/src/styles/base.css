@@ -107,6 +107,10 @@ svg {
   max-width: 100%;
 }
 
+img {
+  height: auto;
+}
+
 button {
   font: inherit;
 }
@@ -190,7 +194,9 @@ button {
 }
 
 .brand {
-  display: block;
+  display: flex;
+  align-items: center;
+  height: 44px;
   line-height: 0;
 }
 
@@ -221,7 +227,9 @@ button {
 }
 
 .site-nav a {
-  padding: var(--s2) 0;
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
   color: var(--fg);
   text-decoration: none;
 }
@@ -239,7 +247,9 @@ button {
   display: inline-flex;
   align-items: center;
   gap: var(--s2);
+  justify-content: center;
   height: 44px;
+  min-width: 44px;
   padding: 0 var(--s2);
   border: 0;
   background: none;
@@ -321,16 +331,32 @@ button {
 
 .btn {
   --cut: 12px;
+  --btn-bg: var(--hr-green);
+  position: relative;
+  z-index: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   height: 44px;
+  min-width: 44px;
   padding: 0 var(--s6);
   border: 0;
+  background: none;
   font: 600 15px/1 var(--hr-font-text);
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
+  transition: transform 150ms ease-out, opacity 150ms ease-out;
+}
+
+/* The cut-corner shape is a layer behind the label. Clipping the button itself would
+   also clip its focus ring, and the ring has to sit outside: 2 px green, offset 2 px. */
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--btn-bg);
   clip-path: polygon(
     var(--cut) 0,
     100% 0,
@@ -339,7 +365,6 @@ button {
     0 100%,
     0 var(--cut)
   );
-  transition: transform 150ms ease-out, opacity 150ms ease-out;
 }
 
 .btn:hover {
@@ -351,33 +376,24 @@ button {
   transition-duration: 100ms;
 }
 
-/* The cut corners clip an outside focus ring, so buttons draw it inside. */
-.btn:focus-visible {
-  outline: 2px solid var(--hr-paper);
-  outline-offset: -5px;
-}
-
 .btn--green {
-  background: var(--hr-green);
+  --btn-bg: var(--hr-green);
   color: #fff;
 }
 
 .btn--ink {
-  background: var(--fg);
+  --btn-bg: var(--fg);
   color: var(--bg);
 }
 
 .btn--paper {
-  background: var(--hr-paper);
+  --btn-bg: var(--hr-paper);
   color: var(--hr-ink);
 }
 
-.btn--paper:focus-visible {
-  outline-color: var(--hr-ink);
-}
-
-.btn--ink:focus-visible {
-  outline-color: var(--bg);
+.btn[disabled] {
+  opacity: 0.6;
+  cursor: default;
 }
 
 /* ---------- Drawer ---------- */
@@ -444,6 +460,7 @@ button {
 
 .drawer-close {
   height: 44px;
+  min-width: 44px;
   padding: 0 var(--s2);
   border: 0;
   background: none;
@@ -461,6 +478,9 @@ button {
 }
 
 .drawer-pages a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   padding: var(--s2) 0;
   color: var(--fg);
   font-size: 18px;
@@ -528,9 +548,14 @@ button {
 
 .footer-cols {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--s12);
   max-width: 880px;
+}
+
+.footer-pages {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--s8);
 }
 
 .footer-h {
@@ -549,6 +574,10 @@ button {
 }
 
 .footer-cols a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 28px;
   color: var(--fg);
   text-underline-offset: 3px;
 }
@@ -649,12 +678,258 @@ button {
     border-right: 0;
   }
 
+  /* Phones: the footer columns sit on one solid cut-corner panel, with the paper
+     bracket-rows pattern behind it. Every link is a 44 px tap target. */
+  .site-footer {
+    background: var(--bg) url('/brand/pattern-paper.svg') 0 0 / 264px 152px;
+  }
+
+  :root[data-mode='dark'] .site-footer {
+    background-image: url('/brand/pattern-ink.svg');
+  }
+
+  .footer-inner {
+    padding-top: var(--s16);
+  }
+
   .footer-cols {
-    grid-template-columns: 1fr;
-    gap: var(--s8);
+    --c: 24px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s4);
+    padding: var(--s8) var(--s6);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c));
+  }
+
+  /* one column of blocks, each on its own line, so a long email never runs into its neighbour */
+  .footer-cols > * + * {
+    padding-top: var(--s4);
+    border-top: 1px solid var(--line);
+  }
+
+  .footer-cols > :last-child ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--s8);
+  }
+
+  /* One pattern area per page: where a page already has a patterned section, the footer stays plain. */
+  body:has(.ink--pattern, .sponsor-call-bg) .site-footer,
+  :root[data-mode='dark'] body:has(.ink--pattern, .sponsor-call-bg) .site-footer {
+    background-image: none;
+  }
+
+  .footer-h {
+    margin-bottom: var(--s1);
+  }
+
+  .footer-cols ul {
+    row-gap: 0;
+  }
+
+  .footer-cols a {
+    min-height: 44px;
   }
 
   .footer-base {
-    margin-top: var(--s12);
+    margin-top: var(--s6);
+    padding: 0 var(--s4);
+    background: var(--bg);
+    border: 1px solid var(--line);
   }
+
+  .footer-mark {
+    margin-top: var(--s8);
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 380px) {
+  .site-header .invert {
+    display: none; /* it is also in the menu */
+  }
+
+  .site-header .btn {
+    padding: 0 var(--s4);
+  }
+}
+
+@media (max-width: 340px) {
+  .logo {
+    height: 16px;
+  }
+}
+
+/* ---------- Reduced motion: colour and opacity changes stay short, movement goes ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .drawer-panel,
+  .drawer-scrim {
+    transition-duration: 1ms;
+  }
+
+  .btn:active {
+    transform: none;
+  }
+}
+
+/* ---------- Shared pieces any page can use ---------- */
+
+/* A plain page top: big heading, one muted line. */
+.page-simple {
+  display: grid;
+  gap: var(--s6);
+  justify-items: start;
+  padding-top: var(--s24);
+  padding-bottom: var(--s24);
+}
+
+.page-simple h1 {
+  font-size: clamp(48px, 6.5vw, 88px);
+}
+
+.page-simple p {
+  max-width: 52ch;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+/* A row of small H marks. A light runs along it once and stops on the middle mark,
+   the same move as the home intro. Markup: <div class="h-row" data-hrow aria-hidden="true"></div>
+   site.js fills it. Add .h-row--phone to show it on phones only. */
+.h-row {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  height: 20px;
+  margin: var(--s12) 0;
+  overflow: hidden;
+}
+
+.h-row span {
+  position: relative;
+  flex: 0 0 22px;
+  height: 19px;
+  background: var(--field);
+  -webkit-mask: var(--mark) center / contain no-repeat;
+  mask: var(--mark) center / contain no-repeat;
+}
+
+.h-row svg {
+  position: absolute;
+  top: 0;
+  width: 22px;
+  height: 19px;
+  opacity: 0;
+}
+
+.h-row svg.is-lit {
+  opacity: 1;
+}
+
+.on-dark .h-row span {
+  background: rgba(251, 251, 247, 0.16);
+}
+
+@media (min-width: 901px) {
+  .h-row--phone {
+    display: none;
+  }
+}
+
+/* Three small H marks that show which step you are on. The current one is lit.
+   Markup: <ol class="h-steps" aria-hidden="true"><li class="is-on"></li><li></li><li></li></ol> */
+.h-steps {
+  display: flex;
+  gap: var(--s2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.h-steps li {
+  position: relative;
+  width: 22px;
+  height: 19px;
+  background: var(--fg);
+  opacity: 0.25;
+  -webkit-mask: var(--mark) center / contain no-repeat;
+  mask: var(--mark) center / contain no-repeat;
+  transition: opacity 200ms ease-out;
+}
+
+.h-steps li.is-on {
+  background: var(--hr-green);
+  opacity: 1;
+}
+
+.on-dark .h-steps li {
+  background: var(--on-dark);
+}
+
+.on-dark .h-steps li.is-on {
+  background: var(--hr-green);
+}
+
+/* A mint cut-corner panel held by a green bracket on each side. Put the content in .panel-in. */
+.bracket-panel {
+  position: relative;
+  padding: 0 var(--s3);
+}
+
+.bracket-panel::before,
+.bracket-panel::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 12px;
+  border: 3px solid var(--hr-green);
+  pointer-events: none;
+}
+
+.bracket-panel::before {
+  left: 0;
+  border-right: 0;
+}
+
+.bracket-panel::after {
+  right: 0;
+  border-left: 0;
+}
+
+.panel-in {
+  --c: 20px;
+  display: grid;
+  gap: var(--s3);
+  margin: var(--s2) 0;
+  padding: var(--s6);
+  background: var(--surface);
+  clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c));
+}
+
+/* The short note under a form about what happens to the details. */
+.consent {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.consent a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+/* Inverted colours: the page itself is ink, so a section on the ink pattern would have no
+   visible edge. It is darkened to the same deeper ink the plain dark sections use, which
+   brings its diagonal cut back. */
+:root[data-mode='dark'] .ink--pattern .ink-bg::after,
+:root[data-mode='dark'] .sponsor-call-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--dark);
+  opacity: 0.6;
 }

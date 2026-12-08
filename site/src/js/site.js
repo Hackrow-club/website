@@ -175,6 +175,52 @@ if (!reduced) {
   });
 }
 
+/* ---------- Rows of H marks: a light runs along once and stops on the middle mark ---------- */
+
+const LIT_MARK =
+  '<svg viewBox="0 0 118 100" aria-hidden="true">' +
+  '<polygon points="0,0 36,0 46,10 46,90 36,100 0,100 0,78 20,78 20,22 0,22" fill="#13805A"/>' +
+  '<polygon points="118,0 82,0 72,10 72,90 82,100 118,100 118,78 98,78 98,22 118,22" fill="#13805A"/>' +
+  '<rect x="46" y="39" width="26" height="22" fill="#F2B33D"/></svg>';
+
+function buildRow(row) {
+  const STEP = 38; // 22 px mark + 16 px gap
+  let count = Math.max(3, Math.floor((row.clientWidth + 16) / STEP));
+  if (count % 2 === 0) count -= 1; // an odd number, so one mark is the middle
+  row.innerHTML = '<span></span>'.repeat(count);
+  const marks = [...row.children];
+  const mid = (count - 1) / 2;
+  const lit = marks.slice(Math.max(0, mid - 7), mid + 1).map((m) => {
+    m.innerHTML = LIT_MARK;
+    return m.firstChild;
+  });
+  // the mask on the span would hide the coloured drawing, so the drawing sits beside it in the row
+  lit.forEach((svg, i) => {
+    const m = svg.parentNode;
+    row.appendChild(svg);
+    svg.style.left = `${m.offsetLeft}px`;
+  });
+  const last = lit[lit.length - 1];
+  if (reduced) return last.classList.add('is-lit');
+  const tl = gsap.timeline({ scrollTrigger: { trigger: row, start: 'top 85%', once: true } });
+  lit.slice(0, -1).forEach((svg, i) => {
+    tl.to(svg, { opacity: 1, duration: 0.08 }, i * 0.07).to(svg, { opacity: 0, duration: 0.35 }, i * 0.07 + 0.12);
+  });
+  tl.to(last, { opacity: 1, duration: 0.15 }, (lit.length - 1) * 0.07);
+}
+
+const hRows = [...document.querySelectorAll('[data-hrow]')];
+if (hRows.length) {
+  let rowsWidth = 0;
+  const buildRows = () => {
+    if (innerWidth === rowsWidth) return;
+    rowsWidth = innerWidth;
+    hRows.filter((r) => r.clientWidth).forEach(buildRow);
+  };
+  buildRows();
+  addEventListener('resize', buildRows);
+}
+
 /* ---------- Small things ---------- */
 
 document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = new Date().getFullYear()));

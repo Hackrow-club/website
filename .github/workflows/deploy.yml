@@ -43,11 +43,20 @@ jobs:
             echo "VITE_BASE=/$REPO/" >> "$GITHUB_ENV"
           fi
 
+      # Nothing with a [bracket] placeholder goes live: the source is checked before the build,
+      # and the built pages again after it. Either one failing stops the deploy.
+      - name: Check the source for placeholders
+        run: npm run check:source
+
       # The backend URL is public, so it goes in Settings > Secrets and variables > Actions > Variables.
+      # While it is empty the forms open the visitor's email app instead.
       - name: Build
         run: npm run build
         env:
           VITE_API_BASE: ${{ vars.VITE_API_BASE }}
+
+      - name: Check the built pages for placeholders
+        run: npm run check:content
 
       - uses: actions/upload-pages-artifact@v3
         with:

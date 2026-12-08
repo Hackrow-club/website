@@ -167,6 +167,10 @@ html:not(.motion) .ghost,
   display: block;
 }
 
+.st-steps {
+  display: none;
+}
+
 .motion .statements-stage {
   display: grid;
   place-items: center;
@@ -174,6 +178,8 @@ html:not(.motion) .ghost,
   padding: var(--header) var(--inset-r) 0 var(--inset-l);
 }
 
+/* All three lines share one cell. home.js moves the line before the current one up and
+   dims it, so the two never sit on top of each other (styleframe 2). */
 .motion .st-line {
   grid-area: 1 / 1;
   opacity: 0;
@@ -200,7 +206,6 @@ html:not(.motion) .still,
 }
 
 .beat h2 {
-  margin-bottom: var(--s3);
   font-size: clamp(26px, 3vw, 40px);
 }
 
@@ -208,13 +213,31 @@ html:not(.motion) .still,
   color: var(--muted);
 }
 
+.beat-link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+  color: var(--link);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
 .giant-word {
   display: none;
   font: 800 clamp(96px, 24vw, 360px) / 1 var(--hr-font-head);
   letter-spacing: -0.03em;
-  color: var(--surface);
+  color: var(--fg);
   text-align: center;
   white-space: nowrap;
+}
+
+/* Pulled up by one screen, under the pinned statements (see home.js), so this section is
+   in place the moment the ink has faded and there is no empty screen in between. */
+.motion .what {
+  position: relative;
+  z-index: 1;
+  margin-top: -100svh;
 }
 
 .motion .what-stage {
@@ -234,6 +257,7 @@ html:not(.motion) .still,
   top: 42%;
   width: min(320px, 32vw);
   opacity: 0;
+  visibility: hidden;
 }
 
 .motion .beat--l {
@@ -252,138 +276,25 @@ html:not(.motion) .still,
   opacity: 0;
 }
 
-/* ---------- 6.4 The first hackathon ---------- */
+/* ---------- 6.4 The first hackathon (the card itself is in event-card.css) ---------- */
 
 .event-stage {
-  padding: var(--s24) var(--inset-r) var(--s24) var(--inset-l);
-}
-
-.event-card-wrap {
-  position: relative;
-}
-
-.event-card {
-  --c: 28px;
-  position: relative;
-  min-height: 560px;
-  padding: var(--s16);
-  overflow: hidden;
-  background: var(--surface);
-}
-
-.event-info {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--s6);
-  max-width: 520px;
-  min-height: 100%;
-}
-
-.tag {
-  display: flex;
-  align-items: center;
-  gap: var(--s2);
-  font: 700 14px/1 var(--hr-font-head);
-  letter-spacing: 0.05em;
-}
-
-.tag::before {
-  content: '';
-  width: 8px;
-  height: 8px;
-  background: var(--hr-green);
-}
-
-.event-info h2 {
-  font-size: clamp(40px, 5vw, 64px);
-}
-
-.event-info dl {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: var(--s3) var(--s6);
-  margin: var(--s2) 0 0;
-}
-
-.event-info dt {
-  color: var(--muted);
-}
-
-.event-info dd {
-  margin: 0;
-  font-weight: 600;
-}
-
-.event-date {
-  position: absolute;
-  right: var(--s16);
-  bottom: var(--s8);
-  font: 800 clamp(96px, 16vw, 220px) / 0.9 var(--hr-font-head);
-  letter-spacing: -0.03em;
-  white-space: nowrap;
-}
-
-/* the giant date, with outlined copies stepping up behind it */
-.event-date span {
-  position: absolute;
-  inset: 0;
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--hr-green);
-}
-
-.event-date .o1 {
-  transform: translate(-24px, -64px);
-}
-
-.event-date .o2 {
-  opacity: 0.5;
-  transform: translate(-48px, -128px);
-}
-
-/* the page's one amber highlight */
-.sticker {
-  position: absolute;
-  top: calc(var(--s8) * -1);
-  right: var(--s8);
-  z-index: 3;
-  display: grid;
-  place-items: center;
-  width: 136px;
-  height: 136px;
-  border-radius: 50%;
-  background: var(--hr-amber);
-  color: var(--hr-ink);
-  font: 800 22px/1 var(--hr-font-head);
-  text-decoration: none;
-  transform: rotate(-12deg);
-}
-
-.sticker::after {
-  content: '';
-  position: absolute;
-  inset: 8px;
-  border: 1.5px dashed var(--hr-ink);
-  border-radius: 50%;
-  opacity: 0.5;
+  padding: var(--s16) var(--inset-r) var(--s24) var(--inset-l);
 }
 
 .motion .event-stage {
   display: grid;
   align-items: center;
-  height: 100svh;
+  min-height: 100svh;
   padding: calc(var(--header) + var(--s12)) var(--inset-r) var(--s16) var(--inset-l);
 }
 
 .motion .event-card-wrap {
-  height: 100%;
   transform: scale(0.62);
 }
 
 .motion .event-card {
-  height: 100%;
+  min-height: calc(100svh - var(--header) - var(--s12) - var(--s16));
 }
 
 /* ---------- 6.6 Sponsor call ---------- */
@@ -432,6 +343,9 @@ html:not(.motion) .still,
 }
 
 .sponsor-mail {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--on-dark);
   text-underline-offset: 3px;
 }
@@ -440,27 +354,49 @@ html:not(.motion) .still,
   background-color: #11261e;
 }
 
+/* ---------- Wide screens: the beats are plain text beside the H ---------- */
+
+@media (min-width: 701px) {
+  .beat.bracket-panel {
+    padding: 0;
+  }
+
+  .beat.bracket-panel::before,
+  .beat.bracket-panel::after,
+  .beat .h-steps {
+    display: none;
+  }
+
+  .beat .panel-in {
+    margin: 0;
+    padding: 0;
+    background: none;
+    clip-path: none;
+  }
+}
+
 /* ---------- Narrow screens ---------- */
 
 @media (max-width: 900px) {
-  .event-card {
-    padding: var(--s8) var(--s6);
-  }
-
-  .event-date {
-    right: var(--s6);
-    bottom: var(--s6);
-  }
-
-  .sticker {
-    right: var(--s4);
-    width: 104px;
-    height: 104px;
-    font-size: 18px;
-  }
-
   .sponsor-panel {
     padding: var(--s8) var(--s6);
+  }
+
+  .sponsor-call {
+    padding-top: calc(var(--s24) + var(--s12));
+    padding-bottom: calc(var(--s24) + var(--s12));
+  }
+
+  .st-steps {
+    display: flex;
+    justify-content: center;
+  }
+
+  .motion .st-steps {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: var(--s16);
   }
 }
 
@@ -469,15 +405,49 @@ html:not(.motion) .still,
     width: 88vw;
   }
 
+  .what-stage {
+    gap: var(--s8);
+    padding-top: var(--s16);
+    padding-bottom: var(--s12);
+  }
+
+  .beat h2 {
+    font-size: 26px;
+  }
+
   .motion .what-stage .beat {
     top: auto;
-    bottom: var(--s16);
-    left: var(--s6);
-    right: var(--s6);
+    bottom: var(--s12);
+    left: var(--s4);
+    right: var(--s4);
     width: auto;
   }
 
-  .motion .event-stage {
-    padding: calc(var(--header) + var(--s4)) var(--s4) var(--s8);
+  .motion .giant-word {
+    place-items: end center;
+    padding-bottom: 22svh;
+    font-size: 30vw;
   }
+
+  .event-stage {
+    padding-top: var(--s12);
+    padding-bottom: var(--s16);
+  }
+
+  .motion .event-stage {
+    padding: calc(var(--header) + var(--s8)) var(--s4) var(--s8);
+  }
+
+  .motion .event-card {
+    min-height: calc(100svh - var(--header) - var(--s16));
+  }
+}
+
+/* Without motion the statements are a plain stack: no step marks, and the H behind them stays faint. */
+html:not(.motion) .st-steps {
+  display: none;
+}
+
+html:not(.motion) .ghost {
+  opacity: 0.15;
 }

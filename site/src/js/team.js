@@ -78,3 +78,14 @@ dialog?.addEventListener('click', (e) => {
   if (e.target === dialog) dialog.close();
 });
 dialog?.addEventListener('close', () => from?.focus());
+
+/* ---------- Phones: mark the rows that have more people than fit, for the swipe hint ---------- */
+
+function markSwipeRows() {
+  rows.forEach((row) => {
+    const view = row.querySelector('.tiles');
+    row.classList.toggle('can-swipe', view.scrollWidth > view.clientWidth + 4);
+  });
+}
+markSwipeRows();
+addEventListener('resize', markSwipeRows);

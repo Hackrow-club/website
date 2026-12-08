@@ -1,8 +1,10 @@
 // Home page: hero intro, then the scroll story. One fixed canvas holds the 3D H;
 // each section writes to the same `h` state and the canvas just draws it.
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { reduced } from './site.js';
 import { initHero } from './hero.js';
+import '../styles/event-card.css';
 import '../styles/home.css';
 
 const root = document.documentElement;
@@ -48,34 +50,50 @@ if (!reduced) {
       .fromTo(h, { op: 0, sc: 1.1, rx: 0.1, ry: -0.5 }, { op: 1, sc: 1.1, rx: 0.12, ry: -0.2, ease: 'none', immediateRender: false }, 0);
 
     // 6.2 Statements, one at a time, on ink. The H sits small behind them.
+    // The current line is in the middle. When the next one arrives, the line before it
+    // moves up and dims to 20%; the one before that goes. Nothing sits on top of anything.
     const lines = gsap.utils.toArray('.st-line');
+    const steps = gsap.utils.toArray('.st-steps li');
+    const gap = narrow ? 32 : 48;
+    const setStep = (index) => steps.forEach((el, i) => el.classList.toggle('is-on', i === index));
+
     const statements = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
         trigger: '.statements-stage',
         start: 'top top',
+        // The next section is pulled up by one screen in home.css, so it is in place the
+        // moment this pin ends: no empty screen of paper between the two.
         end: narrow ? '+=200%' : '+=300%',
         pin: true,
         scrub: 0.6,
+        invalidateOnRefresh: true,
+        onUpdate: ({ progress: p }) => setStep(p < 0.32 ? 0 : p < 0.62 ? 1 : 2),
       },
     });
     statements.to(h, { op: 0.24, sc: 0.5, rx: 0.1, ry: -0.2, duration: 0.06, immediateRender: false }, 0);
     lines.forEach((line, i) => {
       const t = i * 0.3;
+      const next = lines[i + 1];
       statements.fromTo(line, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.07, ease: 'power2.out' }, t + 0.02);
-      if (i < lines.length - 1) statements.to(line, { opacity: 0.2, duration: 0.06 }, t + 0.28);
+      if (!next) return;
+      // step up by half of this line and half of the next, plus the gap
+      const up = () => -(line.offsetHeight / 2 + next.offsetHeight / 2 + gap);
+      statements.to(line, { opacity: 0.2, y: up, duration: 0.07, ease: 'power2.inOut' }, t + 0.3);
+      if (lines[i + 2]) statements.to(line, { opacity: 0, y: () => up() - 32, duration: 0.06 }, t + 0.6);
     });
-    // after the last one: it goes, and the ink fades to paper in place
+    // after the last one: both lines go, and the ink fades to paper in place
     statements
-      .to(lines[lines.length - 1], { opacity: 0, duration: 0.05 }, 0.86)
-      .to('.statements-bg', { opacity: 0, duration: 0.12 }, 0.88);
+      .to(lines.slice(-2), { opacity: 0, duration: 0.05 }, 0.9)
+      .to('.st-steps', { opacity: 0, duration: 0.05 }, 0.9)
+      .to('.statements-bg', { opacity: 0, duration: 0.1 }, 0.9);
 
     // 6.3 What HackRow is. The H turns about 120 degrees per beat and tilts a little.
     const beats = gsap.utils.toArray('.beat');
     const showBeat = (index) =>
       beats.forEach((el, i) =>
         gsap.to(el, {
-          opacity: i === index ? 1 : 0,
+          autoAlpha: i === index ? 1 : 0,
           y: i === index ? 0 : 12,
           duration: i === index ? 0.45 : 0.3,
           ease: 'power2.out',
@@ -92,7 +110,7 @@ if (!reduced) {
         pin: true,
         scrub: 0.8,
         onUpdate: ({ progress: p }) => {
-          const index = p < 0.04 ? -1 : p < 0.28 ? 0 : p < 0.52 ? 1 : p < 0.76 ? 2 : -1;
+          const index = p < 0.015 ? -1 : p < 0.28 ? 0 : p < 0.52 ? 1 : p < 0.76 ? 2 : -1;
           if (index !== current) {
             current = index;
             showBeat(index);
@@ -112,17 +130,22 @@ if (!reduced) {
       .to('.giant-word', { opacity: 1, duration: 0.04 }, 0.74)
       .to(h, { px: narrow ? -0.18 : -0.22, duration: 0.04 }, 0.74)
       .to(h, { px: narrow ? 0.18 : 0.22, duration: 0.1 }, 0.78)
-      .to(h, { px: 0, py: 0.55, sc: 0.15, op: 0, duration: 0.12, ease: 'power2.in' }, 0.88)
-      .to('.giant-word', { opacity: 0, duration: 0.04 }, 0.96);
+      .to(h, { px: 0, py: 0.55, sc: 0.15, op: 0, duration: 0.12, ease: 'power2.in' }, 0.88);
+    // The giant word stays and scrolls away with its section, so the screen is never empty
+    // between this section and the event card.
 
-    // 6.4 The event card grows until it fills the screen.
+    // On a wide screen the full card then holds for half a screen of scroll (styleframe 3).
+    // On a phone the card can be taller than the screen, so it just scrolls.
+    if (!narrow) ScrollTrigger.create({ trigger: '.event-stage', start: 'top top', end: '+=50%', pin: true });
+
+    // 6.4 The event card grows as it comes in, and is full size when it reaches the top.
     gsap.fromTo(
       '.event-card-wrap',
       { scale: 0.62 },
       {
         scale: 1,
         ease: 'none',
-        scrollTrigger: { trigger: '.event-stage', start: 'top top', end: '+=100%', pin: true, scrub: 0.6 },
+        scrollTrigger: { trigger: '.event-stage', start: 'top bottom', end: 'top top', scrub: 0.6 },
       }
     );
   });

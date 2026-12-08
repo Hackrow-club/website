@@ -16,10 +16,16 @@ initializeApp();
 const db = getFirestore();
 
 const REGION = 'asia-south1';
-const ORIGINS = (process.env.ALLOWED_ORIGINS || 'https://hackrow.club,http://localhost:5173')
+const ORIGINS = (
+  process.env.ALLOWED_ORIGINS ||
+  'https://hackrow.club,https://www.hackrow.club,https://hackrow-club.github.io,http://localhost:5173'
+)
   .split(',')
-  .map((s) => s.trim());
-const IP_SALT = process.env.IP_SALT || 'hackrow';
+  .map((s) => s.trim())
+  .filter(Boolean);
+// No default on purpose: with a known salt, the hashed IPs in rateLimits could be reversed.
+// Set IP_SALT in backend/functions/.env before deploying. Without it every form answers 500.
+const IP_SALT = process.env.IP_SALT || '';
 const LIMIT_PER_MINUTE = 10;
 
 /* ---------- Schemas: what each form accepts ---------- */
@@ -121,8 +127,19 @@ function cors(req, res) {
 }
 
 // Simple per-IP limit, kept as short-lived documents. Turn on the TTL policy for rateLimits.expiresAt.
+// The caller's address. X-Forwarded-For is a list that each proxy adds to on the right:
+// everything on the left is typed by the caller and can be faked to dodge the limit, so
+// only the last entry (added by Google's front end, the one hop we trust) is used.
+function clientIp(req) {
+  const hops = String(req.headers['x-forwarded-for'] || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  return hops[hops.length - 1] || req.ip || req.socket?.remoteAddress || 'unknown';
+}
+
 async function tooMany(req) {
-  const ip = String(req.headers['x-forwarded-for'] || req.ip || '').split(',')[0].trim();
+  const ip = clientIp(req);
   const bucket = Math.floor(Date.now() / 60000);
   const ref = db.collection('rateLimits').doc(`${sha(IP_SALT + ip).slice(0, 24)}_${bucket}`);
   return db.runTransaction(async (tx) => {
@@ -152,6 +169,11 @@ function formEndpoint(name) {
 
     // Honeypot: bots fill the hidden field. Pretend it worked.
     if (body.website) return res.status(200).json({ ok: true });
+
+    if (!IP_SALT) {
+      console.error('IP_SALT is not set. Add it to backend/functions/.env and deploy again.');
+      return res.status(500).json({ ok: false, error: 'server' });
+    }
 
     try {
       if (await tooMany(req)) return res.status(429).json({ ok: false, error: 'rate' });

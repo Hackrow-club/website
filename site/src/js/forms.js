@@ -1,8 +1,15 @@
-// Shared form handling: client-side checks, then POST to the Firebase backend (../backend).
-// Set VITE_API_BASE to the functions URL, e.g. https://asia-south1-<project>.cloudfunctions.net
+// Shared form handling: client-side checks, then one of two ways to send.
+//
+//   VITE_API_BASE set    POST to the Firebase backend (../backend), e.g.
+//                        https://asia-south1-<project>.cloudfunctions.net
+//   VITE_API_BASE empty  no backend yet: the form opens the visitor's own email app with a
+//                        message to hello@hackrow.club already written, and says so on the page.
 import '../styles/forms.css';
 
 const BASE = (import.meta.env.VITE_API_BASE || '').replace(/\/$/, '');
+const INBOX = 'hello@hackrow.club';
+
+export const hasBackend = Boolean(BASE);
 
 export async function api(path, { method = 'GET', body } = {}) {
   if (!BASE) throw new Error('VITE_API_BASE is not set');
@@ -24,20 +31,26 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
  * @param {HTMLFormElement} form  fields need a name, an id, and an <p class="error" id="{id}-error" hidden>
- * @param {{ path: string, success: string, failure?: string }} options
+ * @param {{ path: string, success: string, failure?: string, subject?: string }} options
+ *   path     backend endpoint
+ *   subject  subject line of the email used when there is no backend
  */
-export function bindForm(form, { path, success, failure }) {
+export function bindForm(form, { path, success, failure, subject = 'Message from hackrow.club' }) {
+  if (!form) return;
   const status = form.querySelector('.status');
   const submit = form.querySelector('button[type="submit"]');
   const fields = [...form.elements].filter((el) => el.name && el.name !== 'website' && el.type !== 'submit');
 
   const errorEl = (el) => document.getElementById(`${el.id}-error`);
-  const labelOf = (el) => (form.querySelector(`label[for="${el.id}"]`)?.textContent || el.name).trim().toLowerCase();
+  const labelText = (el) => (form.querySelector(`label[for="${el.id}"]`)?.textContent || el.name).trim();
+  const labelOf = (el) => labelText(el).toLowerCase();
 
   function setError(el, message) {
     const out = errorEl(el);
-    out.hidden = !message;
-    out.textContent = message || '';
+    if (out) {
+      out.hidden = !message;
+      out.textContent = message || '';
+    }
     if (message) el.setAttribute('aria-invalid', 'true');
     else el.removeAttribute('aria-invalid');
   }
@@ -56,6 +69,24 @@ export function bindForm(form, { path, success, failure }) {
     return '';
   }
 
+  function say(message, link) {
+    status.textContent = message;
+    if (link) {
+      const a = document.createElement('a');
+      a.href = link;
+      a.textContent = 'Open the email again';
+      status.append(' ', a, '.');
+    }
+  }
+
+  // No backend: hand the message to the visitor's own email app.
+  function sendByEmail() {
+    const lines = fields.filter((el) => el.value.trim()).map((el) => `${labelText(el)}: ${el.value.trim()}`);
+    const href = `mailto:${INBOX}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+    say(`Your email app should open with the message ready. Press send there and it reaches us. If nothing opens, write to ${INBOX}.`, href);
+    location.href = href;
+  }
+
   fields.forEach((el) => el.addEventListener('input', () => el.hasAttribute('aria-invalid') && setError(el, check(el))));
 
   form.addEventListener('submit', async (e) => {
@@ -68,9 +99,12 @@ export function bindForm(form, { path, success, failure }) {
       if (message && !firstBad) firstBad = el;
     });
     if (firstBad) return firstBad.focus();
+    if (form.elements.website?.value) return say(success); // honeypot: a bot filled the hidden field
+
+    if (!hasBackend) return sendByEmail();
 
     const body = Object.fromEntries(fields.map((el) => [el.name, el.value.trim()]));
-    body.website = form.elements.website?.value || ''; // honeypot
+    body.website = '';
 
     submit.disabled = true;
     try {
@@ -80,20 +114,14 @@ export function bindForm(form, { path, success, failure }) {
         form.querySelector('[aria-invalid="true"]')?.focus();
         return;
       }
-      if (res.status === 429) {
-        status.textContent = 'Too many tries. Please wait a minute and try again.';
-        return;
-      }
-      if (res.status === 403 && json.error === 'closed') {
-        status.textContent = 'Registration isn’t open yet.';
-        return;
-      }
+      if (res.status === 429) return say('Too many tries. Please wait a minute and try again.');
+      if (res.status === 403 && json.error === 'closed') return say('Registration is not open yet.');
       if (!res.ok || !json.ok) throw new Error(`Backend answered ${res.status}`);
       form.reset();
-      status.textContent = success;
+      say(success);
     } catch (err) {
       console.warn(`${path} failed:`, err);
-      status.textContent = failure || 'That didn’t go through. Please try again, or email hello@hackrow.club.';
+      say(failure || `That did not go through. Please try again, or write to ${INBOX}.`);
     } finally {
       submit.disabled = false;
     }

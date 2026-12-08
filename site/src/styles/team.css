@@ -21,7 +21,8 @@
 }
 
 .rows {
-  padding-bottom: var(--s24);
+  padding-bottom: var(--s16);
+  overflow-x: clip; /* rows slide in from the right; that must never widen the page */
 }
 
 .row {
@@ -31,6 +32,10 @@
   gap: var(--s8);
   padding: var(--s8) 0;
   border-top: 1px solid var(--line);
+}
+
+.row-hint {
+  display: none;
 }
 
 .row-name {
@@ -89,6 +94,17 @@
   background: var(--surface);
   color: var(--muted);
   font-size: 13px;
+}
+
+/* the branded tile that stands in until a real photo arrives */
+.ph--mark::before {
+  content: '';
+  width: 44%;
+  aspect-ratio: 118 / 100;
+  background: var(--hr-green);
+  opacity: 0.28;
+  -webkit-mask: var(--mark) center / contain no-repeat;
+  mask: var(--mark) center / contain no-repeat;
 }
 
 .ph img {
@@ -187,12 +203,38 @@ figcaption span {
   margin-top: var(--s8);
 }
 
+/* ---------- Join the team ---------- */
+
+.team-join {
+  padding-bottom: var(--s24);
+}
+
+.join-panel {
+  --c: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s8);
+  padding: var(--s12);
+  background: var(--surface);
+}
+
+.join-panel h2 {
+  margin-bottom: var(--s2);
+  font-size: clamp(28px, 3.5vw, 40px);
+}
+
+.join-panel p {
+  max-width: 48ch;
+  color: var(--muted);
+}
+
 @media (max-width: 900px) {
   .page-head {
     grid-template-columns: 1fr;
     gap: var(--s4);
     padding-top: var(--s16);
-    padding-bottom: var(--s8);
+    padding-bottom: var(--s4);
   }
 
   .page-head p {
@@ -200,10 +242,21 @@ figcaption span {
     font-size: 16px;
   }
 
+  .team-page .h-row {
+    margin: var(--s6) 0;
+  }
+
   .row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--s4);
     padding: var(--s6) 0;
+  }
+
+  .row-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s4);
   }
 
   .row-name {
@@ -211,15 +264,56 @@ figcaption span {
     font-size: 24px;
   }
 
+  /* a small bracketed hint on rows that have more people than fit */
+  .row.can-swipe .row-hint {
+    position: relative;
+    display: block;
+    flex: none;
+    padding: var(--s1) var(--s3);
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .row-hint::before,
+  .row-hint::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    border: 2px solid var(--hr-green);
+  }
+
+  .row-hint::before {
+    left: 0;
+    border-right: 0;
+  }
+
+  .row-hint::after {
+    right: 0;
+    border-left: 0;
+  }
+
+  /* The swipe row runs edge to edge: the same space is taken off each side and put back
+     as padding, so the lead's bracket has room and the next tile peeks in on the right. */
   .tiles {
     overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding-right: var(--s6);
-    margin-right: calc(var(--s6) * -1);
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-left: var(--s6);
+    scrollbar-width: none;
+    margin: 0 calc(var(--s6) * -1);
+    padding: var(--s3) var(--s6);
+  }
+
+  .tiles::-webkit-scrollbar {
+    display: none;
   }
 
   .tiles-track {
     gap: var(--s6);
+    padding-right: var(--s6);
   }
 
   .person {
@@ -237,12 +331,27 @@ figcaption span {
     height: 180px;
   }
 
+  .lead::before {
+    left: calc(var(--s3) * -1);
+  }
+
+  .lead::after {
+    right: calc(var(--s3) * -1);
+  }
+
   .tiles-track::before {
     left: 84px;
     top: 82px;
   }
 
   .bio-card {
+    padding: var(--s8) var(--s6);
+  }
+
+  .join-panel {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s6);
     padding: var(--s8) var(--s6);
   }
 }
