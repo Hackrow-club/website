@@ -68,6 +68,23 @@ The repo root is the `website/` folder (the build reads `brand/kit/`, which sits
 
 To test the Pages build locally: `VITE_BASE=/website/ npm run build && npm run preview`.
 
+## Free tier setup (Firestore, no Cloud Functions)
+
+The forms write to Firestore over REST and `/admin/` reads it after a Firebase sign-in. Nothing here needs the Blaze plan.
+
+1. Firebase console: create a project, add a Firestore database, then Authentication > Sign-in method > **Email/Password**.
+2. Authentication > Settings > User actions: turn **off** "Enable create (sign-up)", so only accounts you add exist.
+3. Authentication > Users: add yourself and each admin.
+4. Firestore: create a collection `admins` with one document per admin, **document id = that user's UID** (copy it from the Users tab). Fields can be empty.
+5. Deploy the rules: `cd backend && firebase deploy --only firestore`.
+6. Project settings > General: copy the project id and Web API key into GitHub Variables `VITE_FIREBASE_PROJECT_ID` and `VITE_FIREBASE_API_KEY` (and into `site/.env` for local work).
+7. Authentication > Settings > Authorized domains: add your Pages domain (and `hackrow.club`).
+8. Optional: in Google Cloud > APIs & Services > Credentials, restrict the API key to your site's address (HTTP referrers).
+
+The admin page is at `/admin/`. It is not linked or in the sitemap, and it is `noindex`. What protects the data is the rules, not the hidden address.
+
+Limits to know: there is no per-IP rate limit without functions (App Check is the free option if spam shows up). Free-tier quota is 50,000 reads and 20,000 writes a day. The admin counts use cheap aggregate queries, but opening a list reads every entry in it.
+
 ## Left out on purpose
 
 - Disc wheel on Home: waits for real team photos.

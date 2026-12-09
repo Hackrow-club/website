@@ -125,6 +125,8 @@ export default defineConfig(({ mode }) => {
         input: {
           ...Object.fromEntries(PAGES.map(([name, dir]) => [name, resolve(root, dir, 'index.html')])),
           notFound: resolve(root, '404.html'),
+          // admin/ is built but kept out of PAGES, so it is not in the sitemap or linked from the site (it is also noindex).
+          ...(existsSync(resolve(root, 'admin/index.html')) ? { admin: resolve(root, 'admin/index.html') } : {}),
           // schools/ is kept in the repo but is not built or linked: schools come later.
         },
       },
