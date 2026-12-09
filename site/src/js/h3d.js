@@ -27,6 +27,8 @@ export function webglAvailable() {
 export function createH(canvas, state) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  renderer.outputColorSpace = THREE.SRGBColorSpace; // brand hex in, the same hex out
+  renderer.toneMapping = THREE.NoToneMapping;
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(FOV, 1, 1, 100);
@@ -42,7 +44,7 @@ export function createH(canvas, state) {
     if (!fill || fill === 'none') continue;
     const color = new THREE.Color().setStyle(fill);
     const isBar = color.getHex() === AMBER;
-    const material = new THREE.MeshStandardMaterial({ color, roughness: 0.6, metalness: 0 });
+    const material = new THREE.MeshStandardMaterial({ color, roughness: 1, metalness: 0 });
     const d = isBar ? depth * 0.75 : depth;
     for (const shape of SVGLoader.createShapes(path)) {
       const geometry = new THREE.ExtrudeGeometry(shape, {
@@ -71,11 +73,14 @@ export function createH(canvas, state) {
   scene.add(spinner);
 
   // Matte, no glow: one soft key, one fill, a paper-coloured sky.
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xdde8e0, 0.55));
-  const key = new THREE.DirectionalLight(0xffffff, 0.65);
+  // Three.js lights are physical: a matte surface shows its own colour when the light
+  // reaching it adds up to about pi. These add up to that on the faces turned to the
+  // viewer, so they read as brand green #13805A and amber #F2B33D; the sides stay darker.
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xf3f6ee, 1.85));
+  const key = new THREE.DirectionalLight(0xffffff, 1.4);
   key.position.set(2, 2.6, 4);
   scene.add(key);
-  const fill = new THREE.DirectionalLight(0xffffff, 0.3);
+  const fill = new THREE.DirectionalLight(0xffffff, 0.45);
   fill.position.set(-3, -1, 2);
   scene.add(fill);
 

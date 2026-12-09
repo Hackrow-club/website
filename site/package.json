@@ -10,7 +10,8 @@
     "prebuild": "node scripts/sync-brand.mjs",
     "build": "vite build",
     "preview": "vite preview",
-    "check:content": "node scripts/check-placeholders.mjs"
+    "check:content": "node scripts/check-placeholders.mjs",
+    "check:source": "node scripts/check-placeholders.mjs --src"
   },
   "dependencies": {
     "gsap": "^3.12.5",

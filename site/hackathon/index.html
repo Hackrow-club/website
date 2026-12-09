@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The first HackRow hackathon</title>
+  <meta name="description" content="The first HackRow hackathon is being planned. It will be free to enter and it is open to students. Date, city and format are to be announced.">
+  <link rel="canonical" href="https://hackrow.club/hackathon/">
+  <meta property="og:title" content="The first HackRow hackathon">
+  <meta property="og:description" content="The first HackRow hackathon is being planned. It will be free to enter and it is open to students. Date, city and format are to be announced.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hackrow.club/hackathon/">
+  <meta property="og:image" content="/og.png">
+  <meta name="theme-color" content="#FBFBF7">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <!--include:theme-script-->
+  <script type="module" src="/src/js/pages.js"></script>
+</head>
+<body data-page="hackathon">
+<!--include:header page=hackathon-->
+<!--include:drawer-->
+
+<main id="main" class="pg pg--hackathon">
+
+  <section class="top top--event wrap" id="top" data-section data-title="The first hackathon">
+    <div class="event-wrap">
+      <article class="event cut">
+        <div class="event-copy">
+          <h1>The first HackRow hackathon</h1>
+          <p class="lead">It is being planned now. It will be free to enter, and it is open to students in school or college.</p>
+          <div class="actions">
+            <a class="btn btn--green" href="#notify">Get notified</a>
+          </div>
+        </div>
+        <p class="soon" aria-hidden="true"><span class="o2">Soon</span><span class="o1">Soon</span>Soon</p>
+      </article>
+      <a class="sticker" href="#notify">Get<br>notified</a>
+    </div>
+  </section>
+
+  <section class="sec sec--tight wrap" id="what" data-section data-title="What a hackathon is">
+    <div class="split">
+      <h2 data-reveal>What a hackathon is</h2>
+      <div class="brk">
+        <p class="statement" style="max-width:none">You build something that works, in a team, before the time runs out.</p>
+        <p style="margin-top:var(--s4)">A hackathon is an event where students work in small teams to build something that works, such as an app, a website or a tool. There is a set amount of time, and at the end each team shows what it made.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--tight wrap" id="facts" data-section data-title="What is decided">
+    <h2 data-reveal>What is decided, and what is not</h2>
+    <div class="facts">
+      <div class="panel cut">
+        <h3>Decided</h3>
+        <ul>
+          <li>Free to enter</li>
+          <li>Open to students, in school or college</li>
+          <li>Run by students</li>
+        </ul>
+      </div>
+      <div class="panel panel--line">
+        <h3>Not decided yet</h3>
+        <dl>
+          <div><dt>Date</dt><dd>To be announced</dd></div>
+          <div><dt>City</dt><dd>To be announced</dd></div>
+          <div><dt>Format</dt><dd>To be announced</dd></div>
+        </dl>
+        <p>We will put each one on this page as soon as it is set.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ink ink--pattern on-dark" id="notify" data-section data-title="Get notified">
+    <div class="ink-bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="notify cut">
+        <div data-reveal>
+          <h2>Get notified</h2>
+          <p class="lead">Leave your name and email. We write to you once the date and city are set.</p>
+          <p class="muted" style="margin-top:var(--s4)">We use them only to write to you about HackRow. <a href="/privacy/">Privacy</a></p>
+        </div>
+        <form class="form" id="notify-form" novalidate>
+          <div class="field">
+            <label for="n-name">Your name</label>
+            <input id="n-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="n-name-error">
+            <p class="error" id="n-name-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="n-email">Email</label>
+            <input id="n-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="n-email-error">
+            <p class="error" id="n-email-error" hidden></p>
+          </div>
+          <div class="hp" aria-hidden="true"><label for="n-site">Website</label><input id="n-site" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <button class="btn btn--paper" type="submit">Get notified</button>
+          <p class="status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="faq" data-section data-title="Questions">
+    <h2 data-reveal>Questions</h2>
+    <div class="faq" data-faq>
+      <div class="faq-col">
+        <article class="faq-card cut">
+          <h3><button type="button" id="q1" aria-expanded="true" aria-controls="a1">What is a hackathon?<span class="faq-sign" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="a1" role="region" aria-labelledby="q1"><div class="faq-a-in"><p>An event where students work in small teams to build something that works before a deadline. It could be an app, a website or a tool.</p></div></div>
+        </article>
+        <article class="faq-card cut">
+          <h3><button type="button" id="q2" aria-expanded="true" aria-controls="a2">Who can enter?<span class="faq-sign" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="a2" role="region" aria-labelledby="q2"><div class="faq-a-in"><p>Students, in school or college.</p></div></div>
+        </article>
+        <article class="faq-card cut">
+          <h3><button type="button" id="q3" aria-expanded="true" aria-controls="a3">Does it cost anything?<span class="faq-sign" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="a3" role="region" aria-labelledby="q3"><div class="faq-a-in"><p>No. It will be free to enter.</p></div></div>
+        </article>
+        <article class="faq-card cut">
+          <h3><button type="button" id="q4" aria-expanded="true" aria-controls="a4">When and where is it?<span class="faq-sign" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="a4" role="region" aria-labelledby="q4"><div class="faq-a-in"><p>To be announced. The date, city and format are not set yet. Leave your email above and we will write to you when they are.</p></div></div>
+        </article>
+      </div>
+      <div class="faq-col">
+        <article class="faq-card cut">
+          <h3><button type="button" id="q5" aria-expanded="true" aria-controls="a5">Do I need a team or experience?<span class="faq-sign" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="a5" role="region" aria-labelledby="q5"><div class="faq-a-in"><p>The rules are not set yet. We will publish them with the date.</p></div></div>
+        </article>
+        <article class="faq-card cut">
+          <h3><button type="button" id="q6" aria-expanded="true" aria-controls="a6">How do I hear about it?<span class="faq-sign" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="a6" role="region" aria-labelledby="q6"><div class="faq-a-in"><p><a href="#notify">Leave your name and email</a> and we will write to you. You can also follow HackRow on Instagram, LinkedIn, X and YouTube. The links are on the <a href="/contact/">contact page</a>.</p></div></div>
+        </article>
+        <article class="faq-card cut">
+          <h3><button type="button" id="q7" aria-expanded="true" aria-controls="a7">How can my company help?<span class="faq-sign" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="a7" role="region" aria-labelledby="q7"><div class="faq-a-in"><p>Read the <a href="/sponsors/">sponsors page</a>, or write to <a href="mailto:hello@hackrow.club">hello@hackrow.club</a>. We are a new club, so we will tell you plainly what we can offer.</p></div></div>
+        </article>
+        <article class="faq-card cut">
+          <h3><button type="button" id="q8" aria-expanded="true" aria-controls="a8">Who runs it?<span class="faq-sign" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="a8" role="region" aria-labelledby="q8"><div class="faq-a-in"><p>Students. HackRow is a club run by students, and you can see who they are on the <a href="/team/">team page</a>.</p></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!--include:footer-->
+</body>
+</html>
