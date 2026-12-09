@@ -75,9 +75,24 @@
 }
 
 .status {
-  min-height: 1.5em;
   font-weight: 600;
   outline: 0;
+}
+
+/* a message is showing: a green bar down the left, on the page colour */
+.status:not(:empty) {
+  padding: var(--s3) var(--s4);
+  border-left: 3px solid var(--hr-green);
+  background: var(--bg);
+}
+
+.status a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.form .consent {
+  margin-top: calc(var(--s3) * -1);
 }
 
 /* Honeypot: off screen, not display:none, so simple bots still fill it in. */

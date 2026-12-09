@@ -16,6 +16,8 @@ const GUIDE_X = [0, 20, 46, 72, 98, 118];
 const LOGO_W = 717.19; // viewBox width of the full logo
 const H_CENTRE_X = 59; // centre of the H inside it
 const LIT_COUNT = 12; // marks the light runs over, last one is the centre
+const LIT_COUNT_PHONE = 6;
+const PHONE_SECONDS = 1.6; // DESIGN-FLOW section 12: on phones the whole intro is this long
 
 export function initHero({ reduced, onDone }) {
   const hero = q('#hero');
@@ -92,7 +94,7 @@ export function initHero({ reduced, onDone }) {
     // the lit marks are separate small drawings laid over the field
     row
       .filter((m) => m._x <= centre._x)
-      .slice(-LIT_COUNT)
+      .slice(-(small ? LIT_COUNT_PHONE : LIT_COUNT))
       .forEach((m) => {
         const s = document.createElementNS(NS, 'svg');
         s.setAttribute('viewBox', '0 0 118 100');
@@ -208,6 +210,12 @@ export function initHero({ reduced, onDone }) {
       .fromTo('.hero .under', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, 'out+=0.55')
       .fromTo('.hero .under .btn', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.06, ease: 'power2.out' }, 'out+=0.6')
       .to('.hero .cue', { opacity: 1, duration: 0.4 }, 'out+=0.9');
+
+    // Phones: the same sequence, played faster, so the buttons are there after about 1.6 s.
+    if (innerWidth <= 700) {
+      tl.delay(0.1);
+      tl.timeScale(tl.duration() / PHONE_SECONDS);
+    }
   }
 
   /* ----- go ----- */

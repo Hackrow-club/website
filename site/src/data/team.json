@@ -1,20 +1,62 @@
 {
-  "_how_to_use": "Each team is one row. Until real people exist, 'placeholders' draws that many bracket tiles (the first is the lead). To add someone, replace 'placeholders' with a 'people' list. The first person is the lead. Only add people who have sent the bios form. Photos go in public/team/.",
+  "_how_to_use": "One line per person, first names only. Each team is one row on the Team page, in this order. To add someone, copy a line inside the team's people list and change the name and role. To move or remove someone, move or delete their line. \"lead\": true draws the green bracket frame round that person. Optional: \"photo\": \"/team/name.jpg\" (put the file in public/team/; without it the branded tile shows), \"bio\": \"...\" and \"links\": [{ \"label\": \"LinkedIn\", \"href\": \"https://...\" }] make the tile open a card.",
   "teams": [
-    { "id": "leadership", "name": "Leadership", "placeholders": 2 },
-    { "id": "outreach", "name": "Outreach", "placeholders": 4 },
-    { "id": "operations", "name": "Operations", "placeholders": 3 },
-    { "id": "design", "name": "Design", "placeholders": 3 },
-    { "id": "tech", "name": "Tech", "placeholders": 5 },
-    { "id": "programs", "name": "Programs", "placeholders": 3 },
-    { "id": "content", "name": "Content", "placeholders": 3 },
-    { "id": "partnerships", "name": "Partnerships", "placeholders": 3 }
-  ],
-  "_person_example": {
-    "name": "Full name",
-    "role": "Role",
-    "photo": "/team/full-name.jpg",
-    "bio": "From the bios form.",
-    "links": [{ "label": "LinkedIn", "href": "https://example.com" }]
-  }
+    {
+      "id": "leadership",
+      "name": "Leadership",
+      "people": [
+        { "name": "Rishabh", "role": "President", "lead": true },
+        { "name": "Manveer", "role": "Vice President" },
+        { "name": "Shubhra", "role": "Vice President" }
+      ]
+    },
+    {
+      "id": "partnerships-outreach",
+      "name": "Partnerships and Outreach",
+      "people": [
+        { "name": "Akelesh", "role": "Partnerships" },
+        { "name": "Ishika", "role": "Outreach" }
+      ]
+    },
+    {
+      "id": "finance-fundraising",
+      "name": "Finance and Fundraising",
+      "people": [
+        { "name": "Tanishka", "role": "Finance" }
+      ]
+    },
+    {
+      "id": "programs",
+      "name": "Programs",
+      "people": [
+        { "name": "Kartik", "role": "Programs" }
+      ]
+    },
+    {
+      "id": "tech",
+      "name": "Tech",
+      "people": [
+        { "name": "Parth", "role": "Lead", "lead": true },
+        { "name": "Dwij", "role": "Tech" },
+        { "name": "Shubhra", "role": "Tech" },
+        { "name": "Dheyay", "role": "Tech" }
+      ]
+    },
+    {
+      "id": "design",
+      "name": "Design",
+      "people": [
+        { "name": "Namra", "role": "Lead", "lead": true },
+        { "name": "Vamsi", "role": "Design" },
+        { "name": "Shivaansh", "role": "Design" }
+      ]
+    },
+    {
+      "id": "content-social",
+      "name": "Content and Social",
+      "people": [
+        { "name": "Raanesh", "role": "Content and social" }
+      ]
+    }
+  ]
 }

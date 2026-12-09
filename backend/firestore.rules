@@ -1,13 +1,94 @@
 rules_version = '2';
 
-// All writes go through the Cloud Functions (Admin SDK, which bypasses these rules),
-// so the browser can never read or write registrations directly.
-// The only thing the public can read is the event listing.
+// No Cloud Functions (free Spark plan): the website writes to Firestore directly through the REST API,
+// so these rules are the only gatekeeper. The public can:
+//   - CREATE one document in each of the four form collections, if it passes the checks below
+//   - READ the single document config/registration (just { open, eventId })
+// Nobody can read, update or delete anything from the browser, except admins: signed-in users who have a
+// document admins/{their uid}. Create those documents by hand in the Firebase console (nothing here can write them).
+//
+// Open registration by creating config/registration in the console: { open: true, eventId: "first-hackathon" }.
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /events/{eventId} {
-      allow read: if true;
-      allow write: if false;
+
+    function isAdmin() {
+      return request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function str(d, k, max) {
+      return d[k] is string && d[k].size() > 0 && d[k].size() <= max;
+    }
+    function optStr(d, k, max) {
+      return !(k in d) || (d[k] is string && d[k].size() > 0 && d[k].size() <= max);
+    }
+    function isEmail(d) {
+      return str(d, 'email', 254) && d.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$');
+    }
+    function stamped(d) {
+      return d.createdAt == request.time && d.source == 'website';
+    }
+
+    match /config/registration {
+      allow get: if true;
+      allow list: if false;
+      allow write: if isAdmin();
+    }
+
+    match /notifySignups/{id} {
+      allow read, delete: if isAdmin();
+      allow create: if request.resource.data.keys().hasOnly(['name', 'email', 'source', 'createdAt'])
+        && request.resource.data.keys().hasAll(['name', 'email', 'source', 'createdAt'])
+        && str(request.resource.data, 'name', 100)
+        && isEmail(request.resource.data)
+        && stamped(request.resource.data);
+    }
+
+    match /sponsorInquiries/{id} {
+      allow read, delete: if isAdmin();
+      allow create: if request.resource.data.keys().hasOnly(['name', 'organisation', 'email', 'message', 'source', 'createdAt'])
+        && request.resource.data.keys().hasAll(['name', 'organisation', 'email', 'source', 'createdAt'])
+        && str(request.resource.data, 'name', 100)
+        && str(request.resource.data, 'organisation', 150)
+        && isEmail(request.resource.data)
+        && optStr(request.resource.data, 'message', 2000)
+        && stamped(request.resource.data);
+    }
+
+    match /registrations/{id} {
+      allow read, delete: if isAdmin();
+      allow create: if request.resource.data.keys().hasOnly(['name', 'email', 'phone', 'organisation', 'city', 'eventId', 'source', 'createdAt'])
+        && request.resource.data.keys().hasAll(['name', 'email', 'organisation', 'city', 'eventId', 'source', 'createdAt'])
+        && get(/databases/$(database)/documents/config/registration).data.open == true
+        && request.resource.data.eventId == get(/databases/$(database)/documents/config/registration).data.eventId
+        && str(request.resource.data, 'name', 100)
+        && isEmail(request.resource.data)
+        && optStr(request.resource.data, 'phone', 20)
+        && str(request.resource.data, 'organisation', 150)
+        && str(request.resource.data, 'city', 80)
+        && stamped(request.resource.data);
+    }
+
+    match /schoolRegistrations/{id} {
+      allow read, delete: if isAdmin();
+      allow create: if request.resource.data.keys().hasOnly(['schoolName', 'city', 'state', 'contactName', 'contactRole', 'email', 'phone', 'studentsExpected', 'message', 'source', 'createdAt'])
+        && request.resource.data.keys().hasAll(['schoolName', 'city', 'state', 'contactName', 'contactRole', 'email', 'phone', 'studentsExpected', 'source', 'createdAt'])
+        && str(request.resource.data, 'schoolName', 150)
+        && str(request.resource.data, 'city', 80)
+        && str(request.resource.data, 'state', 80)
+        && str(request.resource.data, 'contactName', 100)
+        && str(request.resource.data, 'contactRole', 100)
+        && isEmail(request.resource.data)
+        && str(request.resource.data, 'phone', 20)
+        && request.resource.data.studentsExpected is int
+        && request.resource.data.studentsExpected >= 1
+        && request.resource.data.studentsExpected <= 5000
+        && optStr(request.resource.data, 'message', 2000)
+        && stamped(request.resource.data);
+    }
+
+    // An admin can read only their own admins document (the admin page uses this to check who is signed in).
+    match /admins/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
     }
 
     match /{document=**} {

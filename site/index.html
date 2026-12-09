@@ -3,16 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HackRow</title>
-  <meta name="description" content="[One line on what HackRow is]">
-  <meta property="og:title" content="HackRow">
-  <meta property="og:description" content="[One line on what HackRow is]">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="/og.png">
-  <meta name="theme-color" content="#FBFBF7">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="/favicon.ico" sizes="48x48">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>HackRow: a hackathon club run by students</title>
+  <meta name="description" content="HackRow is a hackathon club run by students and open to students, in school or college. Our first hackathon is being planned and will be free to enter.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "HackRow",
+    "url": "https://hackrow.club/",
+    "logo": "https://hackrow.club/icon-512.png",
+    "email": "hello@hackrow.club",
+    "sameAs": [
+      "https://instagram.com/hackrow.club",
+      "https://linkedin.com/company/hackrow",
+      "https://x.com/hackrowclub",
+      "https://youtube.com/@hackrow-club"
+    ]
+  }
+  </script>
   <!--include:theme-script-->
   <script type="module" src="/src/js/home.js"></script>
 </head>
@@ -63,9 +71,9 @@
         </svg>
       </h1>
       <div class="under">
-        <p>Open student hackathon club.</p>
+        <p>A hackathon club run by students, open to students.</p>
         <div class="row">
-          <a class="btn btn--green" href="/register/">Register</a>
+          <a class="btn btn--green" href="/register/">Get notified</a>
           <a class="btn btn--ink" href="/sponsors/">Sponsor us</a>
         </div>
       </div>
@@ -78,31 +86,44 @@
     <div class="statements-bg" aria-hidden="true"></div>
     <div class="statements-stage on-dark">
       <img class="ghost" src="/brand/hackrow-icon-mark.svg" alt="" width="520" height="520">
-      <h2 class="st-line">Students teaming up to build from scratch.</h2>
-      <h2 class="st-line">Working prototypes guided by real engineers.</h2>
-      <h2 class="st-line">Open doors for first-time and seasoned builders.</h2>
+      <h2 class="st-line">Students run every part of HackRow.</h2>
+      <h2 class="st-line">Our first hackathon is being planned now.</h2>
+      <h2 class="st-line">It will be free to enter.</h2>
+      <ol class="h-steps st-steps" aria-hidden="true"><li></li><li></li><li></li></ol>
     </div>
   </section>
 
   <!-- 6.3 What HackRow is -->
-  <section class="what" id="about" data-section data-title="What HackRow is">
+  <section class="what" id="what" data-section data-title="What HackRow is">
     <div class="what-stage">
       <div class="still" aria-hidden="true"><img src="/brand/hackrow-icon-mark.svg" alt="" width="520" height="520"></div>
-      <div class="beat beat--l">
-        <h2>[What HackRow runs]</h2>
-        <p>[Two short lines from the Content team.]</p>
+      <div class="beat beat--l bracket-panel">
+        <div class="panel-in">
+          <ol class="h-steps" aria-hidden="true"><li class="is-on"></li><li></li><li></li></ol>
+          <h2>Hackathons</h2>
+          <p>You get a team, a problem and a deadline, and you build something that works before time runs out.</p>
+        </div>
       </div>
-      <div class="beat beat--r">
-        <h2>[Who it is for]</h2>
-        <p>[Two short lines from the Content team.]</p>
+      <div class="beat beat--r bracket-panel">
+        <div class="panel-in">
+          <ol class="h-steps" aria-hidden="true"><li></li><li class="is-on"></li><li></li></ol>
+          <h2>For students</h2>
+          <p>Students, in school or college. It can be your first hackathon.</p>
+        </div>
       </div>
-      <div class="beat beat--l">
-        <h2>[How to take part]</h2>
-        <p>[Two short lines from the Content team.]</p>
+      <div class="beat beat--l bracket-panel">
+        <div class="panel-in">
+          <ol class="h-steps" aria-hidden="true"><li></li><li></li><li class="is-on"></li></ol>
+          <h2>How to take part</h2>
+          <p>Leave your email. We write to you once the date and city are set.</p>
+          <a class="beat-link" href="/register/">Get notified</a>
+        </div>
       </div>
-      <p class="giant-word" aria-hidden="true">[Word]</p>
+      <p class="giant-word" aria-hidden="true">Build</p>
     </div>
   </section>
+
+  <div class="h-row h-row--phone wrap" data-hrow aria-hidden="true"></div>
 
   <!-- 6.4 The first hackathon -->
   <section class="event" id="event" data-section data-title="The first hackathon">
@@ -110,19 +131,18 @@
       <div class="event-card-wrap">
         <article class="event-card cut">
           <div class="event-info">
-            <p class="tag">The first HackRow hackathon</p>
-            <h2>[Event name]</h2>
+            <p class="tag">Being planned now</p>
+            <h2>The first HackRow hackathon</h2>
             <dl>
-              <dt>Date</dt><dd>[date]</dd>
-              <dt>City</dt><dd>[city]</dd>
-              <dt>Venue</dt><dd>[venue]</dd>
-              <dt>Format</dt><dd>In person</dd>
+              <dt>Date, city and format</dt><dd>To be announced</dd>
+              <dt>Entry</dt><dd>Free</dd>
+              <dt>Open to</dt><dd>Students, in school or college</dd>
             </dl>
-            <a class="btn btn--green" href="/register/">Register</a>
+            <a class="btn btn--green" href="/register/">Get notified</a>
           </div>
-          <p class="event-date" aria-hidden="true"><span class="o2">[date]</span><span class="o1">[date]</span>[date]</p>
+          <p class="event-word" aria-hidden="true"><span class="o2">Soon</span><span class="o1">Soon</span>Soon</p>
         </article>
-        <a class="sticker" href="/register/" aria-label="Register for the first HackRow hackathon">Register</a>
+        <a class="sticker" href="/register/" aria-label="Get notified about the first HackRow hackathon">Get<br>notified</a>
       </div>
     </div>
   </section>
@@ -133,8 +153,8 @@
   <section class="sponsor-call on-dark" id="sponsor-call" data-section data-title="Sponsor us">
     <div class="sponsor-call-bg" aria-hidden="true"></div>
     <div class="sponsor-panel cut" data-reveal>
-      <h2>[Sponsor the first HackRow]</h2>
-      <p>[Two lines on why, from the Content and Partnerships teams.]</p>
+      <h2>Sponsor the first HackRow hackathon</h2>
+      <p>We are a new club, so we will tell you plainly what we can offer. Write to hello@hackrow.club.</p>
       <div class="sponsor-actions">
         <a class="btn btn--paper" href="/sponsors/">Sponsor us</a>
         <a class="sponsor-mail" href="mailto:hello@hackrow.club">hello@hackrow.club</a>

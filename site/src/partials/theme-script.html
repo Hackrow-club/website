@@ -1,9 +1,16 @@
+<meta name="theme-color" content="#FBFBF7">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&family=Tektur:wdth,wght@75..100,400..900&display=swap">
 <script>
-  /* Runs before first paint: saved or system colour mode, and whether motion is allowed. */
+  /* Runs before first paint. The site always opens light; only the visitor's own
+     "Invert colours" choice (saved in localStorage) turns it dark. */
   try {
-    var d = document.documentElement, m = localStorage.getItem('hr-mode');
-    if (!m) m = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    if (m === 'dark') d.dataset.mode = 'dark';
+    var d = document.documentElement;
+    if (localStorage.getItem('hr-mode') === 'dark') d.dataset.mode = 'dark';
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion');
   } catch (e) {}
 </script>
