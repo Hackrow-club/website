@@ -29,6 +29,123 @@ function normaliseBase(value = '/') {
 
 const escAttr = (s = '') => String(s).replace(/&(?!\w+;)/g, '&amp;').replace(/"/g, '&quot;');
 
+/** The home page's own description, reused as the club's description in structured data and llms.txt. */
+const metaOf = (html) => ({
+  title: (html.match(/<title>([^<]*)<\/title>/) || [])[1] || '',
+  description: (html.match(/<meta\s+name="description"\s+content="([^"]*)"/) || [])[1] || '',
+});
+const homeDescription = metaOf(readFileSync(resolve(root, 'index.html'), 'utf8')).description;
+
+/**
+ * Structured data (JSON-LD) for search engines and AI answer engines.
+ * It is built from what each page already says (its title, its description and, on the
+ * hackathon page, its FAQ), so it can never drift from the visible text.
+ */
+const CLUB_EMAIL = 'hello@hackrow.club';
+const CLUB_SOCIAL = [
+  'https://instagram.com/hackrow.club',
+  'https://linkedin.com/company/hackrow',
+  'https://x.com/hackrowclub',
+  'https://youtube.com/@hackrow-club',
+];
+const CRUMBS = {
+  about: 'About',
+  hackathon: 'Hackathon',
+  team: 'Team',
+  sponsors: 'Sponsors',
+  register: 'Get notified',
+  join: 'Join the team',
+  conduct: 'Code of conduct',
+  contact: 'Contact',
+  privacy: 'Privacy',
+};
+const PAGE_TYPES = { about: 'AboutPage', contact: 'ContactPage' };
+
+const decode = (s = '') =>
+  String(s).replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+const plainText = (s = '') => decode(String(s).replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
+
+/** Question and answer pairs from the accordion markup on the hackathon page. */
+function faqItems(html) {
+  const items = [];
+  for (const [, id, question] of html.matchAll(/<button[^>]*\saria-controls="(a\d+)"[^>]*>([\s\S]*?)<span class="faq-sign"/g)) {
+    const answer = html.match(
+      new RegExp(`<div class="faq-a" id="${id}"[^>]*>\\s*<div class="faq-a-in">([\\s\\S]*?)</div>\\s*</div>`)
+    );
+    if (answer) {
+      items.push({
+        '@type': 'Question',
+        name: plainText(question),
+        acceptedAnswer: { '@type': 'Answer', text: plainText(answer[1]) },
+      });
+    }
+  }
+  return items;
+}
+
+function structuredData({ html, siteUrl, url, title, description }) {
+  const org = `${siteUrl}/#organization`;
+  const site = `${siteUrl}/#website`;
+  const slug = url.slice(siteUrl.length).replace(/^\/+|\/+$/g, '').split('/')[0];
+  const pageName = decode(title);
+
+  const graph = [
+    {
+      '@type': 'Organization',
+      '@id': org,
+      name: 'HackRow',
+      url: `${siteUrl}/`,
+      description: decode(homeDescription),
+      logo: { '@type': 'ImageObject', url: `${siteUrl}/icon-512.png`, width: 512, height: 512 },
+      image: `${siteUrl}/og.png`,
+      email: CLUB_EMAIL,
+      contactPoint: { '@type': 'ContactPoint', email: CLUB_EMAIL, contactType: 'general enquiries', availableLanguage: 'en' },
+      sameAs: CLUB_SOCIAL,
+    },
+    {
+      '@type': 'WebSite',
+      '@id': site,
+      url: `${siteUrl}/`,
+      name: 'HackRow',
+      inLanguage: 'en',
+      publisher: { '@id': org },
+    },
+  ];
+
+  const page = {
+    '@type': PAGE_TYPES[slug] || 'WebPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: pageName,
+    description: decode(description),
+    inLanguage: 'en',
+    isPartOf: { '@id': site },
+    about: { '@id': org },
+    primaryImageOfPage: { '@type': 'ImageObject', url: `${siteUrl}/og.png`, width: 1200, height: 630 },
+  };
+  graph.push(page);
+
+  if (slug) {
+    page.breadcrumb = { '@id': `${url}#breadcrumb` };
+    graph.push({
+      '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+        { '@type': 'ListItem', position: 2, name: CRUMBS[slug] || pageName, item: url },
+      ],
+    });
+  }
+
+  const faq = faqItems(html);
+  if (faq.length) {
+    graph.push({ '@type': 'FAQPage', '@id': `${url}#faq`, url, isPartOf: { '@id': `${url}#webpage` }, mainEntity: faq });
+  }
+
+  const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+  return `<script type="application/ld+json">${json}</script>`;
+}
+
 /**
  * Tiny build-time includes, so the header, drawer and footer live in one place.
  *   <!--include:header page=team-->   inserts src/partials/header.html
@@ -54,7 +171,9 @@ function htmlIncludes(siteUrl) {
     const url = siteUrl + path.replace(/index\.html$/, '');
     const tags = [
       `<link rel="canonical" href="${url}">`,
+      `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">`,
       `<meta property="og:site_name" content="HackRow">`,
+      `<meta property="og:locale" content="en">`,
       `<meta property="og:type" content="website">`,
       `<meta property="og:url" content="${url}">`,
       `<meta property="og:title" content="${escAttr(title)}">`,
@@ -62,17 +181,21 @@ function htmlIncludes(siteUrl) {
       `<meta property="og:image" content="${siteUrl}/og.png">`,
       `<meta property="og:image:width" content="1200">`,
       `<meta property="og:image:height" content="630">`,
+      `<meta property="og:image:type" content="image/png">`,
       `<meta property="og:image:alt" content="HackRow. A hackathon club run by students, open to students.">`,
       `<meta name="twitter:card" content="summary_large_image">`,
       `<meta name="twitter:site" content="@hackrowclub">`,
       `<meta name="twitter:title" content="${escAttr(title)}">`,
       `<meta name="twitter:description" content="${description}">`,
       `<meta name="twitter:image" content="${siteUrl}/og.png">`,
+      `<meta name="twitter:image:alt" content="HackRow. A hackathon club run by students, open to students.">`,
     ].join('\n  ');
+    const ld = structuredData({ html, siteUrl, url, title, description });
     return html
-      .replace(/\s*<meta\s+(?:property="og:|name="twitter:)[^>]*>/g, '')
+      .replace(/\s*<meta\s+(?:property="og:|name="twitter:|name="robots")[^>]*>/g, '')
       .replace(/\s*<link\s+rel="canonical"[^>]*>/g, '')
-      .replace('</head>', `  ${tags}\n</head>`);
+      .replace(/\s*<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/g, '')
+      .replace('</head>', () => `  ${tags}\n  ${ld}\n</head>`);
   }
 
   return {
@@ -101,10 +224,39 @@ function htmlIncludes(siteUrl) {
         fileName: 'sitemap.xml',
         source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
       });
+      // Search engines and AI assistants are welcome. The named agents are the main AI search and
+      // answer crawlers; delete a line here if the club ever wants to opt one out.
+      const aiAgents = [
+        'GPTBot',
+        'OAI-SearchBot',
+        'ChatGPT-User',
+        'ClaudeBot',
+        'Claude-SearchBot',
+        'Claude-User',
+        'PerplexityBot',
+        'Perplexity-User',
+        'Google-Extended',
+        'Applebot-Extended',
+      ];
       this.emitFile({
         type: 'asset',
         fileName: 'robots.txt',
-        source: `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`,
+        source:
+          `User-agent: *\nAllow: /\n\n` +
+          `${aiAgents.map((a) => `User-agent: ${a}`).join('\n')}\nAllow: /\n\n` +
+          `Sitemap: ${siteUrl}/sitemap.xml\n`,
+      });
+
+      // llms.txt: a plain-text map of the site for AI assistants, written from each page's own title and description.
+      const entries = PAGES.map(([, dir]) => {
+        const { title, description } = metaOf(readFileSync(resolve(root, dir, 'index.html'), 'utf8'));
+        return `- [${decode(title)}](${siteUrl}/${dir ? `${dir}/` : ''}): ${decode(description)}`;
+      }).join('\n');
+      const social = CLUB_SOCIAL.map((u) => `- ${u}`).join('\n');
+      this.emitFile({
+        type: 'asset',
+        fileName: 'llms.txt',
+        source: `# HackRow\n\n> ${decode(homeDescription)}\n\n## Pages\n\n${entries}\n\n## Contact\n\n- Email: ${CLUB_EMAIL}\n${social}\n`,
       });
     },
   };
