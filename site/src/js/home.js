@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { reduced } from './site.js';
 import { initHero } from './hero.js';
 import '../styles/event-card.css';
+import '../styles/team.css'; // the "Join the team" panel
 import '../styles/home.css';
 
 const root = document.documentElement;
@@ -40,8 +41,9 @@ else requestAnimationFrame(() => setTimeout(start3D, 0));
 
 if (!reduced) {
   const mm = gsap.matchMedia();
-  mm.add({ wide: '(min-width: 701px)', narrow: '(max-width: 700px)' }, (ctx) => {
+  mm.add({ wide: '(min-width: 701px)', narrow: '(max-width: 700px)', orbit: '(min-width: 901px)' }, (ctx) => {
     const narrow = ctx.conditions.narrow;
+    const orbit = ctx.conditions.orbit; // wide enough for the team to be pinned round the H
 
     // 6.1 The logo and buttons fade up and out; the H takes the centre.
     gsap
@@ -152,10 +154,98 @@ if (!reduced) {
       // last beat: a giant word, the H passes in front of it, then shrinks toward the event card
       .to('.giant-word', { opacity: 1, duration: 0.04 }, 0.74)
       .to(h, { px: narrow ? -0.18 : -0.22, duration: 0.04 }, 0.74)
-      .to(h, { px: narrow ? 0.18 : 0.22, duration: 0.1 }, 0.78)
-      .to(h, { px: 0, py: 0.55, sc: 0.15, op: 0, duration: 0.12, ease: 'power2.in' }, 0.88);
+      .to(h, { px: narrow ? 0.18 : 0.22, duration: 0.1 }, 0.78);
+    // After "Build" the H carries on and comes to the centre, where the team gathers round it.
+    // (Below 901px the team is a plain grid, so the H shrinks away to the event card as before.)
+    const teamSc = 0.8;
+    if (orbit) what.to(h, { px: 0, py: 0, sc: teamSc, rx: 0.06, duration: 0.12, ease: 'power2.inOut' }, 0.88);
+    else what.to(h, { px: 0, py: 0.55, sc: 0.15, op: 0, duration: 0.12, ease: 'power2.in' }, 0.88);
     // The giant word stays and scrolls away with its section, so the screen is never empty
-    // between this section and the event card.
+    // between this section and the team.
+
+    // 6.3b The team. Wide screens: one pinned screen with the H in the middle. The cards fly in from
+    // the edges of the screen, rank by rank, and settle in rings round it: the President above, the
+    // Vice Presidents beside, then the team leads (nearest the H are the biggest teams), then everyone
+    // else on the outer edges. Slots are percentages of the screen, [x, y] of the card's centre.
+    // Smaller screens: a plain grid whose cards slide in from alternate sides.
+    const cards = gsap.utils.toArray('.hcard');
+    if (orbit && cards.length) {
+      const SLOTS = {
+        1: [[50, 22]],
+        2: [[30, 37], [70, 37]],
+        3: [[21, 53], [79, 53], [24, 84], [37, 84], [50, 84], [63, 84], [76, 84], [12, 70], [88, 70]],
+        4: [[8, 33], [8, 53], [8, 73], [92, 40], [92, 60], [92, 80]],
+      };
+      // anyone beyond the slots above goes on an outer ring, so adding people to team.json never breaks it
+      const spare = (n) => {
+        const a = (200 + n * 28) * (Math.PI / 180);
+        return [50 + 44 * Math.cos(a), 50 + 42 * Math.sin(a)];
+      };
+      const used = { 1: 0, 2: 0, 3: 0, 4: 0 };
+      let extra = 0;
+      const slotOf = new Map();
+      cards.forEach((card) => {
+        const tier = Number(card.dataset.tier);
+        slotOf.set(card, SLOTS[tier][used[tier]++] || spare(extra++));
+      });
+
+      gsap.set(cards, { left: (i, el) => `${slotOf.get(el)[0]}%`, top: (i, el) => `${slotOf.get(el)[1]}%`, xPercent: -50, yPercent: -50 });
+
+      // Each card starts out past the edge of the screen, straight out from the H through its own place.
+      const stage = document.querySelector('.team-stage');
+      const fromEdge = (el) => {
+        const W = stage.clientWidth;
+        const H = stage.clientHeight;
+        const vx = (slotOf.get(el)[0] / 100 - 0.5) * W;
+        const vy = (slotOf.get(el)[1] / 100 - 0.5) * H;
+        const reach = Math.min(
+          vx ? (W / 2 + el.offsetWidth) / Math.abs(vx) : Infinity,
+          vy ? (H / 2 + el.offsetHeight) / Math.abs(vy) : Infinity
+        );
+        return { x: vx * (reach - 1), y: vy * (reach - 1) };
+      };
+
+      const team = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: {
+          trigger: '.team-stage',
+          start: 'top top',
+          end: '+=260%',
+          pin: true,
+          scrub: 1,
+          invalidateOnRefresh: true,
+        },
+      });
+      team.fromTo('.team-head', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.08, ease: 'power2.out' }, 0);
+      [1, 2, 3, 4].forEach((tier) => {
+        const rank = cards.filter((c) => Number(c.dataset.tier) === tier);
+        rank.forEach((card, j) => {
+          team.fromTo(
+            card,
+            { x: () => fromEdge(card).x, y: () => fromEdge(card).y, rotation: j % 2 ? 14 : -14, opacity: 0 },
+            { x: 0, y: 0, rotation: 0, opacity: 1, duration: 0.2, ease: 'power3.out' },
+            0.04 + (tier - 1) * 0.2 + j * 0.025
+          );
+        });
+      });
+      // the H turns a little while the team settles, then shrinks away toward the event card
+      team
+        .fromTo(h, { ry: -0.2 + Math.PI * 4 }, { ry: -0.2 + Math.PI * 4 + 0.5, duration: 0.45, ease: 'sine.inOut', immediateRender: false }, 0.1)
+        .to(h, { ry: -0.2 + Math.PI * 4 - 0.3, duration: 0.45, ease: 'sine.inOut' }, 0.55)
+        .fromTo(h, { op: 1, sc: teamSc, px: 0, py: 0 }, { op: 0, sc: 0.15, py: 0.55, duration: 0.12, ease: 'power2.in', immediateRender: false }, 0.97);
+    } else if (cards.length) {
+      gsap.set(cards, { opacity: 0 });
+      ScrollTrigger.batch(cards, {
+        start: 'top 92%',
+        once: true,
+        onEnter: (batch) =>
+          gsap.fromTo(
+            batch,
+            { x: (i) => (i % 2 ? 56 : -56), opacity: 0 },
+            { x: 0, y: 0, opacity: 1, duration: 0.5, ease: 'power2.out', stagger: 0.06 }
+          ),
+      });
+    }
 
     // On a wide screen the full card then holds for a quarter screen of scroll (styleframe 3).
     // On a phone the card can be taller than the screen, so it just scrolls.
@@ -174,6 +264,4 @@ if (!reduced) {
   });
 }
 
-// The team section's tiles and bio card (the same code as the Team page). Loaded last, so its scroll
-// triggers sit after the pinned sections above and measure their positions correctly.
-if (document.querySelector('.rows .row')) import('./team.js');
+

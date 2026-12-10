@@ -2,7 +2,7 @@ import { defineConfig, loadEnv } from 'vite';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { renderTeam } from './scripts/render-team.js';
+import { renderTeam, renderTeamHierarchy } from './scripts/render-team.js';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const partial = (name) => readFileSync(resolve(root, 'src/partials', `${name}.html`), 'utf8');
@@ -158,7 +158,7 @@ function structuredData({ html, siteUrl, url, title, description }) {
  *   <!--include:header page=team-->   inserts src/partials/header.html
  *   {{cur:team}} inside a partial becomes aria-current="page" on that page
  *   <!--team-rows-->                  renders src/data/team.json
- *   <!--team-rows:compact-->          the same rows for the home page (not listed in its contents)
+ *   <!--team-hier-->                 the home page's ranked team cards (see renderTeamHierarchy)
  *
  * It also puts the site's base path in front of root-absolute links (<a href="/team/">),
  * which Vite leaves alone. Vite already does that for src, link and CSS url() itself.
@@ -221,7 +221,7 @@ function htmlIncludes(siteUrl) {
             partial(name).replace(/\{\{cur:([\w-]+)\}\}/g, (_m, p) => (p === page ? 'aria-current="page"' : ''))
           )
           .replace('<!--team-rows-->', () => renderTeam())
-          .replace('<!--team-rows:compact-->', () => renderTeam({ sections: false }))
+          .replace('<!--team-hier-->', () => renderTeamHierarchy())
           .replace(/(<a\b[^>]*?\shref=")\/(?!\/)/g, `$1${base}`);
         return shareTags(out, ctx.path);
       },

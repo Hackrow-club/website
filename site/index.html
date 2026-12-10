@@ -154,14 +154,17 @@
     </div>
   </section>
 
-  <!-- 6.3b The team: the same page head, rows and join panel as the Team page -->
-  <section class="team-home wrap" id="team" data-section data-title="The team">
-    <div class="page-head">
-      <h2>The team</h2>
-      <p>Students run every part of HackRow. These are the people planning the first hackathon.</p>
+  <!-- 6.3b The team: after "Build" the H comes to the centre and the cards fly in round it, ranked by role -->
+  <section class="team-home" id="team" data-section data-title="The team">
+    <div class="team-stage">
+      <div class="team-head">
+        <h2>The team</h2>
+        <p>Students run every part of HackRow. These are the people planning the first hackathon.</p>
+      </div>
+      <div class="team-still" aria-hidden="true"><img src="/brand/hackrow-icon-mark.svg" alt="" width="300" height="300"></div>
+      <div class="hier" id="hier"><!--team-hier--></div>
     </div>
-    <div class="rows"><!--team-rows:compact--></div>
-    <div class="team-join">
+    <div class="team-join wrap">
       <div class="join-panel cut" data-reveal>
         <div>
           <h2>Join the team</h2>
@@ -212,8 +215,6 @@
   </section>
 
 </main>
-
-<dialog class="bio-card cut" id="bio" aria-label="Team member"></dialog>
 
 <!--include:footer-->
 </body>
