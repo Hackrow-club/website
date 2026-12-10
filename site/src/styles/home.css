@@ -108,7 +108,7 @@ html:not(.motion) #gl,
   font-size: 18px;
 }
 
-.under .row {
+.under .under-actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;

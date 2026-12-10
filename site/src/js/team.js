@@ -4,7 +4,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { reduced } from './site.js';
 import '../styles/team.css';
 
-const rows = gsap.utils.toArray('.row');
+// only the team rows: the home page has other elements called .row (the hero buttons)
+const rows = gsap.utils.toArray('.rows .row');
 
 if (!reduced) {
   // rows slide in from the right, 80 ms apart
@@ -89,3 +90,6 @@ function markSwipeRows() {
 }
 markSwipeRows();
 addEventListener('resize', markSwipeRows);
+
+// On the home page this file loads after the pinned sections, so measure everything again now.
+ScrollTrigger.refresh();
