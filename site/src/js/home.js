@@ -84,7 +84,16 @@ if (!reduced) {
     lines.forEach((line, i) => {
       const t = i * 0.3;
       const next = lines[i + 1];
-      statements.fromTo(line, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.07, ease: 'power2.out' }, t + 0.02);
+      statements.fromTo(line, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.07, ease: 'power3.out' }, t + 0.02);
+      // the line slams in a little large and lands with an overshoot
+      statements.fromTo(line, { scale: 1.14 }, { scale: 1, duration: 0.08, ease: 'back.out(3)', immediateRender: false }, t + 0.02);
+      // THUMP: as the line lands the H punches forward, brightens and dips, then rebounds with a wobble
+      const hit = t + 0.08;
+      statements
+        .to(h, { sc: 0.82, op: 0.55, py: 0.025, duration: 0.02, ease: 'power3.out' }, hit)
+        .to(h, { sc: 0.6, op: 0.32, py: 0, duration: 0.07, ease: 'elastic.out(1, 0.35)' }, hit + 0.02)
+        .to(h, { px: i % 2 ? -0.012 : 0.012, duration: 0.015, ease: 'power2.out' }, hit)
+        .to(h, { px: 0, duration: 0.06, ease: 'elastic.out(1, 0.3)' }, hit + 0.015);
       if (!next) return;
       // step up by half of this line and half of the next, plus the gap
       const up = () => -(line.offsetHeight / 2 + next.offsetHeight / 2 + gap);
@@ -163,47 +172,50 @@ if (!reduced) {
     // The giant word stays and scrolls away with its section, so the screen is never empty
     // between this section and the team.
 
-    // 6.3b The team. Wide screens: one pinned screen with the H in the middle. The cards fly in from
-    // the edges of the screen, rank by rank, and settle in rings round it: the President above, the
-    // Vice Presidents beside, then the team leads (nearest the H are the biggest teams), then everyone
-    // else on the outer edges. Slots are percentages of the screen, [x, y] of the card's centre.
-    // Smaller screens: a plain grid whose cards slide in from alternate sides.
+    // 6.3b The team (leads only). Wide screens: one pinned screen with the H in the middle. The cards
+    // enter from the left edge one after another, run along under the H, then sweep up round it in a
+    // circle and settle on two rings: the President at the top of the inner ring with the Vice Presidents
+    // beside him, and the team leads on the outer ring. Smaller screens: a plain grid whose cards slide
+    // in from alternate sides.
     const cards = gsap.utils.toArray('.hcard');
     if (orbit && cards.length) {
-      const SLOTS = {
-        1: [[50, 22]],
-        2: [[30, 37], [70, 37]],
-        3: [[21, 53], [79, 53], [24, 84], [37, 84], [50, 84], [63, 84], [76, 84], [12, 70], [88, 70]],
-        4: [[8, 33], [8, 53], [8, 73], [92, 40], [92, 60], [92, 80]],
-      };
-      // anyone beyond the slots above goes on an outer ring, so adding people to team.json never breaks it
-      const spare = (n) => {
-        const a = (200 + n * 28) * (Math.PI / 180);
-        return [50 + 44 * Math.cos(a), 50 + 42 * Math.sin(a)];
-      };
-      const used = { 1: 0, 2: 0, 3: 0, 4: 0 };
-      let extra = 0;
-      const slotOf = new Map();
-      cards.forEach((card) => {
-        const tier = Number(card.dataset.tier);
-        slotOf.set(card, SLOTS[tier][used[tier]++] || spare(extra++));
-      });
-
-      gsap.set(cards, { left: (i, el) => `${slotOf.get(el)[0]}%`, top: (i, el) => `${slotOf.get(el)[1]}%`, xPercent: -50, yPercent: -50 });
-
-      // Each card starts out past the edge of the screen, straight out from the H through its own place.
       const stage = document.querySelector('.team-stage');
-      const fromEdge = (el) => {
+      const RAD = Math.PI / 180;
+      // radii as a share of the stage's width and height
+      const RING = { inner: { rx: 0.25, ry: 0.29 }, outer: { rx: 0.41, ry: 0.37 } };
+      const tierOf = (c) => Number(c.dataset.tier);
+      const inner = cards.filter((c) => tierOf(c) <= 2);
+      const outer = cards.filter((c) => tierOf(c) >= 3);
+
+      // Where each card ends up, as an angle round the H (0 = right, 90 = bottom, -90 = top).
+      // Inner ring: the President on top, the others alternating either side of him.
+      // Outer ring: spread evenly, clockwise from the top right, with nobody straight above the H.
+      const target = new Map();
+      const sideOffsets = [58, -58, 116, -116, 150, -150];
+      let side = 0;
+      inner.forEach((c) => target.set(c, { ring: RING.inner, angle: tierOf(c) === 1 ? -90 : -90 + sideOffsets[side++ % sideOffsets.length] }));
+      outer.forEach((c, k) => target.set(c, { ring: RING.outer, angle: -90 + (360 / outer.length) * (k + 0.5) }));
+
+      // Every card begins past the left edge, at the bottom of its own ring, runs right under the H to the
+      // bottom centre, then sweeps counter-clockwise (up the right side, over the top) to its place.
+      const RUN = 0.28; // the share of the journey spent on the straight run
+      const place = (card, p) => {
         const W = stage.clientWidth;
         const H = stage.clientHeight;
-        const vx = (slotOf.get(el)[0] / 100 - 0.5) * W;
-        const vy = (slotOf.get(el)[1] / 100 - 0.5) * H;
-        const reach = Math.min(
-          vx ? (W / 2 + el.offsetWidth) / Math.abs(vx) : Infinity,
-          vy ? (H / 2 + el.offsetHeight) / Math.abs(vy) : Infinity
-        );
-        return { x: vx * (reach - 1), y: vy * (reach - 1) };
+        const { ring, angle } = target.get(card);
+        const rx = ring.rx * W;
+        const ry = ring.ry * H;
+        if (p <= RUN) {
+          const u = p / RUN;
+          gsap.set(card, { x: -(W / 2 + card.offsetWidth) * (1 - u), y: ry });
+          return;
+        }
+        const sweep = (((90 - angle) % 360) + 360) % 360;
+        const a = (90 - sweep * ((p - RUN) / (1 - RUN))) * RAD;
+        gsap.set(card, { x: rx * Math.cos(a), y: ry * Math.sin(a) });
       };
+
+      gsap.set(cards, { left: '50%', top: '50%', xPercent: -50, yPercent: -50, opacity: 1 });
 
       const team = gsap.timeline({
         defaults: { ease: 'none' },
@@ -217,22 +229,22 @@ if (!reduced) {
         },
       });
       team.fromTo('.team-head', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.08, ease: 'power2.out' }, 0);
-      [1, 2, 3, 4].forEach((tier) => {
-        const rank = cards.filter((c) => Number(c.dataset.tier) === tier);
-        rank.forEach((card, j) => {
-          team.fromTo(
-            card,
-            { x: () => fromEdge(card).x, y: () => fromEdge(card).y, rotation: j % 2 ? 14 : -14, opacity: 0 },
-            { x: 0, y: 0, rotation: 0, opacity: 1, duration: 0.2, ease: 'power3.out' },
-            0.04 + (tier - 1) * 0.2 + j * 0.025
-          );
-        });
+      // in rank order: President, Vice Presidents, then the leads, one every 0.06 of the scroll
+      [...inner.sort((a, b) => tierOf(a) - tierOf(b)), ...outer].forEach((card, i) => {
+        const journey = { p: 0 };
+        place(card, 0);
+        team.fromTo(
+          journey,
+          { p: 0 },
+          { p: 1, duration: 0.42, ease: 'power1.inOut', onUpdate: () => place(card, journey.p) },
+          0.04 + i * 0.055
+        );
       });
       // the H turns a little while the team settles, then shrinks away toward the event card
       team
         .fromTo(h, { ry: -0.2 + Math.PI * 4 }, { ry: -0.2 + Math.PI * 4 + 0.5, duration: 0.45, ease: 'sine.inOut', immediateRender: false }, 0.1)
         .to(h, { ry: -0.2 + Math.PI * 4 - 0.3, duration: 0.45, ease: 'sine.inOut' }, 0.55)
-        .fromTo(h, { op: 1, sc: teamSc, px: 0, py: 0 }, { op: 0, sc: 0.15, py: 0.55, duration: 0.12, ease: 'power2.in', immediateRender: false }, 0.97);
+        .fromTo(h, { op: 1, sc: teamSc, px: 0, py: 0 }, { op: 0, sc: 0.15, py: 0.55, duration: 0.12, ease: 'power2.in', immediateRender: false }, 1.04);
     } else if (cards.length) {
       gsap.set(cards, { opacity: 0 });
       ScrollTrigger.batch(cards, {

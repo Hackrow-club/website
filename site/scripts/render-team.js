@@ -82,5 +82,9 @@ export function renderTeamHierarchy() {
       });
     });
   all.sort((x, y) => x.tier - y.tier || (x.tier === 3 ? y.size - x.size : 0) || x.order - y.order);
-  return all.map(({ p, team, tier }) => hcard(p, team, tier)).join('\n');
+  // leads only: tier 4 (everyone else) is left out of the home page; the Team page lists them all
+  return all
+    .filter(({ tier }) => tier <= 3)
+    .map(({ p, team, tier }) => hcard(p, team, tier))
+    .join('\n');
 }

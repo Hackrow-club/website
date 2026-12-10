@@ -600,7 +600,7 @@ html:not(.motion) .ghost {
 
   .motion .team-head {
     position: absolute;
-    top: calc(var(--header) + var(--s6));
+    bottom: var(--s8);
     left: var(--inset-l);
     width: min(300px, 22vw);
     padding: 0;
