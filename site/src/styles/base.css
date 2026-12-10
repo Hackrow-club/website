@@ -36,14 +36,16 @@
 }
 
 :root[data-mode='dark'] {
-  --bg: #11261e;
+  /* The page is a lifted forest green; the dark sections (the three lines, the sponsor call, the
+     ink panels) drop to near-black, so they stay clearly darker than the page around them. */
+  --bg: #163329;
   --fg: #fbfbf7;
   --muted: #c9d6cf;
-  --surface: #1b3a2e;
-  --field: #1b3a2e;
-  --line: rgba(251, 251, 247, 0.14);
+  --surface: #214b3b;
+  --field: #214b3b;
+  --line: rgba(251, 251, 247, 0.16);
   --link: var(--hr-mint);
-  --dark: #0a1712;
+  --dark: #050d0a;
   color-scheme: dark;
 }
 

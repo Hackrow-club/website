@@ -41,7 +41,7 @@ function setDark(dark) {
   else delete root.dataset.mode;
   inverts.forEach((b) => b.setAttribute('aria-pressed', String(dark)));
   // phones colour their address bar and status bar from this tag
-  themeColor?.setAttribute('content', dark ? '#11261E' : '#FBFBF7');
+  themeColor?.setAttribute('content', dark ? '#163329' : '#FBFBF7');
   try {
     localStorage.setItem('hr-mode', dark ? 'dark' : 'light');
   } catch {

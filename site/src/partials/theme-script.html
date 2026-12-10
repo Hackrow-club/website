@@ -12,7 +12,7 @@
     var d = document.documentElement;
     if (localStorage.getItem('hr-mode') === 'dark') {
       d.dataset.mode = 'dark';
-      document.querySelector('meta[name="theme-color"]').setAttribute('content', '#11261E');
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', '#163329');
     }
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion');
   } catch (e) {}
