@@ -181,38 +181,32 @@ if (!reduced) {
     if (orbit && cards.length) {
       const stage = document.querySelector('.team-stage');
       const RAD = Math.PI / 180;
-      // radii as a share of the stage's width and height
-      const RING = { inner: { rx: 0.25, ry: 0.29 }, outer: { rx: 0.41, ry: 0.37 } };
-      const tierOf = (c) => Number(c.dataset.tier);
-      const inner = cards.filter((c) => tierOf(c) <= 2);
-      const outer = cards.filter((c) => tierOf(c) >= 3);
+      // one perfect circle: the same radius in pixels both ways, sized to the shorter side of the screen
+      const radius = () => Math.min(stage.clientHeight * 0.34, stage.clientWidth * 0.3);
 
-      // Where each card ends up, as an angle round the H (0 = right, 90 = bottom, -90 = top).
-      // Inner ring: the President on top, the others alternating either side of him.
-      // Outer ring: spread evenly, clockwise from the top right, with nobody straight above the H.
+      // The cards are already in rank order (President, Vice Presidents, then the leads). Rank sets the
+      // place on the circle: the President at the top, then the next two either side of him, and so on
+      // outward, so the lowest rank ends up at the bottom. Angles: 0 = right, 90 = bottom, -90 = top.
+      const step = 360 / cards.length;
       const target = new Map();
-      const sideOffsets = [58, -58, 116, -116, 150, -150];
-      let side = 0;
-      inner.forEach((c) => target.set(c, { ring: RING.inner, angle: tierOf(c) === 1 ? -90 : -90 + sideOffsets[side++ % sideOffsets.length] }));
-      outer.forEach((c, k) => target.set(c, { ring: RING.outer, angle: -90 + (360 / outer.length) * (k + 0.5) }));
+      cards.forEach((c, k) => {
+        const away = Math.ceil(k / 2) * step * (k % 2 ? 1 : -1); // 0, +1, -1, +2, -2 ... steps from the top
+        target.set(c, -90 + away);
+      });
 
-      // Every card begins past the left edge, at the bottom of its own ring, runs right under the H to the
+      // Every card begins past the left edge, at the bottom of the circle, runs right under the H to the
       // bottom centre, then sweeps counter-clockwise (up the right side, over the top) to its place.
       const RUN = 0.28; // the share of the journey spent on the straight run
       const place = (card, p) => {
-        const W = stage.clientWidth;
-        const H = stage.clientHeight;
-        const { ring, angle } = target.get(card);
-        const rx = ring.rx * W;
-        const ry = ring.ry * H;
+        const R = radius();
         if (p <= RUN) {
           const u = p / RUN;
-          gsap.set(card, { x: -(W / 2 + card.offsetWidth) * (1 - u), y: ry });
+          gsap.set(card, { x: -(stage.clientWidth / 2 + card.offsetWidth) * (1 - u), y: R });
           return;
         }
-        const sweep = (((90 - angle) % 360) + 360) % 360;
+        const sweep = (((90 - target.get(card)) % 360) + 360) % 360;
         const a = (90 - sweep * ((p - RUN) / (1 - RUN))) * RAD;
-        gsap.set(card, { x: rx * Math.cos(a), y: ry * Math.sin(a) });
+        gsap.set(card, { x: R * Math.cos(a), y: R * Math.sin(a) });
       };
 
       gsap.set(cards, { left: '50%', top: '50%', xPercent: -50, yPercent: -50, opacity: 1 });
@@ -229,8 +223,8 @@ if (!reduced) {
         },
       });
       team.fromTo('.team-head', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.08, ease: 'power2.out' }, 0);
-      // in rank order: President, Vice Presidents, then the leads, one every 0.06 of the scroll
-      [...inner.sort((a, b) => tierOf(a) - tierOf(b)), ...outer].forEach((card, i) => {
+      // in rank order: President, Vice Presidents, then the leads, one every 0.055 of the scroll
+      cards.forEach((card, i) => {
         const journey = { p: 0 };
         place(card, 0);
         team.fromTo(
