@@ -247,7 +247,7 @@ button {
 .invert {
   position: fixed;
   right: var(--s6);
-  bottom: var(--s6);
+  bottom: max(var(--s6), env(safe-area-inset-bottom));
   z-index: 30;
   display: grid;
   place-items: center;
@@ -258,6 +258,8 @@ button {
   background: none;
   color: var(--bg);
   cursor: pointer;
+  touch-action: manipulation; /* no double-tap-zoom delay on phones */
+  -webkit-tap-highlight-color: transparent;
   transition: transform 150ms ease-out;
 }
 
@@ -693,6 +695,14 @@ button {
   .rail,
   .site-nav {
     display: none;
+  }
+
+  /* a little closer to the corner on phones, and still a 44 px target */
+  .invert {
+    right: var(--s4);
+    bottom: max(var(--s4), env(safe-area-inset-bottom));
+    width: 44px;
+    height: 44px;
   }
 
   .menu-btn {

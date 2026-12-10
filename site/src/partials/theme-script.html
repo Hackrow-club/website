@@ -10,7 +10,10 @@
      "Invert colours" choice (saved in localStorage) turns it dark. */
   try {
     var d = document.documentElement;
-    if (localStorage.getItem('hr-mode') === 'dark') d.dataset.mode = 'dark';
+    if (localStorage.getItem('hr-mode') === 'dark') {
+      d.dataset.mode = 'dark';
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', '#11261E');
+    }
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion');
   } catch (e) {}
 </script>

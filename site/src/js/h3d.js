@@ -99,21 +99,31 @@ export function createH(canvas, state) {
   resize();
   new ResizeObserver(resize).observe(canvas);
 
-  function frame() {
+  // The drawn values ease toward the scroll-driven ones, so the H stays smooth even when the scroll
+  // arrives in small steps or the frame rate dips.
+  const cur = { ...state };
+  const KEYS = ['op', 'sc', 'rx', 'ry', 'px', 'py'];
+
+  function frame(_time, deltaMs = 16.7) {
+    const k = 1 - Math.exp(-(Math.min(deltaMs, 100) / 1000) * 9);
+    for (const key of KEYS) {
+      const d = state[key] - cur[key];
+      cur[key] = Math.abs(d) > 0.0004 ? cur[key] + d * k : state[key];
+    }
     // Off screen (or fully faded): draw nothing.
-    if (state.op < 0.01) {
+    if (cur.op < 0.01) {
       if (canvas.style.opacity !== '0') canvas.style.opacity = '0';
       return;
     }
     const narrow = width <= 700;
-    const signature = `${state.op}|${state.sc}|${state.rx}|${state.ry}|${state.px}|${state.py}|${width}|${height}`;
+    const signature = `${cur.op}|${cur.sc}|${cur.rx}|${cur.ry}|${cur.px}|${cur.py}|${width}|${height}`;
     if (signature === last) return;
     last = signature;
 
-    canvas.style.opacity = String(state.op);
-    spinner.scale.setScalar(state.sc * (narrow ? 0.5 : 1)); // phones: a narrow screen, so the H is much smaller
-    spinner.rotation.set(state.rx, state.ry, 0);
-    spinner.position.set(state.px * VISIBLE_H * camera.aspect, -(state.py - (narrow ? 0.14 : 0)) * VISIBLE_H, 0);
+    canvas.style.opacity = String(cur.op);
+    spinner.scale.setScalar(cur.sc * (narrow ? 0.5 : 1)); // phones: a narrow screen, so the H is much smaller
+    spinner.rotation.set(cur.rx, cur.ry, 0);
+    spinner.position.set(cur.px * VISIBLE_H * camera.aspect, -(cur.py - (narrow ? 0.14 : 0)) * VISIBLE_H, 0);
     renderer.render(scene, camera);
   }
   gsap.ticker.add(frame); // GSAP's ticker pauses while the tab is hidden

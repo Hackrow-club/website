@@ -20,7 +20,7 @@ export const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export let lenis = null;
 if (!reduced) {
-  lenis = new Lenis({ lerp: 0.16, wheelMultiplier: 1.2 }); // snappier than the default, so scrolling takes less effort
+  lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 0.95 }); // a touch slower and softer, so the 3D parts glide
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((t) => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
@@ -34,11 +34,14 @@ export function scrollToEl(el, offset = 0) {
 /* ---------- Invert colours ---------- */
 
 const inverts = [...document.querySelectorAll('[data-invert]')];
+const themeColor = document.querySelector('meta[name="theme-color"]');
 
 function setDark(dark) {
   if (dark) root.dataset.mode = 'dark';
   else delete root.dataset.mode;
   inverts.forEach((b) => b.setAttribute('aria-pressed', String(dark)));
+  // phones colour their address bar and status bar from this tag
+  themeColor?.setAttribute('content', dark ? '#11261E' : '#FBFBF7');
   try {
     localStorage.setItem('hr-mode', dark ? 'dark' : 'light');
   } catch {
@@ -46,9 +49,10 @@ function setDark(dark) {
   }
 }
 
-inverts.forEach((b) => {
-  b.setAttribute('aria-pressed', String(root.dataset.mode === 'dark'));
-  b.addEventListener('click', () => setDark(root.dataset.mode !== 'dark'));
+inverts.forEach((b) => b.setAttribute('aria-pressed', String(root.dataset.mode === 'dark')));
+// one listener on the document, so a tap on the button always lands, whatever is built after it
+document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-invert]')) setDark(root.dataset.mode !== 'dark');
 });
 
 /* ---------- Contents drawer ---------- */

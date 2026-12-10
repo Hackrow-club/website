@@ -269,14 +269,22 @@ html:not(.motion) .still,
   pointer-events: none;
 }
 
+/* Diagonal: the top card sits on one side and the bottom card on the other. In a pair--r it is the
+   other way round, so across the story the cards zig-zag round the H. */
 .motion .beat {
   position: absolute;
-  left: max(9vw, calc(var(--rail) + var(--s16)));
   width: min(320px, 32vw);
   pointer-events: auto;
 }
 
-.motion .pair--r .beat {
+.motion .beat--t,
+.motion .pair--r .beat--b {
+  left: max(9vw, calc(var(--rail) + var(--s16)));
+  right: auto;
+}
+
+.motion .beat--b,
+.motion .pair--r .beat--t {
   left: auto;
   right: max(7vw, calc(var(--rail) + var(--s16)));
 }
@@ -426,7 +434,18 @@ html:not(.motion) .still,
   .motion .beat,
   .motion .pair--r .beat {
     position: static;
-    width: auto;
+    width: 88%;
+  }
+
+  /* still diagonal: one card to the left edge, the next to the right edge */
+  .motion .beat--t,
+  .motion .pair--r .beat--b {
+    justify-self: start;
+  }
+
+  .motion .beat--b,
+  .motion .pair--r .beat--t {
+    justify-self: end;
   }
 
   .beat .panel-in {
@@ -517,6 +536,11 @@ html:not(.motion) .ghost {
   padding: var(--s6);
   border-top: 0;
   background: var(--surface);
+}
+
+.roles .rows {
+  width: 100%;
+  justify-self: stretch;
 }
 
 .role-tag {

@@ -27,12 +27,13 @@ function person(p) {
   </figure>`;
 }
 
-export function renderTeam() {
+/** `sections: false` is for the home page: the rows are not added to the page's contents list and their ids are dropped. */
+export function renderTeam({ sections = true } = {}) {
   const { teams } = JSON.parse(readFileSync(data, 'utf8'));
   return teams
     .filter((team) => team.people?.length)
     .map(
-      (team) => `<section class="row" id="${esc(team.id)}" data-row data-section data-title="${esc(team.name)}">
+      (team) => `<section class="row"${sections ? ` id="${esc(team.id)}" data-section data-title="${esc(team.name)}"` : ''} data-row>
   <div class="row-head">
     <h2 class="row-name">${esc(team.name)}</h2>
     <p class="row-hint" aria-hidden="true"><span>Swipe</span></p>

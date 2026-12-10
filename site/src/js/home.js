@@ -64,14 +64,21 @@ if (!reduced) {
         start: 'top top',
         // The next section is pulled up by one screen in home.css, so it is in place the
         // moment this pin ends: no empty screen of paper between the two.
-        end: narrow ? '+=120%' : '+=170%',
+        end: narrow ? '+=160%' : '+=230%',
         pin: true,
-        scrub: 0.3,
+        scrub: 1,
         invalidateOnRefresh: true,
         onUpdate: ({ progress: p }) => setStep(p < 0.32 ? 0 : p < 0.62 ? 1 : 2),
       },
     });
-    statements.to(h, { op: 0.24, sc: 0.5, rx: 0.1, ry: -0.2, duration: 0.06, immediateRender: false }, 0);
+    statements.to(h, { op: 0.32, sc: 0.6, rx: 0.1, ry: -0.2, duration: 0.06, immediateRender: false }, 0);
+    // the H behind the lines turns a full circle and rocks while the three lines go by
+    statements
+      .fromTo(h, { ry: -0.2 }, { ry: -0.2 + Math.PI * 2, duration: 0.88, immediateRender: false }, 0.02)
+      .to(h, { rx: 0.34, duration: 0.2, ease: 'sine.inOut' }, 0.06)
+      .to(h, { rx: -0.3, duration: 0.3, ease: 'sine.inOut' }, 0.26)
+      .to(h, { rx: 0.28, duration: 0.3, ease: 'sine.inOut' }, 0.56)
+      .to(h, { rx: 0.1, duration: 0.12, ease: 'sine.inOut' }, 0.86);
     lines.forEach((line, i) => {
       const t = i * 0.3;
       const next = lines[i + 1];
@@ -88,23 +95,32 @@ if (!reduced) {
       .to('.st-steps', { opacity: 0, duration: 0.05 }, 0.9)
       .to('.statements-bg', { opacity: 0, duration: 0.1 }, 0.9);
 
-    // 6.3 What HackRow is. The H turns about 120 degrees per step and tilts a little. Two cards show at a
-    // time (a pair): left, then right, then left. On a phone the H sits small at the top and each pair
-    // swings in round it from below, so the cards never cover it.
+    // 6.3 What HackRow is. The H turns twice, about 240 degrees per step, and tilts a little. Two cards
+    // show at a time, one on each side (top left and bottom right, then top right and bottom left, then
+    // the first again). On a phone the H sits small at the top and each pair swings in round it from
+    // below, so the cards never cover it.
     const pairs = gsap.utils.toArray('.pair');
     const swing = narrow ? 14 : 0;
     gsap.set(pairs, { transformOrigin: narrow ? '50% -200px' : '50% 50%' });
     const showPair = (index) =>
       pairs.forEach((el, i) => {
-        const dir = i % 2 === 0 ? -1 : 1; // the left pairs come from the left, the right pair from the right
+        const dir = i % 2 === 0 ? -1 : 1; // pairs 0 and 2 start with the top card on the left; pair 1 on the right
         if (i === index) {
           gsap.fromTo(
             el,
-            { autoAlpha: 0, x: dir * 40, rotation: dir * swing },
-            { autoAlpha: 1, x: 0, rotation: 0, duration: 0.45, ease: 'power2.out', overwrite: true }
+            { autoAlpha: 0, rotation: dir * swing },
+            { autoAlpha: 1, rotation: 0, duration: 0.45, ease: 'power2.out', overwrite: true }
           );
+          // wide screens: the top card slides in from its side, the bottom card from the other side
+          if (!narrow) {
+            gsap.fromTo(
+              el.querySelectorAll('.beat'),
+              { x: (n) => (n === 0 ? dir : -dir) * 48 },
+              { x: 0, duration: 0.55, ease: 'power2.out', overwrite: true }
+            );
+          }
         } else {
-          gsap.to(el, { autoAlpha: 0, x: -dir * 24, rotation: -dir * swing * 0.5, duration: 0.3, ease: 'power2.in', overwrite: true });
+          gsap.to(el, { autoAlpha: 0, rotation: -dir * swing * 0.5, duration: 0.3, ease: 'power2.in', overwrite: true });
         }
       });
     let current = -2;
@@ -113,9 +129,9 @@ if (!reduced) {
       scrollTrigger: {
         trigger: '.what-stage',
         start: 'top top',
-        end: narrow ? '+=200%' : '+=260%',
+        end: narrow ? '+=250%' : '+=330%',
         pin: true,
-        scrub: 0.4,
+        scrub: 1,
         onUpdate: ({ progress: p }) => {
           const index = p < 0.015 ? -1 : p < 0.28 ? 0 : p < 0.52 ? 1 : p < 0.76 ? 2 : -1;
           if (index !== current) {
@@ -128,10 +144,10 @@ if (!reduced) {
     const big = narrow ? 0.85 : 1.5; // a phone's H is much smaller, so it stays clear of the cards
     what
       .to(h, { op: 1, sc: big, py: narrow ? -0.04 : 0, duration: 0.08, immediateRender: false }, 0)
-      .to(h, { ry: -0.2 + Math.PI * 2, duration: 0.7 }, 0.04) // three beats, 120 degrees each
-      .to(h, { rx: 0.21, duration: 0.1, ease: 'power1.inOut' }, 0.04)
-      .to(h, { rx: -0.21, duration: 0.24, ease: 'power1.inOut' }, 0.14)
-      .to(h, { rx: 0.21, duration: 0.24, ease: 'power1.inOut' }, 0.38)
+      .fromTo(h, { ry: -0.2 + Math.PI * 2 }, { ry: -0.2 + Math.PI * 4, duration: 0.7, immediateRender: false }, 0.04) // two turns over three steps
+      .to(h, { rx: 0.3, duration: 0.1, ease: 'power1.inOut' }, 0.04)
+      .to(h, { rx: -0.3, duration: 0.24, ease: 'power1.inOut' }, 0.14)
+      .to(h, { rx: 0.3, duration: 0.24, ease: 'power1.inOut' }, 0.38)
       .to(h, { rx: 0, duration: 0.12, ease: 'power1.inOut' }, 0.62)
       // last beat: a giant word, the H passes in front of it, then shrinks toward the event card
       .to('.giant-word', { opacity: 1, duration: 0.04 }, 0.74)
@@ -152,8 +168,12 @@ if (!reduced) {
       {
         scale: 1,
         ease: 'none',
-        scrollTrigger: { trigger: '.event-stage', start: 'top bottom', end: 'top top', scrub: 0.6 },
+        scrollTrigger: { trigger: '.event-stage', start: 'top bottom', end: 'top top', scrub: 1 },
       }
     );
   });
 }
+
+// The team section's tiles and bio card (the same code as the Team page). Loaded last, so its scroll
+// triggers sit after the pinned sections above and measure their positions correctly.
+if (document.querySelector('.rows .row')) import('./team.js');
