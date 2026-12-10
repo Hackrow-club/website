@@ -24,8 +24,8 @@ section[id] {
   align-items: flex-start;
   gap: var(--s6);
   max-width: 880px;
-  padding-top: var(--s24);
-  padding-bottom: calc(var(--s24) + var(--s24));
+  padding-top: var(--s16);
+  padding-bottom: calc(var(--s24) + var(--s12));
 }
 
 .sp-top h1 {
@@ -48,12 +48,12 @@ section[id] {
 .sp-why,
 .sp-offer,
 .sp-contact {
-  padding-top: var(--s24);
+  padding-top: var(--s16);
 }
 
 .sp-why h2,
 .sp-offer h2 {
-  margin-bottom: var(--s12);
+  margin-bottom: var(--s8);
   font-size: clamp(32px, 4vw, 48px);
 }
 
@@ -61,7 +61,7 @@ section[id] {
 .why-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--s12);
+  gap: var(--s8);
   border-top: 1px solid var(--line);
   padding-top: var(--s8);
 }
@@ -99,15 +99,15 @@ section[id] {
 
 /* 8.5 Contact */
 .sp-contact {
-  padding-bottom: var(--s24);
+  padding-bottom: var(--s16);
 }
 
 .contact-panel {
   --c: 28px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
-  gap: var(--s16);
-  padding: var(--s16);
+  gap: var(--s12);
+  padding: var(--s12);
   background: var(--surface);
 }
 
@@ -133,8 +133,8 @@ section[id] {
 
 @media (max-width: 900px) {
   .sp-top-inner {
-    padding-top: var(--s16);
-    padding-bottom: calc(var(--s16) + var(--s24));
+    padding-top: var(--s12);
+    padding-bottom: calc(var(--s12) + var(--s24));
   }
 
   .why-grid {
@@ -145,12 +145,12 @@ section[id] {
   .sp-why,
   .sp-offer,
   .sp-contact {
-    padding-top: var(--s16);
+    padding-top: var(--s12);
   }
 
   .sp-why h2,
   .sp-offer h2 {
-    margin-bottom: var(--s8);
+    margin-bottom: var(--s6);
   }
 
   .sponsors-page .h-row {

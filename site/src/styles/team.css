@@ -5,8 +5,8 @@
   grid-template-columns: 1fr 1fr;
   gap: var(--s12);
   align-items: end;
-  padding-top: var(--s24);
-  padding-bottom: var(--s16);
+  padding-top: var(--s16);
+  padding-bottom: var(--s12);
 }
 
 .page-head h1 {
@@ -21,7 +21,7 @@
 }
 
 .rows {
-  padding-bottom: var(--s16);
+  padding-bottom: var(--s12);
   overflow-x: clip; /* rows slide in from the right; that must never widen the page */
 }
 
@@ -206,7 +206,7 @@ figcaption span {
 /* ---------- Join the team ---------- */
 
 .team-join {
-  padding-bottom: var(--s24);
+  padding-bottom: var(--s16);
 }
 
 .join-panel {
@@ -233,7 +233,7 @@ figcaption span {
   .page-head {
     grid-template-columns: 1fr;
     gap: var(--s4);
-    padding-top: var(--s16);
+    padding-top: var(--s12);
     padding-bottom: var(--s4);
   }
 

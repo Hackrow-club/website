@@ -48,6 +48,13 @@ const CLUB_SOCIAL = [
   'https://x.com/hackrowclub',
   'https://youtube.com/@hackrow-club',
 ];
+/** Plain facts for llms.txt. Keep them in step with the About and Hackathon pages when those change. */
+const CLUB_FACTS = [
+  'HackRow is a hackathon club run by students. It is open to students in school or college.',
+  'HackRow is new and has not run an event yet. The first hackathon is being planned and will be free to enter. Its date, city and format are to be announced.',
+  'A Chairman and a Vice Chairman lead the club. The work is shared between six departments: Partnerships and Outreach, Finance, Programs, Technology, Design and Marketing.',
+  'Students run every part of the club. HackRow is recruiting team members: students, undergraduates included, who can give 3 or more hours a week.',
+];
 const CRUMBS = {
   about: 'About',
   hackathon: 'Hackathon',
@@ -218,7 +225,12 @@ function htmlIncludes(siteUrl) {
       },
     },
     generateBundle() {
-      const urls = PAGES.map(([, dir]) => `  <url><loc>${siteUrl}/${dir ? `${dir}/` : ''}</loc></url>`).join('\n');
+      const lastmod = new Date().toISOString().slice(0, 10);
+      const PRIORITY = { '': '1.0', hackathon: '0.9', about: '0.8', register: '0.8', join: '0.7', sponsors: '0.7', team: '0.6', contact: '0.5', conduct: '0.3', privacy: '0.3' };
+      const urls = PAGES.map(
+        ([, dir]) =>
+          `  <url>\n    <loc>${siteUrl}/${dir ? `${dir}/` : ''}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <priority>${PRIORITY[dir] ?? '0.5'}</priority>\n  </url>`
+      ).join('\n');
       this.emitFile({
         type: 'asset',
         fileName: 'sitemap.xml',
@@ -248,15 +260,32 @@ function htmlIncludes(siteUrl) {
       });
 
       // llms.txt: a plain-text map of the site for AI assistants, written from each page's own title and description.
-      const entries = PAGES.map(([, dir]) => {
+      const OPTIONAL = new Set(['conduct', 'privacy']);
+      const entry = ([, dir]) => {
         const { title, description } = metaOf(readFileSync(resolve(root, dir, 'index.html'), 'utf8'));
         return `- [${decode(title)}](${siteUrl}/${dir ? `${dir}/` : ''}): ${decode(description)}`;
-      }).join('\n');
+      };
+      const core = PAGES.filter(([, d]) => !OPTIONAL.has(d)).map(entry).join('\n');
+      const optional = PAGES.filter(([, d]) => OPTIONAL.has(d)).map(entry).join('\n');
+      const facts = CLUB_FACTS.map((f) => `- ${f}`).join('\n');
+      // the hackathon page's own questions and answers, so they cannot drift from the page
+      const hackathonFile = resolve(root, 'hackathon/index.html');
+      const faq = existsSync(hackathonFile)
+        ? faqItems(readFileSync(hackathonFile, 'utf8'))
+            .map((q) => `- **${q.name}** ${q.acceptedAnswer.text}`)
+            .join('\n')
+        : '';
       const social = CLUB_SOCIAL.map((u) => `- ${u}`).join('\n');
       this.emitFile({
         type: 'asset',
         fileName: 'llms.txt',
-        source: `# HackRow\n\n> ${decode(homeDescription)}\n\n## Pages\n\n${entries}\n\n## Contact\n\n- Email: ${CLUB_EMAIL}\n${social}\n`,
+        source:
+          `# HackRow\n\n> ${decode(homeDescription)}\n\n` +
+          `## Key facts\n\n${facts}\n\n` +
+          `## Pages\n\n${core}\n\n` +
+          (faq ? `## Questions and answers\n\n${faq}\n\n` : '') +
+          `## Contact\n\n- Email: ${CLUB_EMAIL}\n${social}\n\n` +
+          `## Optional\n\n${optional}\n`,
       });
     },
   };

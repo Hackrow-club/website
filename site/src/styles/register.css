@@ -5,7 +5,7 @@ section[id] {
 }
 
 .reg-event {
-  padding-top: var(--s24);
+  padding-top: var(--s16);
 }
 
 /* ---------- Get notified ---------- */
@@ -13,9 +13,9 @@ section[id] {
 .reg-notify {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
-  gap: var(--s16);
-  padding-top: var(--s24);
-  padding-bottom: var(--s24);
+  gap: var(--s12);
+  padding-top: var(--s16);
+  padding-bottom: var(--s16);
 }
 
 .notify-copy h2 {
@@ -31,7 +31,7 @@ section[id] {
 
 @media (max-width: 900px) {
   .reg-event {
-    padding-top: var(--s16);
+    padding-top: var(--s12);
   }
 
   .register-page .h-row {
@@ -41,7 +41,7 @@ section[id] {
   .reg-notify {
     grid-template-columns: 1fr;
     gap: var(--s8);
-    padding-top: var(--s12);
-    padding-bottom: var(--s16);
+    padding-top: var(--s8);
+    padding-bottom: var(--s12);
   }
 }

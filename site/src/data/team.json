@@ -20,7 +20,7 @@
     },
     {
       "id": "finance-fundraising",
-      "name": "Finance and Fundraising",
+      "name": "Finance",
       "people": [
         { "name": "Tanishka", "role": "Finance" }
       ]
@@ -34,7 +34,7 @@
     },
     {
       "id": "tech",
-      "name": "Tech",
+      "name": "Technology",
       "people": [
         { "name": "Parth", "role": "Lead", "lead": true },
         { "name": "Dwij", "role": "Tech" },
@@ -53,7 +53,7 @@
     },
     {
       "id": "content-social",
-      "name": "Content and Social",
+      "name": "Marketing",
       "people": [
         { "name": "Raanesh", "role": "Content and social" }
       ]

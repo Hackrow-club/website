@@ -243,30 +243,57 @@ button {
   font-weight: 600;
 }
 
+/* A floating switch in the bottom right corner: a cut-corner square with a half-filled circle. */
 .invert {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s2);
-  justify-content: center;
-  height: 44px;
-  min-width: 44px;
-  padding: 0 var(--s2);
+  position: fixed;
+  right: var(--s6);
+  bottom: var(--s6);
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
   border: 0;
   background: none;
-  color: inherit;
-  font: 400 14px/1 var(--hr-font-text);
+  color: var(--bg);
   cursor: pointer;
+  transition: transform 150ms ease-out;
+}
+
+.invert::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--fg);
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+}
+
+.invert:active {
+  transform: scale(0.94);
 }
 
 .invert i {
-  width: 12px;
-  height: 12px;
-  border: 1.5px solid currentColor;
+  width: 20px;
+  height: 20px;
+  border: 2px solid currentColor;
   border-radius: 50%;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+  transition: transform 300ms var(--ease-out);
 }
 
 .invert[aria-pressed='true'] i {
-  background: currentColor;
+  transform: rotate(180deg);
+}
+
+.invert:focus-visible {
+  outline: 2px solid var(--hr-green);
+  outline-offset: 3px;
+}
+
+:root[data-mode='dark'] .invert:focus-visible {
+  outline-color: var(--hr-mint);
 }
 
 .menu-btn {
@@ -526,24 +553,20 @@ button {
   opacity: 1;
 }
 
-.drawer-invert {
-  display: none;
-  align-self: flex-start;
-  margin-top: auto;
-}
-
 /* ---------- Footer ---------- */
 
 .site-footer {
   position: relative;
   overflow: hidden;
+  min-height: clamp(360px, 30vw, 460px);
   background: var(--bg);
+  --fm-w: clamp(280px, 32vw, 500px); /* width of the big H beside the footer text */
 }
 
 .footer-inner {
   position: relative;
   z-index: 2;
-  padding: var(--s24) var(--inset-r) 0 var(--inset-l);
+  padding: var(--s16) calc(var(--fm-w) - 3vw + var(--s6)) 0 var(--inset-l);
 }
 
 .footer-cols {
@@ -588,30 +611,55 @@ button {
   justify-content: space-between;
   gap: var(--s6);
   max-width: 880px;
-  margin-top: var(--s16);
+  margin-top: var(--s12);
   font-size: 14px;
   color: var(--muted);
 }
 
-.footer-base .invert {
-  margin-left: calc(var(--s2) * -1);
-  color: var(--fg);
-}
-
+/* The big H starts level with the footer text and is cropped by the bottom edge. */
 .footer-mark {
-  position: relative;
+  position: absolute;
+  top: var(--s16);
+  right: -3vw;
+  bottom: 0;
   z-index: 1;
-  height: clamp(200px, 26vw, 400px);
-  margin-top: var(--s12);
+  width: var(--fm-w);
   overflow: hidden;
 }
 
 .footer-mark img {
   position: absolute;
-  right: -7vw;
-  top: -6vw;
-  width: clamp(360px, 46vw, 720px);
+  right: 0;
+  top: 0;
+  width: 100%;
   max-width: none;
+}
+
+/* Not enough room beside the text: the H goes back under it. */
+@media (max-width: 1100px) {
+  .site-footer {
+    min-height: 0;
+  }
+
+  .footer-inner {
+    padding-right: var(--inset-r);
+  }
+
+  .footer-mark {
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    width: auto;
+    height: clamp(200px, 26vw, 400px);
+    margin-top: var(--s8);
+  }
+
+  .footer-mark img {
+    right: -7vw;
+    top: -6vw;
+    width: clamp(360px, 46vw, 720px);
+  }
 }
 
 .footer-mark .mark-dark,
@@ -660,16 +708,7 @@ button {
     margin-right: auto;
   }
 
-  .site-header .invert span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-  }
-
-  .drawer-pages,
-  .drawer-invert {
+  .drawer-pages {
     display: flex;
   }
 
@@ -746,10 +785,6 @@ button {
 }
 
 @media (max-width: 380px) {
-  .site-header .invert {
-    display: none; /* it is also in the menu */
-  }
-
   .site-header .btn {
     padding: 0 var(--s4);
   }
@@ -782,8 +817,8 @@ button {
   display: grid;
   gap: var(--s6);
   justify-items: start;
-  padding-top: var(--s24);
-  padding-bottom: var(--s24);
+  padding-top: var(--s16);
+  padding-bottom: var(--s16);
 }
 
 .page-simple h1 {
@@ -805,7 +840,7 @@ button {
   justify-content: center;
   gap: 16px;
   height: 20px;
-  margin: var(--s12) 0;
+  margin: var(--s8) 0;
   overflow: hidden;
 }
 
@@ -932,4 +967,32 @@ button {
   inset: 0;
   background: var(--dark);
   opacity: 0.82;
+}
+
+/* The home hero's field of small H marks, as a quiet pattern on the light green cards
+   (event cards and the "coming soon" cards). Same mark, same stagger: 28 x 24 marks, 48 x 50 steps. */
+:root {
+  --field-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='100' viewBox='0 0 96 100'%3E%3Cdefs%3E%3Cpath id='m' d='M0 0h36l10 10v80l-10 10H0V78h20V22H0zM118 0H82L72 10v80l10 10h36V78H98V22h20zM46 39h26v22H46z'/%3E%3C/defs%3E%3Cuse href='%23m' transform='scale(.2373)'/%3E%3Cuse href='%23m' transform='translate(48 0) scale(.2373)'/%3E%3Cuse href='%23m' transform='translate(24 50) scale(.2373)'/%3E%3Cuse href='%23m' transform='translate(72 50) scale(.2373)'/%3E%3Cuse href='%23m' transform='translate(-24 50) scale(.2373)'/%3E%3C/svg%3E");
+}
+
+.has-field {
+  position: relative;
+  isolation: isolate;
+}
+
+.has-field::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--hr-green);
+  opacity: 0.16;
+  pointer-events: none;
+  -webkit-mask: var(--field-tile) 0 0 / 96px 100px repeat;
+  mask: var(--field-tile) 0 0 / 96px 100px repeat;
+}
+
+:root[data-mode='dark'] .has-field::before {
+  background: var(--hr-mint);
+  opacity: 0.1;
 }

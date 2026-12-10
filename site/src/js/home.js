@@ -64,9 +64,9 @@ if (!reduced) {
         start: 'top top',
         // The next section is pulled up by one screen in home.css, so it is in place the
         // moment this pin ends: no empty screen of paper between the two.
-        end: narrow ? '+=200%' : '+=300%',
+        end: narrow ? '+=120%' : '+=170%',
         pin: true,
-        scrub: 0.6,
+        scrub: 0.3,
         invalidateOnRefresh: true,
         onUpdate: ({ progress: p }) => setStep(p < 0.32 ? 0 : p < 0.62 ? 1 : 2),
       },
@@ -88,39 +88,46 @@ if (!reduced) {
       .to('.st-steps', { opacity: 0, duration: 0.05 }, 0.9)
       .to('.statements-bg', { opacity: 0, duration: 0.1 }, 0.9);
 
-    // 6.3 What HackRow is. The H turns about 120 degrees per beat and tilts a little.
-    const beats = gsap.utils.toArray('.beat');
-    const showBeat = (index) =>
-      beats.forEach((el, i) =>
-        gsap.to(el, {
-          autoAlpha: i === index ? 1 : 0,
-          y: i === index ? 0 : 12,
-          duration: i === index ? 0.45 : 0.3,
-          ease: 'power2.out',
-          overwrite: true,
-        })
-      );
+    // 6.3 What HackRow is. The H turns about 120 degrees per step and tilts a little. Two cards show at a
+    // time (a pair): left, then right, then left. On a phone the H sits small at the top and each pair
+    // swings in round it from below, so the cards never cover it.
+    const pairs = gsap.utils.toArray('.pair');
+    const swing = narrow ? 14 : 0;
+    gsap.set(pairs, { transformOrigin: narrow ? '50% -200px' : '50% 50%' });
+    const showPair = (index) =>
+      pairs.forEach((el, i) => {
+        const dir = i % 2 === 0 ? -1 : 1; // the left pairs come from the left, the right pair from the right
+        if (i === index) {
+          gsap.fromTo(
+            el,
+            { autoAlpha: 0, x: dir * 40, rotation: dir * swing },
+            { autoAlpha: 1, x: 0, rotation: 0, duration: 0.45, ease: 'power2.out', overwrite: true }
+          );
+        } else {
+          gsap.to(el, { autoAlpha: 0, x: -dir * 24, rotation: -dir * swing * 0.5, duration: 0.3, ease: 'power2.in', overwrite: true });
+        }
+      });
     let current = -2;
     const what = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
         trigger: '.what-stage',
         start: 'top top',
-        end: narrow ? '+=300%' : '+=400%',
+        end: narrow ? '+=200%' : '+=260%',
         pin: true,
-        scrub: 0.8,
+        scrub: 0.4,
         onUpdate: ({ progress: p }) => {
           const index = p < 0.015 ? -1 : p < 0.28 ? 0 : p < 0.52 ? 1 : p < 0.76 ? 2 : -1;
           if (index !== current) {
             current = index;
-            showBeat(index);
+            showPair(index);
           }
         },
       },
     });
-    const big = narrow ? 1.2 : 1.5;
+    const big = narrow ? 0.85 : 1.5; // a phone's H is much smaller, so it stays clear of the cards
     what
-      .to(h, { op: 1, sc: big, duration: 0.08, immediateRender: false }, 0)
+      .to(h, { op: 1, sc: big, py: narrow ? -0.04 : 0, duration: 0.08, immediateRender: false }, 0)
       .to(h, { ry: -0.2 + Math.PI * 2, duration: 0.7 }, 0.04) // three beats, 120 degrees each
       .to(h, { rx: 0.21, duration: 0.1, ease: 'power1.inOut' }, 0.04)
       .to(h, { rx: -0.21, duration: 0.24, ease: 'power1.inOut' }, 0.14)
@@ -134,9 +141,9 @@ if (!reduced) {
     // The giant word stays and scrolls away with its section, so the screen is never empty
     // between this section and the event card.
 
-    // On a wide screen the full card then holds for half a screen of scroll (styleframe 3).
+    // On a wide screen the full card then holds for a quarter screen of scroll (styleframe 3).
     // On a phone the card can be taller than the screen, so it just scrolls.
-    if (!narrow) ScrollTrigger.create({ trigger: '.event-stage', start: 'top top', end: '+=50%', pin: true });
+    if (!narrow) ScrollTrigger.create({ trigger: '.event-stage', start: 'top top', end: '+=25%', pin: true });
 
     // 6.4 The event card grows as it comes in, and is full size when it reaches the top.
     gsap.fromTo(

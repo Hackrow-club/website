@@ -71,7 +71,7 @@
         </svg>
       </h1>
       <div class="under">
-        <p>A hackathon club run by students, open to students.</p>
+        <p>A hackathon club run by students, open to students in school or college.</p>
         <div class="row">
           <a class="btn btn--green" href="/register/">Get notified</a>
           <a class="btn btn--ink" href="/sponsors/">Sponsor us</a>
@@ -97,30 +97,80 @@
   <section class="what" id="what" data-section data-title="What HackRow is">
     <div class="what-stage">
       <div class="still" aria-hidden="true"><img src="/brand/hackrow-icon-mark.svg" alt="" width="520" height="520"></div>
-      <div class="beat beat--l bracket-panel">
-        <div class="panel-in">
-          <ol class="h-steps" aria-hidden="true"><li class="is-on"></li><li></li><li></li></ol>
-          <h2>Hackathons</h2>
-          <p>You get a team, a problem and a deadline, and you build something that works before time runs out.</p>
+      <!-- Two cards at a time: a pair on the left, then a pair on the right, then the left again, while the H turns. -->
+      <div class="pair" data-phase="0">
+        <div class="beat beat--t bracket-panel">
+          <div class="panel-in">
+            <ol class="h-steps" aria-hidden="true"><li class="is-on"></li><li></li><li></li></ol>
+            <h2>Hackathons</h2>
+            <p>You get a team, a problem and a deadline, and you build something that works before time runs out.</p>
+          </div>
+        </div>
+        <div class="beat beat--b bracket-panel">
+          <div class="panel-in">
+            <ol class="h-steps" aria-hidden="true"><li class="is-on"></li><li></li><li></li></ol>
+            <h2>For students</h2>
+            <p>Students, in school or college. It can be your first hackathon.</p>
+          </div>
         </div>
       </div>
-      <div class="beat beat--r bracket-panel">
-        <div class="panel-in">
-          <ol class="h-steps" aria-hidden="true"><li></li><li class="is-on"></li><li></li></ol>
-          <h2>For students</h2>
-          <p>Students, in school or college. It can be your first hackathon.</p>
+      <div class="pair pair--r" data-phase="1">
+        <div class="beat beat--t bracket-panel">
+          <div class="panel-in">
+            <ol class="h-steps" aria-hidden="true"><li></li><li class="is-on"></li><li></li></ol>
+            <h2>How to take part</h2>
+            <p>Leave your email. We write to you once the date and city are set.</p>
+            <a class="beat-link" href="/register/">Get notified</a>
+          </div>
+        </div>
+        <div class="beat beat--b bracket-panel">
+          <div class="panel-in has-field">
+            <ol class="h-steps" aria-hidden="true"><li></li><li class="is-on"></li><li></li></ol>
+            <p class="tag">Coming soon</p>
+            <h2>More to come</h2>
+            <p>We will add to this as things are decided.</p>
+          </div>
         </div>
       </div>
-      <div class="beat beat--l bracket-panel">
-        <div class="panel-in">
-          <ol class="h-steps" aria-hidden="true"><li></li><li></li><li class="is-on"></li></ol>
-          <h2>How to take part</h2>
-          <p>Leave your email. We write to you once the date and city are set.</p>
-          <a class="beat-link" href="/register/">Get notified</a>
+      <div class="pair" data-phase="2">
+        <div class="beat beat--t bracket-panel">
+          <div class="panel-in has-field">
+            <ol class="h-steps" aria-hidden="true"><li></li><li></li><li class="is-on"></li></ol>
+            <p class="tag">Coming soon</p>
+            <h2>More to come</h2>
+            <p>We will add to this as things are decided.</p>
+          </div>
+        </div>
+        <div class="beat beat--b bracket-panel">
+          <div class="panel-in has-field">
+            <ol class="h-steps" aria-hidden="true"><li></li><li></li><li class="is-on"></li></ol>
+            <p class="tag">Coming soon</p>
+            <h2>More to come</h2>
+            <p>We will add to this as things are decided.</p>
+          </div>
         </div>
       </div>
       <p class="giant-word" aria-hidden="true">Build</p>
     </div>
+  </section>
+
+  <!-- 6.3b Lead roles, straight after the giant word -->
+  <section class="roles wrap" id="roles" data-section data-title="Who leads HackRow">
+    <div class="roles-head" data-reveal>
+      <h2>Who leads HackRow</h2>
+      <p>Students run every part of the club. A Chairman and a Vice Chairman lead it, and each of the six departments has a lead.</p>
+    </div>
+    <ul class="roles-list">
+      <li class="role role--top cut"><span class="role-tag">Club leadership</span><b>Chairman</b></li>
+      <li class="role role--top cut"><span class="role-tag">Club leadership</span><b>Vice Chairman</b></li>
+      <li class="role"><span class="role-tag">Department lead</span><b>Partnerships and Outreach</b></li>
+      <li class="role"><span class="role-tag">Department lead</span><b>Finance</b></li>
+      <li class="role"><span class="role-tag">Department lead</span><b>Programs</b></li>
+      <li class="role"><span class="role-tag">Department lead</span><b>Technology</b></li>
+      <li class="role"><span class="role-tag">Department lead</span><b>Design</b></li>
+      <li class="role"><span class="role-tag">Department lead</span><b>Marketing</b></li>
+    </ul>
+    <a class="beat-link" href="/team/">Meet the team</a>
   </section>
 
   <div class="h-row h-row--phone wrap" data-hrow aria-hidden="true"></div>
@@ -129,7 +179,7 @@
   <section class="event" id="event" data-section data-title="The first hackathon">
     <div class="event-stage">
       <div class="event-card-wrap">
-        <article class="event-card cut">
+        <article class="event-card cut has-field">
           <div class="event-info">
             <p class="tag">Being planned now</p>
             <h2>The first HackRow hackathon</h2>

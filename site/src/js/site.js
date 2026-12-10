@@ -20,7 +20,7 @@ export const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export let lenis = null;
 if (!reduced) {
-  lenis = new Lenis({ lerp: 0.1 });
+  lenis = new Lenis({ lerp: 0.16, wheelMultiplier: 1.2 }); // snappier than the default, so scrolling takes less effort
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((t) => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);

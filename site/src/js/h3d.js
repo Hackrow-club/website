@@ -111,7 +111,7 @@ export function createH(canvas, state) {
     last = signature;
 
     canvas.style.opacity = String(state.op);
-    spinner.scale.setScalar(state.sc * (narrow ? 0.75 : 1));
+    spinner.scale.setScalar(state.sc * (narrow ? 0.5 : 1)); // phones: a narrow screen, so the H is much smaller
     spinner.rotation.set(state.rx, state.ry, 0);
     spinner.position.set(state.px * VISIBLE_H * camera.aspect, -(state.py - (narrow ? 0.14 : 0)) * VISIBLE_H, 0);
     renderer.render(scene, camera);

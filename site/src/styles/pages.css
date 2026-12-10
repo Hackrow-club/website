@@ -70,12 +70,12 @@ section[id],
 /* ---------- Shared: section spacing ---------- */
 
 .sec {
-  padding-top: var(--s24);
-  padding-bottom: var(--s24);
+  padding-top: var(--s12);
+  padding-bottom: var(--s12);
 }
 
 .sec--tight {
-  padding-top: var(--s16);
+  padding-top: var(--s8);
 }
 
 .split {
@@ -96,12 +96,26 @@ section[id],
   justify-items: start;
 }
 
+/* About, "What HackRow is": the title on its own line, then the statement and the explanation side by side. */
+.what-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--s12);
+  align-items: center;
+  margin-top: var(--s8);
+}
+
+.what-grid .brk {
+  padding-top: var(--s12);
+  padding-bottom: var(--s12);
+}
+
 /* ---------- Shared: ink section on a diagonal (N6) ---------- */
 
 .ink {
   position: relative;
-  padding-top: calc(var(--s24) + var(--s24));
-  padding-bottom: calc(var(--s24) + var(--s24));
+  padding-top: calc(var(--s24) + var(--s12));
+  padding-bottom: calc(var(--s24) + var(--s12));
   color: var(--on-dark);
 }
 
@@ -303,8 +317,8 @@ section[id],
 
 .top {
   position: relative;
-  padding-top: var(--s24);
-  padding-bottom: var(--s24);
+  padding-top: var(--s16);
+  padding-bottom: var(--s16);
 }
 
 .top h1 {
@@ -342,6 +356,22 @@ section[id],
   right: -9vw;
   width: 46vw;
   max-width: none;
+}
+
+/* A slow, slight sway so the mark is never quite still. Transform only; off for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .top-mark {
+    animation: mark-sway 12s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes mark-sway {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
 }
 
 /* Hackathon: the open event card */
@@ -532,8 +562,8 @@ section[id],
 .now {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--s16);
-  margin-top: var(--s12);
+  gap: var(--s12);
+  margin-top: var(--s8);
 }
 
 .now .brk {
@@ -600,7 +630,7 @@ section[id],
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--s8);
-  margin-top: var(--s12);
+  margin-top: var(--s8);
 }
 
 .facts h3 {
@@ -685,7 +715,7 @@ section[id],
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--s4);
   align-items: start;
-  margin-top: var(--s12);
+  margin-top: var(--s8);
 }
 
 .faq-col {
@@ -819,7 +849,7 @@ section[id],
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: var(--s12);
   align-items: end;
-  margin-bottom: var(--s12);
+  margin-bottom: var(--s8);
 }
 
 .rows--teams h3 {
@@ -875,10 +905,10 @@ section[id],
 .doc {
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr);
-  gap: var(--s24);
+  gap: var(--s16);
   align-items: start;
   padding-top: var(--s12);
-  padding-bottom: var(--s24);
+  padding-bottom: var(--s16);
   border-top: 1px solid var(--line);
 }
 
@@ -1025,8 +1055,8 @@ section[id],
 }
 
 .doc-end {
-  padding-top: var(--s24);
-  padding-bottom: var(--s24);
+  padding-top: var(--s16);
+  padding-bottom: var(--s16);
 }
 
 .doc-end .doc-body {
@@ -1036,7 +1066,7 @@ section[id],
 /* ---------- Contact ---------- */
 
 .routes h2 {
-  margin-bottom: var(--s12);
+  margin-bottom: var(--s8);
 }
 
 .rows--routes > li {
@@ -1129,8 +1159,8 @@ section[id],
 }
 
 .updated {
-  padding-top: var(--s16);
-  padding-bottom: var(--s24);
+  padding-top: var(--s12);
+  padding-bottom: var(--s16);
   color: var(--muted);
   font-size: 15px;
 }
@@ -1164,11 +1194,12 @@ section[id],
   }
 
   .sec {
-    padding-top: var(--s16);
-    padding-bottom: var(--s16);
+    padding-top: var(--s8);
+    padding-bottom: var(--s8);
   }
 
   .split,
+  .what-grid,
   .now,
   .reach,
   .facts,
@@ -1192,8 +1223,8 @@ section[id],
   }
 
   .ink {
-    padding-top: calc(var(--s16) + var(--s12));
-    padding-bottom: calc(var(--s16) + var(--s12));
+    padding-top: calc(var(--s12) + var(--s8));
+    padding-bottom: calc(var(--s12) + var(--s8));
   }
 
   .ink-bg {
@@ -1236,8 +1267,8 @@ section[id],
   }
 
   .top {
-    padding-top: var(--s16);
-    padding-bottom: var(--s16);
+    padding-top: var(--s12);
+    padding-bottom: var(--s12);
   }
 
   .top h1 {
