@@ -671,3 +671,9 @@ html:not(.motion) .ghost {
     gap: var(--s3);
   }
 }
+
+/* The first-hackathon card (and the section behind it) is the one light green card on the home page
+   without the H pattern. Every other light green card keeps it (see base.css). */
+body[data-page='home'] :is(.event, .event-card)::before {
+  content: none;
+}
