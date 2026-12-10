@@ -975,12 +975,19 @@ button {
   --field-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='100' viewBox='0 0 96 100'%3E%3Cdefs%3E%3Cpath id='m' d='M0 0h36l10 10v80l-10 10H0V78h20V22H0zM118 0H82L72 10v80l10 10h36V78H98V22h20zM46 39h26v22H46z'/%3E%3C/defs%3E%3Cuse href='%23m' transform='scale(.2373)'/%3E%3Cuse href='%23m' transform='translate(48 0) scale(.2373)'/%3E%3Cuse href='%23m' transform='translate(24 50) scale(.2373)'/%3E%3Cuse href='%23m' transform='translate(72 50) scale(.2373)'/%3E%3Cuse href='%23m' transform='translate(-24 50) scale(.2373)'/%3E%3C/svg%3E");
 }
 
-.has-field {
-  position: relative;
+/* One rule for every light green card, so none is missed: the event cards, the beat cards beside the
+   turning H (real and coming soon), the panels, the FAQ cards, the join and contact panels, the
+   lead-role cards and the bio card. A new card type goes in this list. */
+:is(.has-field, .panel, .event, .event-card, .panel-in, .faq-card, .role--top, .join-panel, .contact-panel, .bio-card) {
   isolation: isolate;
 }
 
-.has-field::before {
+/* the bio card is a dialog and is already positioned */
+:is(.has-field, .panel, .event, .event-card, .panel-in, .faq-card, .role--top, .join-panel, .contact-panel) {
+  position: relative;
+}
+
+:is(.has-field, .panel, .event, .event-card, .panel-in, .faq-card, .role--top, .join-panel, .contact-panel, .bio-card)::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -992,7 +999,13 @@ button {
   mask: var(--field-tile) 0 0 / 96px 100px repeat;
 }
 
-:root[data-mode='dark'] .has-field::before {
+:root[data-mode='dark'] :is(.has-field, .panel, .event, .event-card, .panel-in, .faq-card, .role--top, .join-panel, .contact-panel, .bio-card)::before {
   background: var(--hr-mint);
   opacity: 0.1;
+}
+
+/* not on the outlined panel (it has no fill) or on an open FAQ card (it turns dark) */
+.panel--line::before,
+.faq-card.is-open::before {
+  content: none;
 }
