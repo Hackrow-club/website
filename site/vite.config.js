@@ -15,6 +15,7 @@ const PAGES = [
   ['team', 'team'],
   ['sponsors', 'sponsors'],
   ['register', 'register'],
+  ['schools', 'schools'],
   ['join', 'join'],
   ['conduct', 'conduct'],
   ['contact', 'contact'],
@@ -61,6 +62,7 @@ const CRUMBS = {
   team: 'Team',
   sponsors: 'Sponsors',
   register: 'Get notified',
+  schools: 'Schools',
   join: 'Join the team',
   conduct: 'Code of conduct',
   contact: 'Contact',
@@ -228,7 +230,7 @@ function htmlIncludes(siteUrl) {
     },
     generateBundle() {
       const lastmod = new Date().toISOString().slice(0, 10);
-      const PRIORITY = { '': '1.0', hackathon: '0.9', about: '0.8', register: '0.8', join: '0.7', sponsors: '0.7', team: '0.6', contact: '0.5', conduct: '0.3', privacy: '0.3' };
+      const PRIORITY = { '': '1.0', hackathon: '0.9', about: '0.8', register: '0.8', schools: '0.6', join: '0.7', sponsors: '0.7', team: '0.6', contact: '0.5', conduct: '0.3', privacy: '0.3' };
       const urls = PAGES.map(
         ([, dir]) =>
           `  <url>\n    <loc>${siteUrl}/${dir ? `${dir}/` : ''}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <priority>${PRIORITY[dir] ?? '0.5'}</priority>\n  </url>`
@@ -310,7 +312,7 @@ export default defineConfig(({ mode }) => {
           notFound: resolve(root, '404.html'),
           // admin/ is built but kept out of PAGES, so it is not in the sitemap or linked from the site (it is also noindex).
           ...(existsSync(resolve(root, 'admin/index.html')) ? { admin: resolve(root, 'admin/index.html') } : {}),
-          // schools/ is kept in the repo but is not built or linked: schools come later.
+          // schools/ is built like every other page (it is in PAGES above).
         },
       },
     },
