@@ -25,6 +25,7 @@
   <script type="module" src="/src/js/home.js"></script>
 </head>
 <body data-page="home">
+<div class="progress" aria-hidden="true"></div>
 <!--include:header page=home-->
 <!--include:drawer-->
 
@@ -37,7 +38,8 @@
     <div class="field" id="field" aria-hidden="true"></div>
     <div class="stage" id="stage">
       <h1 class="hero-logo">
-        <svg id="logo" viewBox="0 0 717.19 100" role="img" aria-label="HackRow">
+        <span class="sr-only">HackRow: a hackathon club run by students</span>
+        <svg id="logo" viewBox="0 0 717.19 100" aria-hidden="true" focusable="false">
           <g id="guides"></g>
           <g id="hg">
             <polygon class="fillg" id="pL" points="0,0 36,0 46,10 46,90 36,100 0,100 0,78 20,78 20,22 0,22"/>
@@ -86,9 +88,9 @@
     <div class="statements-bg" aria-hidden="true"></div>
     <div class="statements-stage on-dark">
       <img class="ghost" src="/brand/hackrow-icon-mark.svg" alt="" width="520" height="520">
-      <h2 class="st-line">Students run every part of HackRow.</h2>
-      <h2 class="st-line">Our first hackathon is being planned now.</h2>
-      <h2 class="st-line">It will be free to enter.</h2>
+      <h2 class="st-line">Students run <mark>every part</mark> of HackRow.</h2>
+      <h2 class="st-line">Our first hackathon is being <mark>planned now</mark>.</h2>
+      <h2 class="st-line">It will be <mark>free</mark> to enter.</h2>
       <ol class="h-steps st-steps" aria-hidden="true"><li></li><li></li><li></li></ol>
     </div>
   </section>
@@ -96,17 +98,19 @@
   <!-- 6.3 What HackRow is -->
   <section class="what" id="what" data-section data-title="What HackRow is">
     <div class="what-stage">
+      <p class="what-kicker" aria-hidden="true">What HackRow is</p>
       <div class="still" aria-hidden="true"><img src="/brand/hackrow-icon-mark.svg" alt="" width="520" height="520"></div>
       <!-- Two cards at a time: a pair on the left, then a pair on the right, then the left again, while the H turns. -->
+      <!-- CHANGED 5: solid boxes (mint, green, ink) with nothing behind the text; tags removed. -->
       <div class="pair" data-phase="0">
-        <div class="beat beat--t bracket-panel">
+        <div class="beat beat--t bracket-panel tone-mint">
           <div class="panel-in">
             <ol class="h-steps" aria-hidden="true"><li class="is-on"></li><li></li><li></li></ol>
             <h2>Hackathons</h2>
             <p>You get a team, a problem and a deadline, and you build something that works before time runs out.</p>
           </div>
         </div>
-        <div class="beat beat--b bracket-panel">
+        <div class="beat beat--b bracket-panel tone-green">
           <div class="panel-in">
             <ol class="h-steps" aria-hidden="true"><li class="is-on"></li><li></li><li></li></ol>
             <h2>For students</h2>
@@ -115,7 +119,7 @@
         </div>
       </div>
       <div class="pair pair--r" data-phase="1">
-        <div class="beat beat--t bracket-panel">
+        <div class="beat beat--t bracket-panel tone-ink">
           <div class="panel-in">
             <ol class="h-steps" aria-hidden="true"><li></li><li class="is-on"></li><li></li></ol>
             <h2>How to take part</h2>
@@ -123,30 +127,28 @@
             <a class="beat-link" href="/register/">Get notified</a>
           </div>
         </div>
-        <div class="beat beat--b bracket-panel">
-          <div class="panel-in has-field">
+        <div class="beat beat--b bracket-panel tone-mint">
+          <div class="panel-in">
             <ol class="h-steps" aria-hidden="true"><li></li><li class="is-on"></li><li></li></ol>
-            <p class="tag">Coming soon</p>
-            <h2>More to come</h2>
-            <p>We will add to this as things are decided.</p>
+            <h2>Free to enter</h2>
+            <p>Our first hackathon will be free to enter.</p>
           </div>
         </div>
       </div>
       <div class="pair" data-phase="2">
-        <div class="beat beat--t bracket-panel">
-          <div class="panel-in has-field">
+        <div class="beat beat--t bracket-panel tone-green">
+          <div class="panel-in">
             <ol class="h-steps" aria-hidden="true"><li></li><li></li><li class="is-on"></li></ol>
-            <p class="tag">Coming soon</p>
-            <h2>More to come</h2>
-            <p>We will add to this as things are decided.</p>
+            <h2>Run by students</h2>
+            <p>Students make the decisions and do the work, from finding support to building this site.</p>
           </div>
         </div>
-        <div class="beat beat--b bracket-panel">
-          <div class="panel-in has-field">
+        <div class="beat beat--b bracket-panel tone-ink">
+          <div class="panel-in">
             <ol class="h-steps" aria-hidden="true"><li></li><li></li><li class="is-on"></li></ol>
-            <p class="tag">Coming soon</p>
-            <h2>More to come</h2>
-            <p>We will add to this as things are decided.</p>
+            <h2>Join the team</h2>
+            <p>We are looking for students who can give 3 or more hours a week.</p>
+            <a class="beat-link" href="/join/">How to join</a>
           </div>
         </div>
       </div>
@@ -160,12 +162,28 @@
       <div class="team-head">
         <h2>The team</h2>
         <p>Students run every part of HackRow. These are the people planning the first hackathon.</p>
+        <p class="team-count">13 students and one open seat</p>
       </div>
       <div class="team-still" aria-hidden="true"><img src="/brand/hackrow-icon-mark.svg" alt="" width="300" height="300"></div>
-      <div class="hier" id="hier"><!--team-hier--></div>
+      <!-- CHANGED 2: the team from FACTS.md (9 Dec). Order sets the place on the ring:
+           the first card sits at the top, then they alternate right and left going down. -->
+      <div class="hier" id="hier"><figure class="hcard" data-tier="1" data-team="leadership"><span class="hc-frame"><span class="hc-ph" aria-hidden="true"></span></span><figcaption><b>Rishabh</b><span>Chairman</span></figcaption></figure>
+<figure class="hcard" data-tier="2" data-team="leadership"><span class="hc-frame"><span class="hc-ph" aria-hidden="true"></span></span><figcaption><b>Manveer</b><span>Vice Chairman</span></figcaption></figure>
+<figure class="hcard is-open" data-tier="2" data-team="people"><span class="hc-frame"><span class="hc-ph" aria-hidden="true"></span></span><figcaption><b>Could be you</b><span>Head of People and Recruitment</span><a href="/join/">How to join</a></figcaption></figure>
+<figure class="hcard" data-tier="3" data-team="partnerships"><span class="hc-frame"><span class="hc-ph" aria-hidden="true"></span></span><figcaption><b>Akelesh</b><span>Chief Partnerships Officer</span><small>Partnerships and Outreach</small></figcaption></figure>
+<figure class="hcard" data-tier="3" data-team="technology"><span class="hc-frame"><span class="hc-ph" aria-hidden="true"></span></span><figcaption><b>Parth</b><span>Chief Technology Officer</span><small>Technology</small></figcaption></figure>
+<figure class="hcard" data-tier="3" data-team="finance"><span class="hc-frame"><span class="hc-ph" aria-hidden="true"></span></span><figcaption><b>Kartik</b><span>Chief Financial Officer</span><small>Finance</small></figcaption></figure>
+<figure class="hcard" data-tier="3" data-team="design"><span class="hc-frame"><span class="hc-ph" aria-hidden="true"></span></span><figcaption><b>Namra</b><span>Chief Design Officer</span><small>Design</small></figcaption></figure>
+<figure class="hcard" data-tier="3" data-team="programs"><span class="hc-frame"><span class="hc-ph" aria-hidden="true"></span></span><figcaption><b>Tanishka</b><span>Chief Programs Officer</span><small>Programs</small></figcaption></figure>
+<figure class="hcard" data-tier="3" data-team="marketing"><span class="hc-frame"><span class="hc-ph" aria-hidden="true"></span></span><figcaption><b>Raanesh</b><span>Chief Marketing Officer</span><small>Marketing</small></figcaption></figure>
+<figure class="hcard" data-tier="4" data-team="partnerships"><span class="hc-frame"><span class="hc-ph" aria-hidden="true"></span></span><figcaption><b>Ishika</b><span>Head of Outreach</span><small>Partnerships and Outreach</small></figcaption></figure>
+<figure class="hcard" data-tier="4" data-team="technology"><span class="hc-frame"><span class="hc-ph" aria-hidden="true"></span></span><figcaption><b>Dwij</b><span>Head of Platforms</span><small>Technology</small></figcaption></figure>
+<figure class="hcard" data-tier="4" data-team="design"><span class="hc-frame"><span class="hc-ph" aria-hidden="true"></span></span><figcaption><b>Vamsi</b><span>Associate</span><small>Design</small></figcaption></figure>
+<figure class="hcard" data-tier="4" data-team="technology"><span class="hc-frame"><span class="hc-ph" aria-hidden="true"></span></span><figcaption><b>Dheyay</b><span>Associate</span><small>Technology</small></figcaption></figure>
+<figure class="hcard" data-tier="4" data-team="design"><span class="hc-frame"><span class="hc-ph" aria-hidden="true"></span></span><figcaption><b>Shivaansh</b><span>Associate</span><small>Design</small></figcaption></figure></div>
     </div>
     <div class="team-join wrap">
-      <div class="join-panel cut" data-reveal>
+      <div class="join-panel cut">
         <div>
           <h2>Join the team</h2>
           <p>We are looking for more team members: students who can give 3 or more hours a week.</p>
@@ -199,8 +217,6 @@
     </div>
   </section>
 
-  <!-- 6.5 Who runs HackRow (disc wheel): left out until real team photos exist. -->
-
   <!-- 6.6 Sponsor call -->
   <section class="sponsor-call on-dark" id="sponsor-call" data-section data-title="Sponsor us">
     <div class="sponsor-call-bg" aria-hidden="true"></div>
@@ -210,6 +226,37 @@
       <div class="sponsor-actions">
         <a class="btn btn--paper" href="/sponsors/">Sponsor us</a>
         <a class="sponsor-mail" href="mailto:hello@hackrow.club">hello@hackrow.club</a>
+      </div>
+    </div>
+  </section>
+
+<!-- CHANGED 7 (new): questions. Every answer is a fact from FACTS.md. -->
+  <section class="faq" id="faq" data-section data-title="Questions">
+    <div class="faq-head" data-reveal>
+      <h2>Questions</h2>
+      <p>Short answers to what people ask first.</p>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item" open><summary><span>Who can take part?</span><i aria-hidden="true"></i></summary><div class="faq-a"><p>Students, in school or college. It can be your first hackathon.</p></div></details>
+      <details class="faq-item"><summary><span>Does it cost anything?</span><i aria-hidden="true"></i></summary><div class="faq-a"><p>No. Our first hackathon will be free to enter.</p></div></details>
+      <details class="faq-item"><summary><span>When and where is it?</span><i aria-hidden="true"></i></summary><div class="faq-a"><p>The date, city and format are to be announced. <a href="/register/">Leave your email</a> and we will write to you once they are set.</p></div></details>
+      <details class="faq-item"><summary><span>How can I sponsor the hackathon?</span><i aria-hidden="true"></i></summary><div class="faq-a"><p>Write to <a href="mailto:hello@hackrow.club">hello@hackrow.club</a>. We are a new club, so we will tell you plainly what we can offer.</p></div></details>
+      <details class="faq-item"><summary><span>How do I join the team?</span><i aria-hidden="true"></i></summary><div class="faq-a"><p>We are looking for students who can give 3 or more hours a week. <a href="/join/">See how to join</a>.</p></div></details>
+    </div>
+  </section>
+
+  <!-- CHANGED 8 (new): closing band before the footer, after Parth's design. -->
+  <section class="closing" id="closing">
+    <div class="closing-bg" aria-hidden="true"></div>
+    <div class="closing-in">
+      <div class="h-row closing-row" data-hrow aria-hidden="true"></div>
+      <div class="closing-copy"><h2 class="closing-title">Be first to hear when the date is set.</h2></div>
+      <div class="closing-side">
+        <p>Leave your email. We write to you once the date and city are set.</p>
+        <div class="closing-actions">
+          <a class="btn btn--paper" href="/register/">Get notified</a>
+          <a class="btn btn--ink" href="/sponsors/">Sponsor us</a>
+        </div>
       </div>
     </div>
   </section>

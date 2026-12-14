@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import '../styles/hackrow-tokens.css';
 import '../styles/base.css';
+import '../styles/footer.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -49,10 +50,9 @@ function setDark(dark) {
   }
 }
 
-inverts.forEach((b) => b.setAttribute('aria-pressed', String(root.dataset.mode === 'dark')));
-// one listener on the document, so a tap on the button always lands, whatever is built after it
-document.addEventListener('click', (e) => {
-  if (e.target.closest('[data-invert]')) setDark(root.dataset.mode !== 'dark');
+inverts.forEach((button) => {
+  button.setAttribute('aria-pressed', String(root.dataset.mode === 'dark'));
+  button.addEventListener('click', () => setDark(root.dataset.mode !== 'dark'));
 });
 
 /* ---------- Contents drawer ---------- */

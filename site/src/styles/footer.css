@@ -1,0 +1,12 @@
+/* Footer: logo and line, quieter links, the big H inside the frame. Loaded on every page with base.css. */
+.footer-brand{display:grid;gap:var(--s3);margin-bottom:var(--s8);max-width:420px}
+.footer-brand .logo{height:24px}
+.footer-brand p{color:var(--muted)}
+.footer-cols a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100% / 0 1.5px no-repeat;transition:background-size .25s var(--ease-out),color .15s}
+.footer-cols a:hover{color:var(--link);background-size:100% 1.5px}
+.footer-base{justify-content:flex-start;gap:var(--s8)}
+.to-top{color:var(--fg);text-underline-offset:3px}
+/* the big H keeps the live design: off the right edge and cut at the bottom.
+   It is pinned to the bottom of the footer, so the cut is the same at every width. */
+@media (min-width: 1101px){.footer-mark{top:auto;bottom:0;right:-3vw;width:var(--fm-w);height:calc(var(--fm-w) * .72)}.footer-mark img{top:0;bottom:auto}}
+.site-footer{border-top:0}
