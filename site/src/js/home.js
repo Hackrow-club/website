@@ -89,7 +89,8 @@ if (!reduced) gsap.matchMedia().add({ wide: '(min-width: 701px)', narrow: '(max-
   const what = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.what-stage', start: 'top top', end: narrow ? '+=190%' : '+=330%', pin: true, scrub: 1, invalidateOnRefresh: true,
     onUpdate: ({ progress: p }) => { const idx = p < 0.015 ? -1 : p < 0.28 ? 0 : p < 0.52 ? 1 : p < 0.76 ? 2 : -1; if (idx !== current) { current = idx; showPair(idx); } } } });
   // CHANGED 11: a little smaller on wide screens so the turning H passes between the boxes, not over them
-  const big = () => narrow ? 1.15 : Math.min(1.22, 1.22 * (innerWidth / innerHeight) / 1.6);   // squarer screens get a smaller H; phones a bigger one to fill the gap
+  // (phones: a little under 1, so the H sits fully below the header with room above "Build")
+  const big = () => narrow ? 0.95 : Math.min(1.22, 1.22 * (innerWidth / innerHeight) / 1.6);   // squarer screens get a smaller H
   what.to(s, { op: 1, sc: big, py: narrow ? -0.04 : 0, duration: 0.08, immediateRender: false }, narrow ? 0.07 : 0.02)
     .fromTo(s, { ry: -0.2 + Math.PI * 2 }, { ry: -0.2 + Math.PI * 4, duration: 0.7, immediateRender: false }, 0.04)
     .to(s, { rx: 0.3, duration: 0.1, ease: 'power1.inOut' }, 0.04).to(s, { rx: -0.3, duration: 0.24, ease: 'power1.inOut' }, 0.14)
@@ -182,137 +183,17 @@ if (!reduced) gsap.matchMedia().add({ wide: '(min-width: 701px)', narrow: '(max-
       .to(s, { ry: -0.2 + Math.PI * 2, duration: 0.26, ease: 'power2.out' }, 0.52)
       .fromTo(s, { op: 1, sc: ringScale, px: 0, py: 0 }, { op: 0, sc: 0.15, py: 0.55, duration: 0.1, ease: 'power2.in', immediateRender: false }, 1.02);
   } else if (cards.length) {
-    /* CHANGED 15: smaller screens. The section pins and builds the team one person at a time:
-       each card turns in big in the middle, holds, then shrinks and flies into its place in the
-       grid, and the next one comes. The moving card is a copy drawn at the big size (CSS zoom),
-       so it is sharp, and it only moves and shrinks with transforms, so it stays smooth. The
-       whole sequence is one scrubbed timeline, so it eases with the scroll instead of jumping.
-       If the grid cannot fit one screen, it falls back to the simple flip-in. */
-    const stage = document.querySelector('.team-stage'), head = document.querySelector('.team-head'), grid = document.querySelector('.hier');
-    stage.classList.add('is-deck');
-    /* CHANGED 20: the grid always fits the screen. Phones show less height than their size says
-       (the browser bar, the app around the page), so instead of giving up on short screens, the
-       grid first tightens and then shrinks as a whole (CSS zoom, which redraws it sharp). */
-    const fitGrid = () => {
-      grid.style.zoom = ''; stage.classList.remove('is-tight');
-      const room = () => { const sr = stage.getBoundingClientRect(); return sr.bottom - (parseFloat(getComputedStyle(stage).paddingBottom) || 0) - grid.getBoundingClientRect().top; };
-      if (grid.getBoundingClientRect().height > room()) stage.classList.add('is-tight');
-      const h = grid.getBoundingClientRect().height, r = room();
-      if (h > r) grid.style.zoom = Math.max(0.55, Math.floor(r / h * 1000) / 1000);
-    };
-    fitGrid();
-    const added = [];
-    {
-      const isChair = c => c.dataset.tier === '1';
-      const flies = cards.map((c, i) => {
-        if (isChair(c)) return null;
-        const holder = document.createElement('div');
-        holder.className = 'hier deck-fly'; holder.setAttribute('aria-hidden', 'true'); holder.style.zIndex = 5 + i;
-        const f = c.cloneNode(true); f.removeAttribute('id'); f.querySelectorAll('a').forEach(a => a.remove());
-        holder.appendChild(f); stage.appendChild(holder); added.push(holder);
-        return { holder, card: f };
-      });
-      /* CHANGED 19: the chair arrives as an upright card like everyone else, then turns into the
-         wide card as it settles: the box widens, the picture slides to the left and the name and
-         role rise into the space beside it, shrinking as they go. The picture moves first, so the
-         words never cross it. Each part is placed and sized for real on every
-         frame (no stretching), so it stays sharp. */
-      const chairCard = cards.find(isChair);
-      let chair = null;
-      if (chairCard) {
-        const el = document.createElement('div');
-        el.className = 'chair-fly'; el.setAttribute('aria-hidden', 'true');
-        el.innerHTML = '<span class="cf-box"></span><span class="hc-frame"><span class="hc-ph"></span></span><b></b><span class="cf-role"></span>';
-        el.querySelector('b').textContent = chairCard.querySelector('b').textContent;
-        el.querySelector('.cf-role').textContent = chairCard.querySelector('figcaption span').textContent;
-        stage.appendChild(el); added.push(el);
-        chair = { el, box: el.querySelector('.cf-box'), frame: el.querySelector('.hc-frame'), name: el.querySelector('b'), role: el.querySelector('.cf-role'), a: null, z: null };
-      }
-      const L = { slots: [], cx: 0, cy: 0 };
-      const lerp = (p, q, t) => p + (q - p) * t;
-      const measure = () => {
-        fitGrid();
-        const gz = parseFloat(grid.style.zoom) || 1;
-        const sr = stage.getBoundingClientRect(), hr = head.getBoundingClientRect();
-        const rel = r => ({ x: r.left - sr.left, y: r.top - sr.top, w: r.width, h: r.height });
-        L.slots = cards.map(c => rel(c.getBoundingClientRect()));
-        L.cx = sr.width / 2; L.cy = (hr.bottom - sr.top) + (sr.height - (hr.bottom - sr.top)) / 2;
-        flies.forEach((fl, i) => {
-          if (!fl) return;
-          const sl = L.slots[i], k = Math.min(2.6, Math.max(1.25, Math.min(sr.width * 0.78, 320) / sl.w));
-          sl.k = k; fl.card.style.width = (sl.w / gz) + 'px'; fl.card.style.zoom = k * gz;       // same layout as the card in the grid, drawn at the big size
-        });
-        if (chair) {
-          // where each part ends: read from the real wide card
-          const fr = chairCard.querySelector('.hc-frame'), nb = chairCard.querySelector('b'), rs = chairCard.querySelector('figcaption span');
-          const nf = parseFloat(getComputedStyle(nb).fontSize) * gz, rf = parseFloat(getComputedStyle(rs).fontSize) * gz;
-          const box = rel(chairCard.getBoundingClientRect()), f = rel(fr.getBoundingClientRect()), n = rel(nb.getBoundingClientRect()), r = rel(rs.getBoundingClientRect());
-          const z = { box, f: f.w, fx: f.x, fy: f.y, nx: n.x, ny: n.y, nf, rx: r.x, ry: r.y, rf };
-          chair.name.style.fontSize = nf + 'px'; chair.role.style.fontSize = rf + 'px'; chair.name.style.color = getComputedStyle(nb).color; chair.role.style.color = getComputedStyle(rs).color; chair.name.style.fontWeight = getComputedStyle(nb).fontWeight;
-          const nw = chair.name.offsetWidth / nf, rw = chair.role.offsetWidth / rf;   // text width per pixel of font size
-          // where each part starts: an upright card in the middle, the same shape as the others
-          const bw = Math.min(sr.width * 0.74, 300), F = bw * 0.36, pad = bw * 0.09, NF = bw * 0.11, RF = bw * 0.058;
-          const bh = pad + F + pad * 0.7 + NF * 1.15 + RF * 0.5 + RF * 1.3 + pad;
-          const x0 = L.cx - bw / 2, y0 = L.cy - bh / 2;
-          const a = { box: { x: x0, y: y0, w: bw, h: bh }, f: F, fx: L.cx - F / 2, fy: y0 + pad,
-                      nf: NF, nx: L.cx - nw * NF / 2, ny: y0 + pad + F + pad * 0.7, rf: RF, rx: L.cx - rw * RF / 2, ry: y0 + pad + F + pad * 0.7 + NF * 1.15 + RF * 0.5 };
-          chair.a = a; chair.z = z; chair.el.style.transformOrigin = L.cx + 'px ' + L.cy + 'px';
-          drawChair(chair.m || 0);
-        }
-      };
-      function drawChair (m) {
-        if (!chair || !chair.a) return;
-        chair.m = m;
-        const { a, z } = chair, ease = v => { v = Math.min(1, Math.max(0, v)); return v * v * (3 - 2 * v); };
-        // the picture moves first (up and to the left), then the words rise into the space beside it,
-        // so they never cross; the box's top and left follow the picture, its bottom and right the words
-        const ef = ease(m / 0.55), et = ease((m - 0.25) / 0.75);
-        const top = lerp(a.box.y, z.box.y, ef), left = lerp(a.box.x, z.box.x, ef);
-        const bottom = lerp(a.box.y + a.box.h, z.box.y + z.box.h, et), right = lerp(a.box.x + a.box.w, z.box.x + z.box.w, et);
-        Object.assign(chair.box.style, { left: left + 'px', top: top + 'px', width: (right - left) + 'px', height: (bottom - top) + 'px' });
-        Object.assign(chair.frame.style, { left: lerp(a.fx, z.fx, ef) + 'px', top: lerp(a.fy, z.fy, ef) + 'px', width: lerp(a.f, z.f, ef) + 'px' });
-        Object.assign(chair.name.style, { left: lerp(a.nx, z.nx, ef) + 'px', top: lerp(a.ny, z.ny, et) + 'px', fontSize: lerp(a.nf, z.nf, et) + 'px' });
-        Object.assign(chair.role.style, { left: lerp(a.rx, z.rx, ef) + 'px', top: lerp(a.ry, z.ry, et) + 'px', fontSize: lerp(a.rf, z.rf, et) + 'px' });
-      }
-      measure();
-      gsap.set(cards, { opacity: 0 });
-      const STEP = 1, tl = gsap.timeline();
-      cards.forEach((c, i) => {
-        const t = i * STEP;
-        if (!flies[i]) {                                          // the chair
-          const pm = { m: 0 };
-          tl.fromTo(chair.el, { visibility: 'visible', opacity: 0, y: 70, rotationY: -80, transformPerspective: 1100 },
-                              { opacity: 1, y: 0, rotationY: 0, duration: 0.32, ease: 'power3.out', immediateRender: false }, t)
-            .fromTo(pm, { m: 0 }, { m: 1, duration: 0.5, ease: 'none', immediateRender: false, onUpdate: () => drawChair(pm.m) }, t + 0.45)
-            .set(c, { opacity: 1 }, t + 0.97)
-            .set(chair.el, { visibility: 'hidden' }, t + 0.97);
-          return;
-        }
-        const holder = flies[i].holder, sl = () => L.slots[i];
-        const bx = () => L.cx - sl().w * sl().k / 2, by = () => L.cy - sl().h * sl().k / 2;
-        tl.fromTo(holder, { visibility: 'visible', opacity: 0, x: bx, y: () => by() + 70, scale: 1, rotationY: -80, transformPerspective: 1100 },
-                          { opacity: 1, y: by, rotationY: 0, duration: 0.32, ease: 'power3.out', immediateRender: false }, t)
-          .to(holder, { x: () => sl().x, y: () => sl().y, scale: () => 1 / sl().k, duration: 0.45, ease: 'power2.inOut' }, t + 0.5)
-          .set(c, { opacity: 1 }, t + 0.95)
-          .set(holder, { visibility: 'hidden' }, t + 0.95);
-      });
-      tl.to({}, { duration: 0.4 });
-      ScrollTrigger.create({ trigger: stage, start: 'top top', end: () => '+=' + Math.round(cards.length * 45) + '%', pin: true, scrub: 0.8, animation: tl, invalidateOnRefresh: true });
-      ScrollTrigger.addEventListener('refreshInit', measure);
-      undo.push(() => ScrollTrigger.removeEventListener('refreshInit', measure));
-    }
-    undo.push(() => {
-      added.forEach(el => el.remove());
-      stage.classList.remove('is-deck', 'is-tight');
-      gsap.set(cards, { clearProps: 'opacity,transform' });
-    });
+    /* Phones and tablets: no pinned deck. The cards sit in a plain grid and rise in a few at a time as
+       they scroll into view, so nothing flies over the other cards and the text stays full size. */
+    gsap.set(cards, { opacity: 0, y: 24 });
+    ScrollTrigger.batch(cards, { start: 'top 94%', once: true, onEnter: batch => gsap.to(batch, { opacity: 1, y: 0, duration: 0.5, stagger: 0.07, ease: 'power2.out', overwrite: true }) });
   }
 
   /* CHANGED 16: the open seat becomes the way to join. As the "Join the team" panel scrolls in,
      the dashed "Could be you" card stretches into it: a shape moves from the card's place and size
      to the panel's, filling in as it goes, and the panel's words appear once it lands. */
   const openCard = document.querySelector('.hcard.is-open'), joinPanel = document.querySelector('.team-join .join-panel');
-  if (openCard && joinPanel) {
+  if (openCard && joinPanel && orbit) {   // wide screens only: on smaller screens the card and the panel are far apart
     const ghost = document.createElement('div'); ghost.className = 'morph-ghost'; ghost.setAttribute('aria-hidden', 'true'); document.body.appendChild(ghost); undo.push(() => { ghost.remove(); gsap.set(joinPanel, { clearProps: 'opacity' }); });
     const clamp = v => Math.max(0, Math.min(1, v)), ease = v => v * v * (3 - 2 * v);
     const lerp = (a, b, t) => a + (b - a) * t;

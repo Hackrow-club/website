@@ -1496,3 +1496,42 @@ section[id],
     margin-bottom: -22vw;
   }
 }
+
+/* About, phones: the big H was wider than its column and ran off the right edge. It now fits the column. */
+@media (max-width: 900px) {
+  .top-mark {
+    width: 78%;
+    margin-left: 22%;
+    max-width: 100%;
+  }
+}
+
+/* Hackathon card: the copy and the big "Soon" sit in their own columns, so the outlined copies never run over the text. */
+@media (min-width: 901px) {
+  .event {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    column-gap: var(--s16);
+  }
+
+  .event-copy {
+    grid-column: 1;
+    align-self: center;
+  }
+
+  .soon {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    grid-column: 2;
+    justify-self: end;
+    margin-left: 56px;
+    font-size: clamp(88px, 12vw, 200px);
+  }
+}
+
+/* Rows of H marks: marks that do not fit drop to a hidden second line, so none is cut in half at the edge. */
+.hrow:not(.hrow--big) {
+  flex-wrap: wrap;
+}

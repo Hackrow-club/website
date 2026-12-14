@@ -358,6 +358,46 @@ button {
   color: var(--fg);
 }
 
+/* over a dark or green section the ink icon would vanish, so it turns light (site.js sets the class) */
+.rail--light {
+  color: var(--on-dark-muted);
+}
+
+.rail--light .rail-icon,
+.rail--light:hover {
+  color: var(--on-dark);
+}
+
+/* Phones: the colour switch lives in the menu drawer, and the floating one is hidden on pages with a form,
+   where it covered the fields. */
+.drawer-invert {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .drawer-invert {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin: var(--s4) 0;
+    padding: 0 var(--s4);
+    border: 1.5px solid var(--fg);
+    background: none;
+    color: var(--fg);
+    font: 600 15px/1 var(--hr-font-text);
+    cursor: pointer;
+  }
+
+  .drawer-invert[aria-pressed='true'] {
+    background: var(--fg);
+    color: var(--bg);
+  }
+
+  body:has(form) .invert {
+    display: none;
+  }
+}
+
 /* ---------- Buttons ---------- */
 
 .btn {

@@ -229,6 +229,29 @@ if (hRows.length) {
 
 document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
 
+/* The side rail floats over every section. Over a dark or green one its ink icon would vanish,
+   so it turns light there. Sections opt in with .on-dark or data-rail-light. */
+const railBtn = document.querySelector('.rail');
+const railDark = [...document.querySelectorAll('.on-dark, [data-rail-light]')];
+if (railBtn && railDark.length) {
+  const checkRail = () => {
+    const y = railBtn.getBoundingClientRect().top + 24;
+    railBtn.classList.toggle('rail--light', railDark.some((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.top <= y && r.bottom >= y; }));
+  };
+  addEventListener('scroll', checkRail, { passive: true });
+  addEventListener('resize', checkRail);
+  checkRail();
+}
+
+/* "Back to top" in the footer works on every page, not just where there is a #hero */
+document.querySelectorAll('.to-top').forEach((a) =>
+  a.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (lenis) lenis.scrollTo(0);
+    else scrollTo(0, 0);
+  })
+);
+
 const footerMark = document.querySelector('.footer-mark img');
 if (footerMark && !reduced) {
   gsap.fromTo(

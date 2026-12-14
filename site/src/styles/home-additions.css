@@ -271,3 +271,21 @@ html:not(.motion) .progress{display:none}
   .beat .panel-in{padding:var(--s6)}
 }
 @media (max-width: 700px){.beat .panel-in{padding:var(--s4) var(--s6)}.beat p{font-size:15px}}
+
+/* ---- Fixes after phone testing ---- */
+/* Sideways overflow (tilting cards, hidden team cards) must not widen the page: on phones that stretched the
+   fixed header and pushed the menu and colour buttons off the screen. Clipped on main, not body: a value on
+   body is handed to the viewport, which does not stop the layout widening. */
+main{overflow-x:clip}
+/* Phones: the team is a plain two-column grid with readable text, the open seat keeps its link */
+@media (max-width: 600px){
+  .hier{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .hier .hcard{padding:14px 10px 15px;gap:8px}
+  .hier .hc-frame{width:60px}
+  .hier .hcard b{font-size:15px}
+  .hier .hcard span{display:block;overflow:visible;-webkit-line-clamp:unset;font-size:12.5px;line-height:1.3}
+  .hier .hcard small{display:block;font-size:11.5px}
+  .hier .hcard[data-tier="1"]{padding:14px 16px}
+  .hier .hcard[data-tier="1"] .hc-frame{width:64px}
+  .hier .hcard.is-open a{display:inline-block;margin-top:2px;font-size:12.5px}
+}

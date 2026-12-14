@@ -154,7 +154,11 @@ export function initHero({ reduced, onDone }) {
     showFinal();
     done();
   };
-  const removeSkip = () => skipEvents.forEach((n) => removeEventListener(n, skip));
+  const onScroll = () => { if (scrollY > 8) skip({ type: 'scroll' }); };
+  const removeSkip = () => { skipEvents.forEach((n) => removeEventListener(n, skip)); removeEventListener('scroll', onScroll); };
+  // safety nets: any kind of scroll (scrollbar drag, anchor jump) or a stalled timeline must never leave the header logo hidden
+  addEventListener('scroll', onScroll, { passive: true });
+  setTimeout(() => { if (!finished) skip({ type: 'timeout' }); }, 9000);
 
   /* ----- the timeline ----- */
   function play() {
