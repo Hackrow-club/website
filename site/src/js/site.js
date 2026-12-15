@@ -5,6 +5,7 @@ import Lenis from 'lenis';
 import '../styles/hackrow-tokens.css';
 import '../styles/base.css';
 import '../styles/footer.css';
+import '../styles/page-polish.css';
 
 gsap.registerPlugin(ScrollTrigger);
 

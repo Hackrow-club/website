@@ -1,0 +1,249 @@
+/* Page polish: the home page's look (cut corners, the H pattern, green bars, small tags) on the schools,
+   sponsors, get notified (register), join and contact pages. Same layouts and words as before.
+   Loaded on every page through site.js; every rule is scoped to these pages. */
+
+/* ---------- Small tag above a heading ---------- */
+.page-tag {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin-bottom: var(--s4);
+  font: 700 14px/1.3 var(--hr-font-head);
+  letter-spacing: 0.05em;
+}
+
+.page-tag::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  background: var(--hr-green);
+}
+
+/* ---------- Ring card: thin outline, cut corner, a coloured bar on top (like the team cards) ---------- */
+.schools .form,
+.why-grid article {
+  --c: 16px;
+  --tone: var(--hr-green);
+  position: relative;
+  isolation: isolate;
+  background: color-mix(in srgb, var(--fg) 16%, transparent);
+  clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c));
+}
+
+.schools .form::before,
+.why-grid article::before {
+  content: '';
+  position: absolute;
+  inset: 1.5px;
+  z-index: -1;
+  background: var(--bg);
+  clip-path: polygon(calc(var(--c) - 0.6px) 0, 100% 0, 100% calc(100% - var(--c) + 0.6px), calc(100% - var(--c) + 0.6px) 100%, 0 100%, 0 calc(var(--c) - 0.6px));
+}
+
+.schools .form::after,
+.why-grid article::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: var(--c);
+  right: 0;
+  height: 4px;
+  background: var(--tone);
+}
+
+/* ---------- Schools ---------- */
+.schools-copy {
+  padding: var(--s12);
+  background: var(--surface);
+}
+
+.schools-copy .page-tag {
+  margin-bottom: 0;
+}
+
+.schools .form {
+  padding: var(--s10, 40px) var(--s8) var(--s8);
+}
+
+.schools .field input,
+.schools .field select,
+.schools .field textarea {
+  background: var(--surface);
+}
+
+/* ---------- Sponsors ---------- */
+.sponsors-page .sp-top-bg {
+  background: #11261e url('/brand/pattern-ink.svg') 0 0 / 528px 304px;
+}
+
+:root[data-mode='dark'] .sponsors-page .sp-top-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--dark);
+  opacity: 0.82;
+}
+
+.sp-top .page-tag {
+  color: var(--on-dark);
+}
+
+.sp-top .page-tag::before {
+  background: #8fddb6;
+}
+
+.sp-top-inner .page-tag {
+  margin-bottom: calc(var(--s2) * -1);
+}
+
+.sp-mark {
+  position: absolute;
+  right: var(--inset-r);
+  bottom: calc(var(--s24) + var(--s12));
+  width: min(26vw, 360px);
+  height: auto;
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.sp-top h1 {
+  text-wrap: balance;
+}
+
+.sponsors-page .why-grid {
+  border-top: 0;
+  padding-top: 0;
+  gap: var(--s6);
+}
+
+.why-grid article {
+  padding: var(--s8) var(--s6) var(--s6);
+}
+
+.why-grid article:nth-child(2) {
+  --tone: var(--hr-amber);
+}
+
+.why-grid article:nth-child(3) {
+  --tone: var(--hr-ink);
+}
+
+:root[data-mode='dark'] .why-grid article:nth-child(3) {
+  --tone: var(--hr-mint);
+}
+
+/* the two offer panels: solid green and solid ink, like the boxes on the home page */
+.offer-grid .bracket-panel:nth-child(1) .panel-in {
+  background: var(--hr-green);
+  color: #fff;
+}
+
+.offer-grid .bracket-panel:nth-child(1) .panel-in p {
+  color: #e4f3eb;
+}
+
+.offer-grid .bracket-panel:nth-child(2) .panel-in {
+  background: var(--hr-ink);
+  color: var(--hr-paper);
+}
+
+.offer-grid .bracket-panel:nth-child(2) .panel-in p {
+  color: var(--on-dark-muted);
+}
+
+:root[data-mode='dark'] .offer-grid .bracket-panel:nth-child(2) .panel-in {
+  background: #0a1712;
+}
+
+/* ---------- Get notified (register) ---------- */
+.register-page .reg-notify {
+  display: block;
+}
+
+.notify-panel {
+  --c: 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+  gap: var(--s12);
+  padding: var(--s12);
+  background: var(--surface);
+}
+
+.notify-panel .field input {
+  background: var(--bg);
+}
+
+.notify-panel .status:not(:empty) {
+  background: var(--bg);
+}
+
+/* ---------- Join: the row of H marks sits on a patterned mint panel ---------- */
+.top--join .page-tag {
+  margin-bottom: var(--s6);
+}
+
+@media (min-width: 901px) {
+  .top--join .hrow--big {
+    --c: 28px;
+    padding: var(--s8);
+    background: var(--surface);
+  }
+
+  .top--join .hrow--big i {
+    background: var(--bg);
+  }
+}
+
+/* ---------- Contact: the address on a patterned mint panel ---------- */
+.top--contact .page-tag {
+  margin-bottom: var(--s6);
+}
+
+.mail-panel {
+  --c: 28px;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: var(--s8);
+  padding: var(--s6) var(--s12);
+  background: var(--surface);
+}
+
+.top--contact .mail-panel .email-big {
+  margin-top: 0;
+  padding: var(--s2) 0;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 900px) {
+  .schools-copy {
+    padding: var(--s8) var(--s6);
+  }
+
+  .schools .form {
+    padding: var(--s8) var(--s6) var(--s6);
+  }
+
+  .sp-mark {
+    width: 38vw;
+    bottom: calc(var(--s12) + var(--s24));
+    opacity: 0.09;
+  }
+
+  .notify-panel {
+    grid-template-columns: 1fr;
+    gap: var(--s8);
+    padding: var(--s8) var(--s6);
+  }
+
+  .mail-panel {
+    width: auto;
+    padding: var(--s4) var(--s6);
+  }
+}
+
+@media (max-width: 700px) {
+  .sp-mark {
+    display: none;
+  }
+}

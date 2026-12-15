@@ -805,8 +805,8 @@ button {
   }
 
   /* One pattern area per page: where a page already has a patterned section, the footer stays plain. */
-  body:has(.ink--pattern, .sponsor-call-bg) .site-footer,
-  :root[data-mode='dark'] body:has(.ink--pattern, .sponsor-call-bg) .site-footer {
+  body:has(.ink--pattern, .sponsor-call-bg, .sp-top-bg) .site-footer,
+  :root[data-mode='dark'] body:has(.ink--pattern, .sponsor-call-bg, .sp-top-bg) .site-footer {
     background-image: none;
   }
 
