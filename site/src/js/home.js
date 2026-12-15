@@ -149,51 +149,77 @@ if (!reduced) gsap.matchMedia().add({ wide: '(min-width: 701px)', narrow: '(max-
     const ease = v => v * v * (3 - 2 * v);                       // smoothstep
     const outQ = v => 1 - Math.pow(1 - v, 3);                    // ease out
     const STEP = 47;                                             // degrees between cards on the spiral
-    const R = () => Math.min(geo().R * 1.05, stage.clientHeight * 0.5, 400);
-    const G = () => Math.min(stage.clientHeight * 0.042, 40);    // height between cards on the spiral
+    // Layout is measured once per refresh, not per card per frame: reading sizes between style writes
+    // forced a style recalculation every time (about 100 per frame). Positions are then written straight
+    // to the elements as transforms, and nothing is touched when it has not changed.
+    let g = geo(), Rv = 0, Gv = 0;
+    const measureRing = () => { g = geo(); Rv = Math.min(g.R * 1.05, stage.clientHeight * 0.5, 400); Gv = Math.min(stage.clientHeight * 0.042, 40); };
+    measureRing();
+    const R = () => Rv, G = () => Gv;                            // G: height between cards on the spiral
     const LIFT = -24;                                            // spiral sits a little above centre
     // the dotted path
-    const DOTS = 84, dots = [];
-    for (let k = 0; k < DOTS; k++) { const d = document.createElement('i'); d.className = 'hx-dot'; d.setAttribute('aria-hidden', 'true'); hier.prepend(d); dots.push(d); }
+    const DOTS = 56, dots = [];
+    for (let k = 0; k < DOTS; k++) { const d = document.createElement('i'); d.className = 'hx-dot'; d.setAttribute('aria-hidden', 'true'); d.style.left = '50%'; d.style.top = '50%'; hier.prepend(d); dots.push(d); }
     undo.push(() => dots.forEach(d => d.remove()));
-    gsap.set(dots, { left: '50%', top: '50%' });
     const spiralAt = (t, spin) => {                              // t: position along the ranks (0..N-1)
-      const th = (t * STEP + spin) * RAD, r = R();
-      return { x: r * Math.sin(th), y: (t - (N - 1) / 2) * G() + LIFT, z: r * Math.cos(th), ry: t * STEP + spin };
+      const th = (t * STEP + spin) * RAD, r = Rv;
+      return { x: r * Math.sin(th), y: (t - (N - 1) / 2) * Gv + LIFT, z: r * Math.cos(th), ry: t * STEP + spin };
     };
     let tiltTarget = 0, tilt = 0;
-    addEventListener('pointermove', e => { tiltTarget = e.clientY / innerHeight - 0.5; }, { passive: true });
+    const onPointer = e => { tiltTarget = e.clientY / innerHeight - 0.5; };
+    addEventListener('pointermove', onPointer, { passive: true });
+    undo.push(() => removeEventListener('pointermove', onPointer));
     const state = { p: 0 };
+    const backed = new Array(N).fill(false), shown = new Array(N).fill(false);
+    let dotsHidden = true, settled = false;
     const render = () => {
-      const p = state.p, g = geo(), W = g.W, RX = g.R, RY = g.R;
+      const p = state.p, W = g.W, RX = g.R;
       if (p > 0 && p < 0.995) { s.op = 1; s.px = g.dx / W; s.py = g.dy / g.H; }   // the H at full strength, at the ring's centre
+      // from here every card is in its ring place and nothing depends on scroll or the mouse: write it once
+      const done = p >= 0.82;
+      if (done && settled) return;
+      settled = done;
       const spin = p * 560;                                      // the spiral turns as you scroll
       const U = ease(clamp((p - 0.5) / 0.3));                    // how far the spiral has unwound
       tilt += (tiltTarget - tilt) * 0.12;
-      gsap.set(hier, { rotationX: (-10 - tilt * 14) * (1 - U) });
-      cards.forEach((c, i) => {
+      hier.style.transform = `rotateX(${(-10 - tilt * 14) * (1 - U)}deg)`;
+      for (let i = 0; i < N; i++) {
+        const c = cards[i];
         const q = outQ(clamp((p - 0.03 - i * 0.022) / 0.15));    // fly-in
+        if (q === 0) { if (shown[i]) { c.style.opacity = '0'; shown[i] = false; } continue; }
+        shown[i] = true;
         const u = ease(clamp((p - 0.5 - i * 0.008) / 0.2));      // unwind, a card at a time; the ring is whole by 0.8 and holds
         const h = spiralAt(i, spin);
         // fly in from the left edge onto the spiral
         let x = -(W / 2 + 240) + (h.x + g.dx + W / 2 + 240) * q, y = h.y + g.dy, z = h.z * q, rY = 90 + (h.ry - 90) * q;
         // unwind into the ring
-        const a = angle.get(c) * RAD, fx = g.dx + RX * Math.cos(a), fy = g.dy + RY * Math.sin(a), fr = -Math.cos(a) * 10;
-        let from = ((rY % 360) + 540) % 360 - 180;               // the spiral angle, between -180 and 180
+        const a = angle.get(c) * RAD, fx = g.dx + RX * Math.cos(a), fy = g.dy + RX * Math.sin(a), fr = -Math.cos(a) * 10;
+        const from = ((rY % 360) + 540) % 360 - 180;             // the spiral angle, between -180 and 180
         x += (fx - x) * u; y += (fy - y) * u; z += (0 - z) * u; rY = from + (fr - from) * u;
         const back = Math.cos(rY * RAD) < 0;                     // facing away: show the dark back
-        const depth = (1 - u) * (h.z / R());                     // -1 behind the H, 1 in front
-        gsap.set(c, { x, y, z, rotationY: rY, opacity: q === 0 ? 0 : 0.55 + 0.45 * (depth + 1) / 2 + 0.45 * u });
-        c.classList.toggle('is-back', back);
-      });
+        const depth = (1 - u) * (h.z / Rv);                      // -1 behind the H, 1 in front
+        c.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateY(${rY.toFixed(2)}deg) translate(-50%,-50%)`;
+        c.style.opacity = (0.55 + 0.45 * (depth + 1) / 2 + 0.45 * u).toFixed(3);
+        if (back !== backed[i]) { backed[i] = back; c.classList.toggle('is-back', back); }
+      }
+      // the dotted path only exists while the spiral does
       const dotsOn = clamp(p / 0.12) * (1 - clamp((p - 0.48) / 0.1));
-      dots.forEach((d, k) => { const h = spiralAt(k / (DOTS - 1) * (N - 1), spin); gsap.set(d, { x: h.x + g.dx, y: h.y + g.dy, z: h.z, opacity: dotsOn * (0.25 + 0.5 * (h.z / R() + 1) / 2) }); });
+      if (dotsOn > 0) {
+        dotsHidden = false;
+        for (let k = 0; k < DOTS; k++) { const h = spiralAt(k / (DOTS - 1) * (N - 1), spin), d = dots[k]; d.style.transform = `translate3d(${(h.x + g.dx).toFixed(1)}px,${(h.y + g.dy).toFixed(1)}px,${h.z.toFixed(1)}px)`; d.style.opacity = (dotsOn * (0.25 + 0.5 * (h.z / Rv + 1) / 2)).toFixed(3); }
+      } else if (!dotsHidden) { dotsHidden = true; dots.forEach(d => { d.style.opacity = '0'; }); }
     };
-    gsap.set(cards, { left: '50%', top: '50%', xPercent: -50, yPercent: -50, opacity: 0 });
-    const team = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.team-stage', start: 'top top', end: '+=380%', pin: true, scrub: 1, invalidateOnRefresh: true, onRefresh: render } });
+    cards.forEach(c => { c.style.left = '50%'; c.style.top = '50%'; c.style.opacity = '0'; });
+    undo.push(() => { cards.forEach(c => { c.style.cssText = ''; c.classList.remove('is-back'); }); hier.style.transform = ''; });
+    const onRefresh = () => { measureRing(); settled = false; render(); };
+    const team = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.team-stage', start: 'top top', end: '+=380%', pin: true, scrub: 1, invalidateOnRefresh: true, onRefresh } });
     team.fromTo('.team-head', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.06, ease: 'power2.out' }, 0);
-    team.fromTo(state, { p: 0 }, { p: 1, duration: 1, onUpdate: render }, 0);
-    gsap.ticker.add(() => { if (Math.abs(tiltTarget - tilt) > 0.002 && state.p > 0 && state.p < 0.9) render(); });
+    team.fromTo(state, { p: 0 }, { p: 1, duration: 1, onUpdate: () => { settled = false; render(); } }, 0);
+    // the spiral leans towards the mouse: only while the spiral is still turning
+    const tick = () => { if (Math.abs(tiltTarget - tilt) > 0.002 && state.p > 0 && state.p < 0.8) { settled = false; render(); } };
+    gsap.ticker.add(tick);
+    undo.push(() => gsap.ticker.remove(tick));
+    document.fonts?.ready.then(() => { measureRing(); settled = false; render(); });
     // the H spins against the spiral, then comes back to face front as the ring settles
     team.fromTo(s, { ry: -0.2 + Math.PI * 4 }, { ry: -0.2 + Math.PI * 2.6, duration: 0.6, ease: 'sine.inOut', immediateRender: false }, 0.04)
       .to(s, { rx: 0.18, duration: 0.3, ease: 'sine.inOut' }, 0.1).to(s, { rx: 0.06, duration: 0.3, ease: 'sine.inOut' }, 0.45)
