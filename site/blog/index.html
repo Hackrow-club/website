@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog | HackRow</title>
+  <!-- Not linked from the public site, left out of the sitemap and llms.txt, and kept out of search results.
+       Posts are written on the admin page (admin/index.html). -->
+  <meta name="robots" content="noindex, nofollow">
+  <!--include:theme-script-->
+  <script type="module" src="/src/js/blog.js"></script>
+</head>
+<body data-page="blog">
+<!--include:header page=blog-->
+<!--include:drawer-->
+
+<main id="main" class="blog-page">
+  <section class="blog-list" id="blog-top" data-section data-title="Blog">
+    <div class="blog-head wrap">
+      <p class="blog-kicker">Blog</p>
+      <h1>Notes from the club</h1>
+      <p>Written by the students who run HackRow.</p>
+    </div>
+    <div class="h-row wrap" data-hrow aria-hidden="true"></div>
+    <p class="blog-status wrap" id="blog-status" role="status">Loading posts…</p>
+    <div class="blog-grid wrap" id="post-grid"></div>
+  </section>
+
+  <article class="blog-post wrap" id="post" data-section data-title="Post" hidden></article>
+</main>
+
+<!--include:footer-->
+</body>
+</html>

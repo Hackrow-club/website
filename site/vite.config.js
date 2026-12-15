@@ -312,6 +312,9 @@ export default defineConfig(({ mode }) => {
           notFound: resolve(root, '404.html'),
           // admin/ is built but kept out of PAGES, so it is not in the sitemap or linked from the site (it is also noindex).
           ...(existsSync(resolve(root, 'admin/index.html')) ? { admin: resolve(root, 'admin/index.html') } : {}),
+          // blog/ is built the same way: not in PAGES (so not in the sitemap or llms.txt), linked from nowhere on the site,
+          // noindex, and reached from the admin page, where its posts are written.
+          ...(existsSync(resolve(root, 'blog/index.html')) ? { blog: resolve(root, 'blog/index.html') } : {}),
           // schools/ is built like every other page (it is in PAGES above).
         },
       },

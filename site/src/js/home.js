@@ -15,13 +15,18 @@ const canvas = document.getElementById('gl');
 // op opacity, sc scale, rx/ry rotation, px/py offset (screens). See h3d.js.
 const s = { op: 0, sc: 1.1, rx: 0.1, ry: -0.5, px: 0, py: 0 };
 
-initHero({ reduced });
+// The hero intro never uses the 3D H (it only fades in as you scroll out of the hero),
+// so phones wait for the intro to end before the 3D code is even downloaded.
+const heroDone = new Promise(resolve => initHero({ reduced, onDone: resolve }));
 
 /* ---------- 3D: load after first paint, fall back to a still ---------- */
 
 const wantsStill = () => reduced || (matchMedia('(max-width: 700px)').matches && (navigator.hardwareConcurrency || 8) <= 4);
 
+let started3D = false;
 async function start3D() {
+  if (started3D) return;
+  started3D = true;
   if (wantsStill()) return root.classList.add('no-3d');
   try {
     const { createH, webglAvailable } = await import('./h3d.js');
@@ -32,8 +37,20 @@ async function start3D() {
     root.classList.add('no-3d');
   }
 }
+const isPhone = matchMedia('(max-width: 700px)').matches;
+const whenLoaded = () => document.readyState === 'complete' ? Promise.resolve() : new Promise(res => addEventListener('load', res, { once: true }));
+const whenIdle = ms => new Promise(res => ('requestIdleCallback' in window ? requestIdleCallback(res, { timeout: ms }) : setTimeout(res, ms)));
+
 if (reduced) root.classList.add('no-3d');
-else requestAnimationFrame(() => setTimeout(start3D, 0));
+else if (!isPhone) requestAnimationFrame(() => setTimeout(start3D, 0));
+else if (wantsStill()) root.classList.add('no-3d'); // weak phones: flat H, and no 3D code is downloaded at all
+else {
+  // Phones: everything else first (page load, hero intro, an idle moment), then the 3D H.
+  Promise.all([whenLoaded(), heroDone]).then(() => whenIdle(3000)).then(start3D);
+  // Safety net: if the visitor scrolls well into the hero before that, start now so the H is ready when it fades in.
+  const early = () => { if (scrollY > innerHeight * 0.5) { removeEventListener('scroll', early); start3D(); } };
+  addEventListener('scroll', early, { passive: true });
+}
 
 /* ---------- Scroll story (skipped entirely for reduced motion) ---------- */
 

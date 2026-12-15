@@ -86,6 +86,25 @@ service cloud.firestore {
         && stamped(request.resource.data);
     }
 
+    // The blog. Admins write posts from the admin page; the public can read only posts marked published,
+    // and only if they ask for exactly those (the blog page's query filters on published == true).
+    // A post's document id is its web address. Drafts are visible to admins only.
+    function validPost(d) {
+      return d.keys().hasOnly(['title', 'excerpt', 'body', 'author', 'published', 'createdAt', 'updatedAt', 'publishedAt'])
+        && d.keys().hasAll(['title', 'body', 'published', 'createdAt', 'updatedAt'])
+        && str(d, 'title', 150)
+        && str(d, 'body', 50000)
+        && optStr(d, 'excerpt', 300)
+        && optStr(d, 'author', 100)
+        && d.published is bool;
+    }
+
+    match /blogPosts/{slug} {
+      allow get, list: if resource.data.published == true || isAdmin();
+      allow create, update: if isAdmin() && validPost(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
     // An admin can read only their own admins document (the admin page uses this to check who is signed in).
     match /admins/{uid} {
       allow get: if request.auth != null && request.auth.uid == uid;

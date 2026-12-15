@@ -1,5 +1,6 @@
 // HackRow admin: signs in with Firebase email + password (REST) and reads Firestore (REST).
 // No SDK and no Cloud Functions. Who may read is decided by firestore.rules (admins/{uid}), not by this page.
+import { renderMarkdown } from './blog-md.js';
 const PROJECT = import.meta.env.VITE_FIREBASE_PROJECT_ID || '';
 const KEY = import.meta.env.VITE_FIREBASE_API_KEY || '';
 const DB = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)`;
@@ -13,7 +14,7 @@ const LISTS = {
   sponsors: { c: 'sponsorInquiries', title: 'Sponsor enquiries', cols: [['name', 'Name'], ['organisation', 'Organisation'], ['email', 'Email'], ['message', 'Message'], ['createdAt', 'Sent']] },
   schools: { c: 'schoolRegistrations', title: 'Schools', cols: [['schoolName', 'School'], ['city', 'City'], ['state', 'State'], ['contactName', 'Contact'], ['contactRole', 'Role'], ['email', 'Email'], ['phone', 'Phone'], ['studentsExpected', 'Students'], ['message', 'Message'], ['createdAt', 'Sent']] },
 };
-const VIEWS = ['overview', ...Object.keys(LISTS)];
+const VIEWS = ['overview', ...Object.keys(LISTS), 'blog'];
 
 /* ---------- Sign-in (Firebase Auth REST) ---------- */
 
@@ -242,21 +243,145 @@ $('#tb').onclick = async (e) => {
   }
 };
 
+/* ---------- Blog (write, publish and delete posts; the public page is /blog/) ---------- */
+
+const BLOG = `${import.meta.env.BASE_URL}blog/`;
+const slugify = (s) => String(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
+let editing = null; // address of the post being edited, null for a new one
+let slugTouched = false;
+const isLive = (p) => p.published === 'true';
+
+function drawPosts() {
+  const rows = cache.blog || [];
+  $('#blog-count').textContent = rows.length ? `${rows.length} post${rows.length === 1 ? '' : 's'}, ${rows.filter(isLive).length} published` : 'Nothing written yet.';
+  $('#bp-tb').innerHTML = rows
+    .map((p) => `<tr><td><strong>${esc(p.title)}</strong><br><span class="sub-s">${esc(p._id)}</span></td><td><span class="pill ${isLive(p) ? 'on' : ''}">${isLive(p) ? 'Published' : 'Draft'}</span></td><td>${esc(when(p.updatedAt || p.createdAt))}</td><td style="text-align:right;white-space:nowrap">${isLive(p) ? `<a class="btn sm ghost" href="${BLOG}#post/${esc(p._id)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">View</a> ` : ''}<button class="btn sm ghost" data-edit="${esc(p._id)}" type="button">Edit</button> <button class="btn sm ghost" data-bdel="${esc(p._id)}" type="button">Delete</button></td></tr>`)
+    .join('');
+  $('#bp-none').hidden = rows.length > 0;
+}
+
+const previewPost = () => { $('#bp-prev').innerHTML = renderMarkdown($('#bp-body').value) || '<p class="sub">Nothing to preview yet.</p>'; };
+
+function closeEditor() {
+  editing = null;
+  $('#bp-editor').hidden = true;
+  $('#bp-listcard').hidden = false;
+}
+
+function openEditor(p) {
+  editing = p ? p._id : null;
+  slugTouched = Boolean(p);
+  $('#bp-heading').textContent = p ? 'Edit post' : 'New post';
+  $('#bp-title').value = p?.title || '';
+  $('#bp-slug').value = p?._id || '';
+  $('#bp-slug').readOnly = Boolean(p); // the address is the document id, so it cannot change
+  $('#bp-author').value = p ? p.author || '' : 'HackRow team';
+  $('#bp-excerpt').value = p?.excerpt || '';
+  $('#bp-body').value = p?.body || '';
+  $('#bp-pub').checked = p ? isLive(p) : false;
+  $('#bp-msg').textContent = '';
+  const view = $('#bp-view');
+  view.hidden = !(p && isLive(p));
+  if (p) view.href = `${BLOG}#post/${p._id}`;
+  $('#bp-listcard').hidden = true;
+  $('#bp-editor').hidden = false;
+  previewPost();
+  $('#bp-title').focus();
+}
+
+async function showBlog() {
+  closeEditor();
+  $('#blog-count').textContent = 'Loading…';
+  try {
+    cache.blog = await loadAll('blogPosts');
+    drawPosts();
+  } catch (e) {
+    $('#blog-count').textContent = `Could not load: ${e.message}`;
+  }
+}
+
+$('#bp-new').onclick = () => openEditor(null);
+$('#bp-cancel').onclick = closeEditor;
+$('#bp-body').oninput = previewPost;
+$('#bp-title').oninput = () => { if (!slugTouched) $('#bp-slug').value = slugify($('#bp-title').value); };
+$('#bp-slug').oninput = () => { slugTouched = true; };
+
+$('#bp-tb').onclick = async (e) => {
+  const edit = e.target.closest('[data-edit]');
+  if (edit) return openEditor((cache.blog || []).find((p) => p._id === edit.dataset.edit));
+  const del = e.target.closest('[data-bdel]');
+  if (!del || !confirm('Delete this post for good?')) return;
+  try {
+    await fs(`documents/blogPosts/${del.dataset.bdel}`, { method: 'DELETE' });
+    cache.blog = cache.blog.filter((p) => p._id !== del.dataset.bdel);
+    drawPosts();
+    toast('Deleted');
+  } catch (err) {
+    toast(`Not deleted: ${err.message}`);
+  }
+};
+
+$('#bp-form').onsubmit = async (e) => {
+  e.preventDefault();
+  const msg = $('#bp-msg');
+  msg.textContent = '';
+  const title = $('#bp-title').value.trim();
+  const body = $('#bp-body').value.trim();
+  const excerpt = $('#bp-excerpt').value.trim();
+  const author = $('#bp-author').value.trim();
+  const slug = editing || slugify($('#bp-slug').value || title);
+  if (!title) return (msg.textContent = 'Add a title.');
+  if (!body) return (msg.textContent = 'Write the post.');
+  if (!slug) return (msg.textContent = 'The address needs letters or numbers.');
+  const existing = (cache.blog || []).find((p) => p._id === slug);
+  if (!editing && existing) return (msg.textContent = 'A post with this address already exists. Change the address.');
+  const published = $('#bp-pub').checked;
+  const now = new Date().toISOString();
+  // An empty summary or author is left out (the rules want a field to hold text if it is there); a field named in
+  // the update mask but missing from the body is removed from the document.
+  const fields = {
+    title: { stringValue: title },
+    body: { stringValue: body },
+    published: { booleanValue: published },
+    createdAt: { timestampValue: existing?.createdAt || now },
+    updatedAt: { timestampValue: now },
+    ...(excerpt ? { excerpt: { stringValue: excerpt } } : {}),
+    ...(author ? { author: { stringValue: author } } : {}),
+    ...(published ? { publishedAt: { timestampValue: existing?.publishedAt || now } } : {}),
+  };
+  const mask = ['title', 'body', 'published', 'createdAt', 'updatedAt', 'excerpt', 'author', 'publishedAt'].map((k) => `updateMask.fieldPaths=${k}`).join('&');
+  const save = $('#bp-save');
+  save.disabled = true;
+  try {
+    await fs(`documents/blogPosts/${slug}?${mask}${editing ? '' : '&currentDocument.exists=false'}`, { method: 'PATCH', body: { fields } });
+    cache.blog = await loadAll('blogPosts');
+    drawPosts();
+    closeEditor();
+    toast(published ? 'Saved and published' : 'Saved as a draft');
+  } catch (err) {
+    msg.textContent = `Not saved: ${err.message}`;
+  } finally {
+    save.disabled = false;
+  }
+};
+
 /* ---------- Routing and sign-in screen ---------- */
 
 function route() {
   let h = location.hash.slice(1);
   if (!VIEWS.includes(h)) h = 'overview';
-  const isList = h !== 'overview';
-  $('#overview').classList.toggle('on', !isList);
+  const isList = h !== 'overview' && h !== 'blog';
+  $('#overview').classList.toggle('on', h === 'overview');
   $('#list').classList.toggle('on', isList);
+  $('#blog').classList.toggle('on', h === 'blog');
   document.querySelectorAll('nav a').forEach((a) => {
     a.classList.toggle('on', a.dataset.v === h);
     a.setAttribute('aria-current', a.dataset.v === h ? 'page' : 'false');
   });
   scrollTo(0, 0);
   if (!session) return;
-  if (isList) showList(h);
+  if (h === 'blog') showBlog();
+  else if (isList) showList(h);
   else overview();
 }
 
