@@ -35,6 +35,7 @@ if (fromSource) {
 }
 
 const BRACKET = /\[[^\]\n"]{1,120}\]/g;
+const MARKDOWN_LINK = /\[[^\]\n"]{1,120}\]\([^) \n]+\)/g;
 let found = 0;
 const report = (file, where, text) => {
   found += 1;
@@ -68,7 +69,10 @@ for (const file of files) {
   }
 
   // text
-  for (const m of html.replace(/<[^>]+>/g, ' ').matchAll(BRACKET)) report(file, 'text', m[0]);
+  const visibleText = html
+    .replace(/<[^>]+>/g, ' ')
+    .replace(MARKDOWN_LINK, ' ');
+  for (const m of visibleText.matchAll(BRACKET)) report(file, 'text', m[0]);
 }
 
 if (found) {
