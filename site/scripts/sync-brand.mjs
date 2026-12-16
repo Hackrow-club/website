@@ -1,6 +1,6 @@
-// Copies the logo, pattern and favicon files from the brand kit into public/,
+// Copies the logo, pattern and favicon files (and the blog PDF) from the brand folder into public/,
 // so the kit stays the single source. Runs before dev and build.
-import { copyFileSync, mkdirSync, readdirSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -21,5 +21,14 @@ for (const tone of ['paper', 'mint', 'ink']) {
 }
 for (const file of readdirSync(resolve(kit, '02-favicon'))) {
   copyFileSync(resolve(kit, '02-favicon', file), resolve(pub, file));
+}
+
+// The designed PDF the blog posts are made of: brand/HackRow-Blog-Posts.pdf stays the single source.
+const blogPdf = resolve(here, '../../brand/HackRow-Blog-Posts.pdf');
+if (existsSync(blogPdf)) {
+  mkdirSync(resolve(pub, 'blog-pdf'), { recursive: true });
+  copyFileSync(blogPdf, resolve(pub, 'blog-pdf', 'HackRow-Blog-Posts.pdf'));
+} else {
+  console.warn('brand/HackRow-Blog-Posts.pdf not found: the PDF blog posts will not load.');
 }
 console.log('Brand assets synced from the kit.');

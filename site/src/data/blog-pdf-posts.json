@@ -1,0 +1,66 @@
+{
+  "file": "HackRow-Blog-Posts.pdf",
+  "note": "These posts are pages of the designed PDF in the brand folder (brand/HackRow-Blog-Posts.pdf, copied to public/blog-pdf by scripts/sync-brand.mjs). Each post shows only its own pages, exactly as designed. pages is [first, last], counted from 1.",
+  "posts": [
+    {
+      "slug": "top-5-hackathon-practices",
+      "title": "Top 5 Hackathon Practices That Hold Up Under a Clock",
+      "excerpt": "Five field-tested hackathon best practices covering vertical-slice scoping, API contracts, early deployment, failure budgets, and demo prep for student teams.",
+      "category": "Best practices",
+      "author": "Raanesh",
+      "date": "2026-12-15",
+      "readTime": "7 min read",
+      "pages": [1, 4]
+    },
+    {
+      "slug": "scope-a-24-hour-hackathon-mvp",
+      "title": "How to Scope a 24-Hour Hackathon MVP You Will Actually Finish",
+      "excerpt": "A practical scoping guide and hour-by-hour 24-hour hackathon timeline that teaches student teams what to cut, what to keep, and how to ship a finished MVP.",
+      "category": "Scoping & MVP",
+      "author": "Raanesh",
+      "date": "2026-12-15",
+      "readTime": "7 min read",
+      "pages": [5, 8]
+    },
+    {
+      "slug": "form-a-hackathon-team",
+      "title": "How to Form a Hackathon Team That Ships (Even on Day One)",
+      "excerpt": "Learn how to form a balanced hackathon team, avoid Brooks's Law overhead, split ownership across 2 to 4 builders, and align quickly with strangers on day one.",
+      "category": "Team building",
+      "author": "Raanesh",
+      "date": "2026-12-15",
+      "readTime": "6 min read",
+      "pages": [9, 11]
+    },
+    {
+      "slug": "hackathon-project-ideas-beyond-chatbots",
+      "title": "Hackathon Project Ideas Beyond Chatbots: Finding Problems Worth Building",
+      "excerpt": "A guide to finding strong hackathon project ideas for students, plus 12 scoped build blueprints across beginner, web, data, and tooling tracks.",
+      "category": "Project ideas",
+      "author": "Raanesh",
+      "date": "2026-12-15",
+      "readTime": "8 min read",
+      "pages": [12, 15]
+    },
+    {
+      "slug": "pitch-a-hackathon-project",
+      "title": "How to Pitch a Hackathon Project in 3 Minutes Without Losing the Room",
+      "excerpt": "A concrete 180-second hackathon pitch structure, live demo safety checklist, and Q&A habits to explain what you built clearly under strict time limits.",
+      "category": "Demo & pitching",
+      "author": "Raanesh",
+      "date": "2026-12-15",
+      "readTime": "7 min read",
+      "pages": [16, 18]
+    },
+    {
+      "slug": "best-hackathon-tech-stack",
+      "title": "Choosing the Best Hackathon Tech Stack for Speed and Stability",
+      "excerpt": "Pick the best tech stack for hackathons by debugging speed, managed defaults, project shape, and deployment reliability under tight clocks.",
+      "category": "Engineering & stack",
+      "author": "Raanesh",
+      "date": "2026-12-15",
+      "readTime": "7 min read",
+      "pages": [19, 21]
+    }
+  ]
+}

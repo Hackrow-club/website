@@ -3,6 +3,7 @@ dist
 .env
 .env.local
 public/brand
+public/blog-pdf
 public/favicon*
 public/apple-touch-icon.png
 public/icon-*.png
