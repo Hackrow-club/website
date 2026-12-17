@@ -352,15 +352,75 @@
   gap: var(--s3);
 }
 
-.related {
+/* the post text is justified (hyphenation keeps the spacing even) */
+.blog-article .prose p,
+.blog-article .prose li,
+.article-lead {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+
+/* the post on the left, the other posts in a column on the right that stays in view while the post scrolls */
+.blog-layout {
   display: grid;
-  gap: var(--s6);
-  padding-top: var(--s4);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s8);
+  align-items: start;
+}
+
+.blog-side {
+  display: grid;
+  gap: var(--s4);
   padding-bottom: var(--s16);
 }
 
-.related h2 {
-  font-size: clamp(26px, 3vw, 36px);
+.blog-side h2 {
+  font-size: 22px;
+}
+
+.side-cards {
+  display: grid;
+  gap: var(--s4);
+}
+
+.blog-side .post-excerpt,
+.blog-side .post-more {
+  display: none;
+}
+
+.blog-side .panel-in {
+  gap: var(--s2);
+  padding: var(--s4) var(--s6);
+}
+
+.blog-side h3 {
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+@media (min-width: 1200px) {
+  /* the text column has a set width and the paragraphs fill it, so the cards sit right beside the text
+     instead of at the far edge of the page */
+  .blog-layout {
+    grid-template-columns: minmax(0, 820px) 300px;
+    justify-content: center;
+    gap: 100px;
+  }
+
+  .blog-article .prose > :not(.table-wrap) {
+    max-width: none;
+  }
+
+  .blog-side {
+    position: sticky;
+    top: calc(var(--header) + var(--s4));
+    align-self: start;
+    max-height: calc(100svh - var(--header) - var(--s8));
+    margin-top: var(--s12);
+    padding: var(--s2) var(--s3) var(--s4);
+    overflow-y: auto;
+  }
 }
 
 @media (max-width: 900px) {
