@@ -1,11 +1,20 @@
 import { defineConfig, loadEnv } from 'vite';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderTeam, renderTeamHierarchy } from './scripts/render-team.js';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const partial = (name) => readFileSync(resolve(root, 'src/partials', `${name}.html`), 'utf8');
+
+/** Every blog post is a folder with its own index.html: blog/<name>/index.html. */
+const blogDir = resolve(root, 'blog');
+const POSTS = existsSync(blogDir)
+  ? readdirSync(blogDir, { withFileTypes: true })
+      .filter((d) => d.isDirectory() && existsSync(resolve(blogDir, d.name, 'index.html')))
+      .map((d) => d.name)
+      .sort()
+  : [];
 
 /** Every page of the site: [input name, folder ("" is the home page)]. A page that has no file yet is skipped. */
 const PAGES = [
@@ -20,6 +29,8 @@ const PAGES = [
   ['conduct', 'conduct'],
   ['contact', 'contact'],
   ['privacy', 'privacy'],
+  ['blog', 'blog'],
+  ...POSTS.map((name) => [`blog-${name}`, `blog/${name}`]),
 ].filter(([, dir]) => existsSync(resolve(root, dir, 'index.html')));
 
 /** "/", "/repo", "repo/" and "/repo/" all become "/" or "/repo/". */
@@ -67,8 +78,9 @@ const CRUMBS = {
   conduct: 'Code of conduct',
   contact: 'Contact',
   privacy: 'Privacy',
+  blog: 'Blog',
 };
-const PAGE_TYPES = { about: 'AboutPage', contact: 'ContactPage' };
+const PAGE_TYPES = { about: 'AboutPage', contact: 'ContactPage', blog: 'CollectionPage' };
 
 const decode = (s = '') =>
   String(s).replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
@@ -92,10 +104,22 @@ function faqItems(html) {
   return items;
 }
 
+/** Question and answer pairs from a blog post's own FAQ section (each question is an h3, each answer the paragraph after it). */
+function blogFaqItems(html) {
+  const block = (html.match(/<section class="faq-block"[\s\S]*?<\/section>/) || [''])[0];
+  return [...block.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)].map(([, question, answer]) => ({
+    '@type': 'Question',
+    name: plainText(question),
+    acceptedAnswer: { '@type': 'Answer', text: plainText(answer) },
+  }));
+}
+
 function structuredData({ html, siteUrl, url, title, description }) {
   const org = `${siteUrl}/#organization`;
   const site = `${siteUrl}/#website`;
-  const slug = url.slice(siteUrl.length).replace(/^\/+|\/+$/g, '').split('/')[0];
+  const parts = url.slice(siteUrl.length).replace(/^\/+|\/+$/g, '').split('/');
+  const slug = parts[0];
+  const isPost = slug === 'blog' && parts.length > 1; // blog/<name>/ is a post, blog/ is the list
   const pageName = decode(title);
 
   const graph = [
@@ -134,19 +158,55 @@ function structuredData({ html, siteUrl, url, title, description }) {
   };
   graph.push(page);
 
+  const heading = plainText((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || '') || pageName;
   if (slug) {
     page.breadcrumb = { '@id': `${url}#breadcrumb` };
+    const trail = isPost
+      ? [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+          { '@type': 'ListItem', position: 2, name: CRUMBS.blog, item: `${siteUrl}/blog/` },
+          { '@type': 'ListItem', position: 3, name: heading, item: url },
+        ]
+      : [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+          { '@type': 'ListItem', position: 2, name: CRUMBS[slug] || pageName, item: url },
+        ];
+    graph.push({ '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: trail });
+  }
+
+  if (isPost) {
+    // the post says who wrote it and when in its own <meta> tags, so the structured data cannot drift from the page
+    const meta = (name, attr = 'name') => decode((html.match(new RegExp(`<meta\\s+${attr}="${name}"\\s+content="([^"]*)"`)) || [])[1] || '');
+    const published = meta('article:published_time', 'property');
+    const text = plainText((html.match(/<article[\s\S]*?<\/article>/) || [''])[0]);
     graph.push({
-      '@type': 'BreadcrumbList',
-      '@id': `${url}#breadcrumb`,
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
-        { '@type': 'ListItem', position: 2, name: CRUMBS[slug] || pageName, item: url },
-      ],
+      '@type': 'BlogPosting',
+      '@id': `${url}#article`,
+      mainEntityOfPage: { '@id': `${url}#webpage` },
+      url,
+      headline: heading,
+      description: decode(description),
+      image: [`${siteUrl}/og.png`],
+      datePublished: published,
+      dateModified: meta('article:modified_time', 'property') || published,
+      author: { '@type': 'Person', name: meta('author') },
+      publisher: { '@id': org },
+      isPartOf: { '@id': site },
+      articleSection: meta('article:section', 'property'),
+      inLanguage: 'en',
+      wordCount: text.split(' ').length,
+    });
+  } else if (slug === 'blog') {
+    // the list of guides on the blog page
+    const posts = [...html.matchAll(/<a class="post-card[^"]*" href="[^"]*?\/blog\/([a-z0-9-]+)\/"[\s\S]*?<h2>([\s\S]*?)<\/h2>/g)];
+    graph.push({
+      '@type': 'ItemList',
+      '@id': `${url}#posts`,
+      itemListElement: posts.map(([, name, heading2], i) => ({ '@type': 'ListItem', position: i + 1, url: `${siteUrl}/blog/${name}/`, name: plainText(heading2) })),
     });
   }
 
-  const faq = faqItems(html);
+  const faq = isPost ? blogFaqItems(html) : faqItems(html);
   if (faq.length) {
     graph.push({ '@type': 'FAQPage', '@id': `${url}#faq`, url, isPartOf: { '@id': `${url}#webpage` }, mainEntity: faq });
   }
@@ -179,12 +239,13 @@ function htmlIncludes(siteUrl) {
     const description = (html.match(/<meta\s+name="description"\s+content="([^"]*)"/) || [])[1];
     if (!title || !description) return html;
     const url = siteUrl + path.replace(/index\.html$/, '');
+    const isPost = /^\/blog\/[^/]+\/(index\.html)?$/.test(path);
     const tags = [
       `<link rel="canonical" href="${url}">`,
       `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">`,
       `<meta property="og:site_name" content="HackRow">`,
       `<meta property="og:locale" content="en">`,
-      `<meta property="og:type" content="website">`,
+      `<meta property="og:type" content="${isPost ? 'article' : 'website'}">`,
       `<meta property="og:url" content="${url}">`,
       `<meta property="og:title" content="${escAttr(title)}">`,
       `<meta property="og:description" content="${description}">`,
@@ -230,10 +291,17 @@ function htmlIncludes(siteUrl) {
     },
     generateBundle() {
       const lastmod = new Date().toISOString().slice(0, 10);
-      const PRIORITY = { '': '1.0', hackathon: '0.9', about: '0.8', register: '0.8', schools: '0.6', join: '0.7', sponsors: '0.7', team: '0.6', contact: '0.5', conduct: '0.3', privacy: '0.3' };
+      const PRIORITY = { '': '1.0', hackathon: '0.9', about: '0.8', register: '0.8', schools: '0.6', join: '0.7', sponsors: '0.7', team: '0.6', contact: '0.5', conduct: '0.3', privacy: '0.3', blog: '0.7' };
+      // a blog post is dated by its own publish (or update) date, every other page by today
+      const pageLastmod = (dir) => {
+        if (!dir.startsWith('blog/')) return lastmod;
+        const page = readFileSync(resolve(root, dir, 'index.html'), 'utf8');
+        const found = page.match(/property="article:modified_time"\s+content="([^"]*)"/) || page.match(/property="article:published_time"\s+content="([^"]*)"/);
+        return found ? found[1] : lastmod;
+      };
       const urls = PAGES.map(
         ([, dir]) =>
-          `  <url>\n    <loc>${siteUrl}/${dir ? `${dir}/` : ''}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <priority>${PRIORITY[dir] ?? '0.5'}</priority>\n  </url>`
+          `  <url>\n    <loc>${siteUrl}/${dir ? `${dir}/` : ''}</loc>\n    <lastmod>${pageLastmod(dir)}</lastmod>\n    <priority>${PRIORITY[dir] ?? (dir.startsWith('blog/') ? '0.6' : '0.5')}</priority>\n  </url>`
       ).join('\n');
       this.emitFile({
         type: 'asset',
@@ -269,7 +337,9 @@ function htmlIncludes(siteUrl) {
         const { title, description } = metaOf(readFileSync(resolve(root, dir, 'index.html'), 'utf8'));
         return `- [${decode(title)}](${siteUrl}/${dir ? `${dir}/` : ''}): ${decode(description)}`;
       };
-      const core = PAGES.filter(([, d]) => !OPTIONAL.has(d)).map(entry).join('\n');
+      const isBlogPost = ([, d]) => d.startsWith('blog/');
+      const core = PAGES.filter((p) => !OPTIONAL.has(p[1]) && !isBlogPost(p)).map(entry).join('\n');
+      const blogPosts = PAGES.filter(isBlogPost).map(entry).join('\n');
       const optional = PAGES.filter(([, d]) => OPTIONAL.has(d)).map(entry).join('\n');
       const facts = CLUB_FACTS.map((f) => `- ${f}`).join('\n');
       // the hackathon page's own questions and answers, so they cannot drift from the page
@@ -287,6 +357,7 @@ function htmlIncludes(siteUrl) {
           `# HackRow\n\n> ${decode(homeDescription)}\n\n` +
           `## Key facts\n\n${facts}\n\n` +
           `## Pages\n\n${core}\n\n` +
+          (blogPosts ? `## Blog posts\n\n${blogPosts}\n\n` : '') +
           (faq ? `## Questions and answers\n\n${faq}\n\n` : '') +
           `## Contact\n\n- Email: ${CLUB_EMAIL}\n${social}\n\n` +
           `## Optional\n\n${optional}\n`,
@@ -312,9 +383,7 @@ export default defineConfig(({ mode }) => {
           notFound: resolve(root, '404.html'),
           // admin/ is built but kept out of PAGES, so it is not in the sitemap or linked from the site (it is also noindex).
           ...(existsSync(resolve(root, 'admin/index.html')) ? { admin: resolve(root, 'admin/index.html') } : {}),
-          // blog/ is built the same way: not in PAGES (so not in the sitemap or llms.txt), linked from nowhere on the site,
-          // noindex, and reached from the admin page, where its posts are written.
-          ...(existsSync(resolve(root, 'blog/index.html')) ? { blog: resolve(root, 'blog/index.html') } : {}),
+          // blog/ and every blog post (blog/<name>/) are in PAGES above, so they are in the sitemap and llms.txt.
           // schools/ is built like every other page (it is in PAGES above).
         },
       },

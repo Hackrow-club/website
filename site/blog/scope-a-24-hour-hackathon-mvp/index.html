@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Scope a 24-Hour Hackathon MVP | HackRow</title>
+  <meta name="description" content="A practical scoping guide and hour-by-hour 24-hour hackathon timeline that teaches student teams what to cut, what to keep, and how to ship a finished MVP.">
+  <meta name="author" content="Raanesh">
+  <meta property="article:published_time" content="2026-12-15">
+  <meta property="article:author" content="Raanesh">
+  <meta property="article:section" content="Scoping &amp; MVP">
+  <!--include:theme-script-->
+  <script type="module" src="/src/js/blog-post.js"></script>
+</head>
+<body data-page="blog">
+<!--include:header page=blog-->
+<!--include:drawer-->
+
+<main id="main" class="blog-page">
+  <article class="blog-article wrap" data-section data-title="Scope a 24-hour MVP">
+    <a class="blog-back" href="/blog/">All posts</a>
+    <header class="article-head">
+      <p class="page-tag">Scoping &amp; MVP</p>
+      <h1>How to Scope a 24-Hour Hackathon MVP You Will Actually Finish</h1>
+      <p class="post-meta">By Raanesh · <time datetime="2026-12-15">December 15, 2026</time> · 7 min read</p>
+      <p class="article-lead">A practical scoping guide and hour-by-hour 24-hour hackathon timeline that teaches student teams what to cut, what to keep, and how to ship a finished MVP.</p>
+    </header>
+
+    <nav class="toc" aria-label="In this post">
+      <p class="toc-title">In this post</p>
+      <ol>
+        <li><a href="#proof-test">The single-sentence proof test</a></li>
+        <li><a href="#keep-vs-cut">What to keep vs what to cut ruthlessly</a></li>
+        <li><a href="#timeline">A realistic 24-hour hackathon timeline</a></li>
+        <li><a href="#scope-creep">Recognizing scope creep while it happens</a></li>
+        <li><a href="#boring-reliability">Why boring reliability beats flashy ambition</a></li>
+        <li><a href="#faq">Frequently asked questions</a></li>
+      </ol>
+    </nav>
+
+    <div class="prose">
+      <p>Every student team overestimates what it can build in a day. At noon on Saturday, whiteboards fill up cleanly: OAuth login, admin analytics, real-time notifications, offline sync, custom mobile app, maybe a recommendation engine if Sunday morning stays calm. By 2 AM, three people are arguing over why token refresh fails on mobile Safari, and the core idea still exists only in a slide deck.</p>
+      <p>Learning how to build a hackathon MVP starts with accepting an uncomfortable arithmetic problem. Subtract meals, opening ceremonies, Wi-Fi hiccups, debugging detours, and submission uploads from a 24-hour clock. What remains is closer to 14 or 16 focused building hours. Scope for those 16 hours. Treat anything beyond that as wishful thinking.</p>
+
+      <h2 id="proof-test">The Single-Sentence Proof Test</h2>
+      <p>Write what your application proves in one plain sentence containing zero buzzwords and zero commas.</p>
+      <p><strong>Bad:</strong> “An AI-powered collaborative campus platform with personalized scheduling, peer matching, and gamified streaks.”</p>
+      <p><strong>Good:</strong> “A student uploads a messy timetable PDF and downloads a clean calendar file with clash warnings.”</p>
+      <p>Notice how the second sentence immediately exposes the entire build. You need file upload, PDF text parsing, clash detection rules, a preview screen, and <code>.ics</code> export. You can draw that entire architecture on a napkin in ninety seconds. You can also test whether it actually works by hour five.</p>
+      <p>Michael Seibel of Y Combinator gives a startup rule in his lecture <em>How to Plan an MVP</em> that compresses neatly to a weekend sprint: build fast in weeks, prove one narrow need first, and expand only after real feedback arrives. At a hackathon, shrink the window again. Prove one narrow action in six hours.</p>
+
+      <h2 id="keep-vs-cut">What to Keep vs What to Cut Ruthlessly</h2>
+      <p>First-time teams often waste their sharpest morning hours building software plumbing that nobody cares about during a three-minute evaluation. Authentication takes the crown as the biggest time thief. Unless your project specifically solves an identity or security problem, password resets and role-based dashboards burn hours while proving zero originality.</p>
+      <p>Use this triage table before creating your first branch:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Component</th><th scope="col">Default decision in a 24-hour sprint</th><th scope="col">Practical alternative</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">User accounts &amp; password reset</th><td>Cut</td><td>Start straight inside a pre-seeded workspace</td></tr>
+            <tr><th scope="row">Settings page &amp; profile avatars</th><td>Cut</td><td>Hardcode sensible defaults</td></tr>
+            <tr><th scope="row">Admin analytics dashboard</th><td>Cut</td><td>Show one clean result card tied to the core flow</td></tr>
+            <tr><th scope="row">Multi-language localization</th><td>Cut</td><td>Build cleanly in one language with structured strings</td></tr>
+            <tr><th scope="row">Custom CSS component library</th><td>Cut</td><td>Copy accessible primitives from an existing kit</td></tr>
+            <tr><th scope="row">Core input-to-output workflow</th><td>Keep and polish</td><td>Make the primary interaction fast and obvious</td></tr>
+            <tr><th scope="row">Empty, loading, and error states</th><td>Keep (basic)</td><td>Clear messages beat silent blank screens</td></tr>
+            <tr><th scope="row">Backup sample dataset</th><td>Keep</td><td>Lets anyone test the flow in one click</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Feel a twinge of discomfort cutting user login? Good. That tension means you are thinking like an engineer protecting a shipping deadline. Mention in your README or Q&amp;A that authentication was intentionally skipped for the prototype and show how you would slot it in afterward. Clear architectural judgment looks far stronger than a broken signup wall.</p>
+
+      <h2 id="timeline">A Realistic 24-Hour Hackathon Timeline</h2>
+      <p>Exact hours shift depending on when your event opens, so anchor your team to blocks relative to kickoff.</p>
+
+      <h3>Hours 0 to 2: Pick, Cut, and Draw the Contract</h3>
+      <p>Pick one idea that passes the single-sentence proof test. Kill half the features on your list right away. Set up the repository, agree on folder ownership, write down the literal JSON shapes for your core request and response, and push a blank skeleton live on your hosting provider.</p>
+      <p>Check if your team has clear roles before racing into code. Our guide on <a href="/blog/form-a-hackathon-team/">how to form a hackathon team</a> explains why clean ownership cuts coordination overhead sharply.</p>
+
+      <h3>Hours 2 to 8: Build the Ugly Vertical Slice</h3>
+      <p>Aim to make one complete path work end to end before dinner. Forget gradients, shadows, or micro-animations here. If clicking “Analyze” sends real input, runs your actual logic, and renders real output inside plain HTML boxes, you have beaten the hardest phase of the entire weekend.</p>
+      <p>Run into a stubborn library bug for more than thirty minutes? Step back. Ask whether a simpler library or deterministic rule solves 90 percent of the problem in ten minutes. Pride kills more prototypes than bugs do.</p>
+
+      <h3>Hours 8 to 14: Harden the Core and Add One Distinguishing Detail</h3>
+      <p>Now decide which single detail turns a plain utility into a memorable prototype. For a PDF timetable converter, that might be a visual diff highlighting exactly which two lectures collide. For a route planner, it might be flagging unlit walking segments using open map data. Add one sharp detail that directly strengthens the core promise. Leave the other ten ideas inside a <code>FUTURE.md</code> note.</p>
+
+      <h3>Hours 14 to 17: Rotate Rest and Check Real Inputs</h3>
+      <p>Feed messy, unexpected data into your app. Upload a giant file. Submit an empty string. Disconnect your Wi-Fi for five seconds and see if the UI hangs silently or displays a helpful retry button. Fix the crashes that actually ruin demos while rotating short naps across the team.</p>
+
+      <h3>Hours 17 to 21: Polish the Happy Path</h3>
+      <p>Spend focused time making the primary screen readable, responsive on a laptop projector resolution (usually 1280x720 or 1920x1080), and free of visual clutter. Pre-load two clean sample inputs so a reviewer can click once and immediately see meaningful output. Cut leftover console warnings and broken secondary navigation links.</p>
+
+      <h3>Hours 21 to 24: Feature Freeze, Video, README, and Submission</h3>
+      <p>Stop adding features at hour 21. Record a crisp, narrated screen capture of the working flow. Write a plain, scannable README with setup steps and known limitations. Submit a draft entry early on your competition portal, verify public link permissions in a private browser tab, and run through your spoken pitch twice with a stopwatch.</p>
+      <p>For the full pitching breakdown, check <a href="/blog/pitch-a-hackathon-project/">how to pitch a hackathon project</a>.</p>
+
+      <h2 id="scope-creep">Recognizing Scope Creep While It Happens</h2>
+      <p>Scope creep rarely announces itself as a giant rewrite. It sneaks in disguised as quick favors.</p>
+      <ul>
+        <li>“It will only take twenty minutes to add export to PDF too.” (It never takes twenty minutes.)</li>
+        <li>“Should we switch to a vector database before testing plain keyword search?” (Almost never during a weekend.)</li>
+        <li>“Let’s make the sidebar customizable.” (Nobody clicks it.)</li>
+      </ul>
+      <p>Whenever a teammate suggests an addition past hour eight, force one simple trade: what gets deleted or delayed to pay for it? If the honest answer is “our debugging buffer” or “pitch rehearsal,” reject the feature immediately and jot it on a parking-lot list for after the event.</p>
+
+      <h2 id="boring-reliability">Why Boring Reliability Beats Flashy Ambition</h2>
+      <p>A finished, tightly scoped tool teaches you more than a crumbling skyscraper ever will. You actually ship code to a public URL. You discover where real data breaks your assumptions. You practice defending trade-offs calmly when someone asks why you picked rule-based parsing over a heavy model.</p>
+      <p>Look at our list of <a href="/blog/top-5-hackathon-practices/">top 5 hackathon practices</a> for the operational habits that guard this timeline, and if you are still hunting for a tight, finishable concept, browse <a href="/blog/hackathon-project-ideas-beyond-chatbots/">hackathon project ideas beyond chatbots</a>.</p>
+
+      <section class="faq-block" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Frequently Asked Questions</h2>
+        <h3>What does MVP mean in a hackathon?</h3>
+        <p>A hackathon MVP (minimum viable product) is the smallest end-to-end version of your project that executes its core promise with real input and real output during a demo. Anything outside that core path can wait until after the event.</p>
+        <h3>Should you skip authentication in a hackathon project?</h3>
+        <p>Usually yes, unless security, identity, or multi-user access control is the primary feature you are testing. Pre-seeding a sample user lets you spend scarce hours on the actual problem and avoid getting trapped by OAuth callback errors during deployment.</p>
+        <h3>How much time should go into planning vs coding in a 24-hour event?</h3>
+        <p>Spending 90 to 120 minutes aligning on scope, data formats, and deployment setup pays back several times over. Past two hours without writing a line of code, diminishing returns kick in fast.</p>
+        <h3>What if our team falls behind schedule at hour 14?</h3>
+        <p>Cut secondary features immediately and focus solely on connecting one working input to one clear output. A single polished path beats three disconnected halves.</p>
+      </section>
+    </div>
+
+    <aside class="article-cta cut has-field" aria-label="About HackRow">
+      <p class="cta-title">HackRow</p>
+      <p>HackRow is a hackathon club run by students and open to students, in school or college.</p>
+      <div class="article-cta-actions">
+        <a class="btn btn--green" href="/register/">Get notified</a>
+        <a class="btn btn--ink" href="/hackathon/">The first hackathon</a>
+      </div>
+    </aside>
+  </article>
+
+  <section class="related wrap" aria-labelledby="more-title">
+    <h2 id="more-title">More from the blog</h2>
+    <div class="blog-grid">
+      <a class="post-card bracket-panel" href="/blog/top-5-hackathon-practices/">
+        <div class="panel-in">
+          <p class="post-cat">Best practices</p>
+          <h3>Top 5 Hackathon Practices That Hold Up Under a Clock</h3>
+          <p class="post-excerpt">Five field-tested hackathon best practices covering vertical-slice scoping, API contracts, early deployment, failure budgets, and demo prep for student teams.</p>
+          <span class="post-more">Read the post</span>
+        </div>
+      </a>
+      <a class="post-card bracket-panel" href="/blog/form-a-hackathon-team/">
+        <div class="panel-in">
+          <p class="post-cat">Team building</p>
+          <h3>How to Form a Hackathon Team That Ships (Even on Day One)</h3>
+          <p class="post-excerpt">Learn how to form a balanced hackathon team, avoid Brooks’s Law overhead, split ownership across 2 to 4 builders, and align quickly with strangers on day one.</p>
+          <span class="post-more">Read the post</span>
+        </div>
+      </a>
+      <a class="post-card bracket-panel" href="/blog/hackathon-project-ideas-beyond-chatbots/">
+        <div class="panel-in">
+          <p class="post-cat">Project ideas</p>
+          <h3>Hackathon Project Ideas Beyond Chatbots: Finding Problems Worth Building</h3>
+          <p class="post-excerpt">A guide to finding strong hackathon project ideas for students, plus 12 scoped build blueprints across beginner, web, data, and tooling tracks.</p>
+          <span class="post-more">Read the post</span>
+        </div>
+      </a>
+    </div>
+  </section>
+</main>
+
+<!--include:footer-->
+</body>
+</html>

@@ -219,7 +219,7 @@
   }
 }
 
-/* ---------- A post made of pages of the designed PDF ---------- */
+/* ---------- A post page: real text at its own address, one page per post ---------- */
 
 .post-cat {
   color: var(--link);
@@ -228,79 +228,147 @@
   text-transform: uppercase;
 }
 
-.pdf-doc {
+.blog-article {
   display: grid;
   gap: var(--s6);
-  width: min(100%, 880px);
-  justify-self: center;
+  justify-items: start;
+  padding-top: var(--s12);
+  padding-bottom: var(--s12);
 }
 
-/* each page keeps the PDF's own white paper, with a thin edge so it also sits well in dark mode */
-.pdf-page {
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-  background: #fff;
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--fg) 14%, transparent), 0 12px 32px -16px rgba(0, 0, 0, 0.3);
+.article-head {
+  display: grid;
+  gap: var(--s4);
+  justify-items: start;
+  max-width: 880px;
 }
 
-.pdf-page:not(.is-ready) {
+.article-head .page-tag {
+  margin-bottom: 0;
+}
+
+.article-head h1 {
+  font-size: clamp(34px, 4.8vw, 62px);
+  text-wrap: balance;
+}
+
+.article-lead {
+  max-width: 62ch;
+  padding-left: var(--s4);
+  border-left: 4px solid var(--hr-green);
+  color: var(--muted);
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.5;
+}
+
+.toc {
+  display: grid;
+  gap: var(--s2);
+  padding: var(--s4) var(--s6);
   background: var(--surface);
 }
 
-.pdf-page canvas {
-  display: block;
+.toc-title {
+  font: 700 14px/1.2 var(--hr-font-head);
+  letter-spacing: 0.05em;
+}
+
+.toc ol {
+  display: grid;
+  gap: var(--s1);
+  margin: 0;
+  padding-left: var(--s6);
+}
+
+.toc a {
+  text-underline-offset: 3px;
+}
+
+.blog-article .prose {
+  max-width: min(100%, 980px);
+}
+
+.blog-article .prose > :not(.table-wrap) {
+  max-width: 68ch;
+}
+
+.prose h2,
+.prose h3 {
+  scroll-margin-top: calc(var(--header) + var(--s6));
+}
+
+.table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.prose table {
   width: 100%;
-  height: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 16px;
+  line-height: 1.45;
 }
 
-/* the real text, invisible, on top of the page so it can be selected and read aloud */
-.pdf-text {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  overflow: clip;
-  line-height: 1;
-  text-size-adjust: none;
-  forced-color-adjust: none;
-  transform-origin: 0 0;
+.prose th,
+.prose td {
+  padding: var(--s3) var(--s4);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
 }
 
-.pdf-text > :not(.markedContent),
-.pdf-text .markedContent span:not(.markedContent) {
-  position: absolute;
-  color: transparent;
-  white-space: pre;
-  cursor: text;
-  transform-origin: 0 0;
+.prose th {
+  background: var(--surface);
+  font: 700 14px/1.3 var(--hr-font-head);
 }
 
-.pdf-text span.markedContent {
-  top: 0;
-  height: 0;
+.faq-block {
+  display: grid;
+  gap: var(--s3);
 }
 
-.pdf-text ::selection {
-  background: rgba(19, 128, 90, 0.3);
+.article-cta {
+  --c: 28px;
+  display: grid;
+  gap: var(--s4);
+  justify-items: start;
+  max-width: 880px;
+  padding: var(--s8) var(--s12);
+  background: var(--surface);
 }
 
-.pdf-links {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
+.article-cta p {
+  max-width: 52ch;
 }
 
-.pdf-links a {
-  position: absolute;
-  display: block;
-  border-radius: 2px;
+.cta-title {
+  font: 700 clamp(22px, 2.4vw, 30px) / 1.2 var(--hr-font-head);
 }
 
-.pdf-links a:hover {
-  background: rgba(19, 128, 90, 0.12);
+.article-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
 }
 
-.pdf-links a:focus-visible {
-  outline: 2px solid var(--hr-green);
-  outline-offset: 1px;
+.related {
+  display: grid;
+  gap: var(--s6);
+  padding-top: var(--s4);
+  padding-bottom: var(--s16);
+}
+
+.related h2 {
+  font-size: clamp(26px, 3vw, 36px);
+}
+
+@media (max-width: 900px) {
+  .blog-article {
+    padding-top: var(--s8);
+  }
+
+  .article-cta {
+    padding: var(--s6);
+  }
 }

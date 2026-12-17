@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Pitch a Hackathon Project in 3 Minutes | HackRow</title>
+  <meta name="description" content="A concrete 180-second hackathon pitch structure, live demo safety checklist, and Q&amp;A habits to explain what you built clearly under strict time limits.">
+  <meta name="author" content="Raanesh">
+  <meta property="article:published_time" content="2026-12-15">
+  <meta property="article:author" content="Raanesh">
+  <meta property="article:section" content="Demo &amp; pitching">
+  <!--include:theme-script-->
+  <script type="module" src="/src/js/blog-post.js"></script>
+</head>
+<body data-page="blog">
+<!--include:header page=blog-->
+<!--include:drawer-->
+
+<main id="main" class="blog-page">
+  <article class="blog-article wrap" data-section data-title="Pitch a hackathon project">
+    <a class="blog-back" href="/blog/">All posts</a>
+    <header class="article-head">
+      <p class="page-tag">Demo &amp; pitching</p>
+      <h1>How to Pitch a Hackathon Project in 3 Minutes Without Losing the Room</h1>
+      <p class="post-meta">By Raanesh · <time datetime="2026-12-15">December 15, 2026</time> · 7 min read</p>
+      <p class="article-lead">A concrete 180-second hackathon pitch structure, live demo safety checklist, and Q&amp;A habits to explain what you built clearly under strict time limits.</p>
+    </header>
+
+    <nav class="toc" aria-label="In this post">
+      <p class="toc-title">In this post</p>
+      <ol>
+        <li><a href="#blueprint">The 180-second pitch blueprint</a></li>
+        <li><a href="#demo-mechanics">Demo mechanics that keep you calm on stage</a></li>
+        <li><a href="#speaking">Speaking choices that sound sharp instead of rehearsed</a></li>
+        <li><a href="#qa">Handling tough Q&amp;A without bluffing</a></li>
+        <li><a href="#slides">Keep your slides spare and high contrast</a></li>
+        <li><a href="#faq">Frequently asked questions</a></li>
+      </ol>
+    </nav>
+
+    <div class="prose">
+      <p>Great engineering loses quietly every weekend in the final three minutes. A team writes clever parsing code, wires a clean database, deploys everything reliably, and then opens its presentation with a six-slide history of climate change, reads bullet points verbatim off a wall of text, spends forty seconds logging into a test account, and runs out of time right before showing the one button that actually works.</p>
+      <p>Learning how to pitch a hackathon project comes down to respect for the listener’s attention. When someone evaluates project after project back to back, they ask three plain questions almost instantly: what breaks in the real world, does this thing actually work, and how did you build the hard part?</p>
+
+      <h2 id="blueprint">The 180-Second Pitch Blueprint</h2>
+      <p>Treat three minutes like 180 hard seconds of screen time. Cut team introductions down to one sentence (your project name plus your names) and give roughly half the entire slot to the working product.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Time window</th><th scope="col">Purpose</th><th scope="col">What happens on screen</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">0:00 to 0:25</th><td>Concrete problem hook</td><td>One specific scenario, zero broad stats filler</td></tr>
+            <tr><th scope="row">0:25 to 0:45</th><td>One-sentence solution</td><td>Clean app title and exact user outcome</td></tr>
+            <tr><th scope="row">0:45 to 2:10</th><td>Working demo (happy path)</td><td>Pre-seeded input, real click, visible result</td></tr>
+            <tr><th scope="row">2:10 to 2:40</th><td>Engineering choices</td><td>One crisp architecture diagram naming the hard part</td></tr>
+            <tr><th scope="row">2:40 to 3:00</th><td>Honest limits &amp; next step</td><td>What works today, what breaks, where it goes next</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Notice the opening. Skip “Today we are living in a digital era” completely. Start inside the friction: “Every semester, students open a fourteen-page timetable PDF and miss lecture clashes until day one of classes. Watch what happens when we drop that file in here.”</p>
+      <p>By second twenty-five, the room understands the problem and wants to see the click.</p>
+
+      <h2 id="demo-mechanics">Demo Mechanics That Keep You Calm on Stage</h2>
+      <p>Live demos carry a reputation for breaking right when a microphone turns on. Half of those failures are preventable with ten minutes of setup hygiene before you walk up.</p>
+
+      <h3>1. Pre-Load Realistic Inputs</h3>
+      <p>Never type a password, API key, or long paragraph live on stage with shaking hands. Seed two realistic sample scenarios inside a clean quick-pick dropdown or desktop file. Click once, run real logic, narrate the output clearly.</p>
+
+      <h3>2. Zoom In for Projectors</h3>
+      <p>Font sizes that look sleek on a sharp laptop display turn unreadable from four rows back on a washed-out classroom projector. Bump browser zoom to 125 percent or 150 percent. Switch away from low-contrast dark grey text on dark backgrounds if the room lighting is bright. Close Slack, Discord, browser bookmarks, and twenty leftover localhost tabs before plugging in the HDMI cable.</p>
+
+      <h3>3. Record a Clean Backup Video</h3>
+      <p>Even with solid preparation, venue Wi-Fi drops, DNS caches stall, and third-party APIs throw sudden 502 responses. Record a smooth, unedited 90-second screen capture of the working flow at least an hour before pitching. Keep the video file locally on your laptop desktop (never rely on YouTube buffering mid-demo).</p>
+      <p>If a live call hangs past four seconds, say plainly: “Venue Wi-Fi is stalling on the API call, so let me roll the recording we captured twenty minutes ago and talk through it.” Calm transitions look competent. Refreshing a spinner silently kills momentum.</p>
+      <p>For online submissions that judge primarily from recorded clips, <a href="https://info.devpost.com/blog/6-tips-for-making-a-hackathon-demo-video" target="_blank" rel="noopener">Devpost’s guide on demo videos</a> reinforces the same core order: open on the problem quickly, show the working interface prominently, and upload a narrated screencast well before final traffic spikes hit.</p>
+
+      <h3>4. Skip Showing Your IDE</h3>
+      <p>Unless your project is a developer tool, editor plugin, or terminal profiler, raw code scrolling past on a projector rarely helps listeners judge execution. Summarize the technical backbone with one uncluttered diagram showing three or four boxes: input source, core algorithm or model step, storage or verification layer, and output screen.</p>
+
+      <h2 id="speaking">Speaking Choices That Sound Sharp Instead of Rehearsed</h2>
+      <p>Passing the microphone between four teammates every twenty seconds breaks rhythm and wastes eight to ten seconds per handoff on “thank you, now I will hand over to…” Keep one primary speaker for the narrative and demo flow, or split cleanly into two roles at most: one driver operating the laptop and narrating clicks, and one teammate handling the architecture summary and Q&amp;A.</p>
+      <p>Rehearse twice out loud with a literal stopwatch before judging starts. Every group discovers during run one that their “short explanation” runs four minutes and fifteen seconds. Cutting adjectives and filler beats talking faster. Slow, steady pacing makes a working build look finished.</p>
+
+      <h2 id="qa">Handling Tough Q&amp;A Without Bluffing</h2>
+      <p>Thoughtful reviewers always push on the weak seam. They will ask about privacy, latency, hallucination rates, scaling costs, or why you picked one tool over another.</p>
+      <p>The fastest way to lose trust during Q&amp;A is bluffing an answer you never tested. Answer directly in two beats: state what you actually measured or built today, then explain how you would address the gap next.</p>
+      <p><strong>Question:</strong> “Does this handle scanned handwritten PDFs?”</p>
+      <p><strong>Strong answer:</strong> “Right now it handles exported digital PDFs cleanly; scanned handwriting dropped accuracy during testing around hour ten, so adding an OCR cleanup stage with confidence thresholds is next on our list.”</p>
+      <p>Admitting exact boundaries shows you actually tested your own software against real inputs instead of presenting wishful slides. Strong scoping from <a href="/blog/scope-a-24-hour-hackathon-mvp/">how to scope a 24-hour hackathon MVP</a> gives you honest engineering trade-offs worth talking about.</p>
+
+      <h2 id="slides">Keep Your Slides Spare and High Contrast</h2>
+      <p>If your event requires a slide deck alongside the live demo (as major formats like <a href="https://www.sih.gov.in/letters/2026/SIH2026-IDEA-Presentation-Format.pptx" target="_blank" rel="noopener">Smart India Hackathon’s official idea presentation template</a> specify for structured idea submissions), keep every slide scannable from across the room:</p>
+      <ul>
+        <li>Maximum one main claim and two short supporting points per slide.</li>
+        <li>Minimum 24pt body text so nobody squints.</li>
+        <li>Clear screenshots of your actual interface rather than stock illustrations of glowing brains or handshakes.</li>
+        <li>Consistent naming for your project across slides, repository, and demo tab.</li>
+      </ul>
+      <p>Tie your preparation back to the <a href="/blog/top-5-hackathon-practices/">top 5 hackathon practices</a> checklist by reserving the final two hours strictly for polish, backup recording, and stopwatch runs.</p>
+
+      <section class="faq-block" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Frequently Asked Questions</h2>
+        <h3>How long should a hackathon demo be inside a 3-minute pitch?</h3>
+        <p>Give 75 to 90 seconds to showing the working product directly. Listeners retain what they watch the software do far longer than abstract claims on bullet slides.</p>
+        <h3>Should every team member speak during a hackathon presentation?</h3>
+        <p>Check the event rules first. If rules do not mandate every member speaking, sticking to one or two speakers keeps transitions crisp, and the rest of the team can step in naturally during Q&amp;A on the pieces they personally built.</p>
+        <h3>What should you do if your live demo crashes on stage?</h3>
+        <p>Pause calmly, switch to your locally saved backup screen recording without apologizing repeatedly, and narrate the exact steps as they play. Prepare a concise note on why the failure happened if asked afterward.</p>
+        <h3>What makes a strong recorded hackathon demo video for Devpost?</h3>
+        <p>Open with the concrete problem in under fifteen seconds, jump straight into clear full-screen footage of the core workflow, record clean microphone audio free of background chatter, stay strictly under the event’s time cap, and test the public URL in an incognito window before the deadline.</p>
+      </section>
+    </div>
+
+    <aside class="article-cta cut has-field" aria-label="About HackRow">
+      <p class="cta-title">HackRow</p>
+      <p>HackRow is a hackathon club run by students and open to students, in school or college.</p>
+      <div class="article-cta-actions">
+        <a class="btn btn--green" href="/register/">Get notified</a>
+        <a class="btn btn--ink" href="/hackathon/">The first hackathon</a>
+      </div>
+    </aside>
+  </article>
+
+  <section class="related wrap" aria-labelledby="more-title">
+    <h2 id="more-title">More from the blog</h2>
+    <div class="blog-grid">
+      <a class="post-card bracket-panel" href="/blog/top-5-hackathon-practices/">
+        <div class="panel-in">
+          <p class="post-cat">Best practices</p>
+          <h3>Top 5 Hackathon Practices That Hold Up Under a Clock</h3>
+          <p class="post-excerpt">Five field-tested hackathon best practices covering vertical-slice scoping, API contracts, early deployment, failure budgets, and demo prep for student teams.</p>
+          <span class="post-more">Read the post</span>
+        </div>
+      </a>
+      <a class="post-card bracket-panel" href="/blog/scope-a-24-hour-hackathon-mvp/">
+        <div class="panel-in">
+          <p class="post-cat">Scoping &amp; MVP</p>
+          <h3>How to Scope a 24-Hour Hackathon MVP You Will Actually Finish</h3>
+          <p class="post-excerpt">A practical scoping guide and hour-by-hour 24-hour hackathon timeline that teaches student teams what to cut, what to keep, and how to ship a finished MVP.</p>
+          <span class="post-more">Read the post</span>
+        </div>
+      </a>
+      <a class="post-card bracket-panel" href="/blog/form-a-hackathon-team/">
+        <div class="panel-in">
+          <p class="post-cat">Team building</p>
+          <h3>How to Form a Hackathon Team That Ships (Even on Day One)</h3>
+          <p class="post-excerpt">Learn how to form a balanced hackathon team, avoid Brooks’s Law overhead, split ownership across 2 to 4 builders, and align quickly with strangers on day one.</p>
+          <span class="post-more">Read the post</span>
+        </div>
+      </a>
+    </div>
+  </section>
+</main>
+
+<!--include:footer-->
+</body>
+</html>

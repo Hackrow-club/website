@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Top 5 Hackathon Practices That Hold Up Under a Clock | HackRow</title>
+  <meta name="description" content="Five field-tested hackathon best practices covering vertical-slice scoping, API contracts, early deployment, failure budgets, and demo prep for student teams.">
+  <meta name="author" content="Raanesh">
+  <meta property="article:published_time" content="2026-12-15">
+  <meta property="article:author" content="Raanesh">
+  <meta property="article:section" content="Best practices">
+  <!--include:theme-script-->
+  <script type="module" src="/src/js/blog-post.js"></script>
+</head>
+<body data-page="blog">
+<!--include:header page=blog-->
+<!--include:drawer-->
+
+<main id="main" class="blog-page">
+  <article class="blog-article wrap" data-section data-title="Top 5 hackathon practices">
+    <a class="blog-back" href="/blog/">All posts</a>
+    <header class="article-head">
+      <p class="page-tag">Best practices</p>
+      <h1>Top 5 Hackathon Practices That Hold Up Under a Clock</h1>
+      <p class="post-meta">By Raanesh · <time datetime="2026-12-15">December 15, 2026</time> · 7 min read</p>
+      <p class="article-lead">Five field-tested hackathon best practices covering vertical-slice scoping, API contracts, early deployment, failure budgets, and demo prep for student teams.</p>
+    </header>
+
+    <nav class="toc" aria-label="In this post">
+      <p class="toc-title">In this post</p>
+      <ol>
+        <li><a href="#vertical-slice">Lock a single vertical slice before touching anything else</a></li>
+        <li><a href="#data-contract">Agree on the data contract in plain text first</a></li>
+        <li><a href="#deploy-early">Deploy a boring skeleton early and freeze features before the end</a></li>
+        <li><a href="#safety-net">Keep a recovery safety net next to every external dependency</a></li>
+        <li><a href="#tired-reader">Optimize the repo and submission for a tired reader</a></li>
+        <li><a href="#at-a-glance">The five practices at a glance</a></li>
+        <li><a href="#sleep">What sleep actually does to debugging</a></li>
+        <li><a href="#faq">Frequently asked questions</a></li>
+      </ol>
+    </nav>
+
+    <div class="prose">
+      <p>Walk into any student hackathon around four in the morning and you can predict the outcome of half the room before hearing a single pitch. One table has a sleek landing page wired to an authentication loop nobody can log into. Another is rewriting its database schema from scratch because two teammates read the API spec differently. A third table actually has ugly buttons on a plain white page, and clicking one sends real data through the whole stack and returns a real answer.</p>
+      <p>Bet on the third table every time.</p>
+      <p>Most hackathon advice online sounds neat on a slide and dissolves the minute a real timer starts. Telling students to “innovate,” “communicate well,” or “think big” buys zero hours when a package update breaks your build at hour nineteen. Good hackathon best practices look almost boring while you execute them. Their entire purpose is to remove stupid failure modes so your team spends its energy on the actual problem.</p>
+      <p>Here are five practices that survive contact with a real weekend clock.</p>
+
+      <h2 id="vertical-slice">1. Lock a Single Vertical Slice Before Touching Anything Else</h2>
+      <p>Teams naturally split work into horizontal layers. One person builds the database tables. Someone else designs six screens in Figma. A third writes backend routes for user profiles, notifications, and billing placeholders. By hour twelve, everyone looks busy and nothing connects.</p>
+      <p>A vertical slice flips that order. You pick the single core action that proves your idea works, then wire that one path from user click to database or API response and back to the screen. If you are building a transit delay checker, the vertical slice is typing two stop names and seeing one real predicted delay. Everything else waits.</p>
+      <p>Engineers like Jimmy Bogard popularized <a href="https://www.jimmybogard.com/vertical-slice-architecture/" target="_blank" rel="noopener">vertical slice architecture</a> in production software for a reason that becomes doubly obvious during short sprints: isolated, end-to-end features are easy to verify and painless to delete when plans shift. Once one slice runs cleanly in a browser, your team owns a working product. Every extra hour becomes a clear upgrade.</p>
+      <p>If you want the hour-by-hour mechanics of cutting scope aggressively, read our guide on <a href="/blog/scope-a-24-hour-hackathon-mvp/">how to scope a 24-hour hackathon MVP</a>.</p>
+
+      <h2 id="data-contract">2. Agree on the Data Contract in Plain Text First</h2>
+      <p>Half of all late-night merge disasters start with an unwritten assumption. The backend route returns <code>estimated_minutes</code> as a string. The frontend expects <code>etaMinutes</code> as a number. Add fatigue, a flaky Wi-Fi drop, and three open terminal tabs, and suddenly two people burn forty-five minutes chasing a phantom bug.</p>
+      <p>Before splitting up to code, open one shared Markdown file or pinned message and write down three exact things:</p>
+      <ul>
+        <li>Endpoint paths and HTTP methods (for example, <code>POST /api/check-route</code>).</li>
+        <li>One literal JSON request body and one literal JSON response body, field names spelled character for character.</li>
+        <li>What the app returns when an external dependency fails or times out.</li>
+      </ul>
+      <p>Five minutes of typing removes hours of guessing. Even better, your frontend builder can mock that exact JSON payload locally while the backend route is still being written, then swap in the real URL in thirty seconds once both sides are ready.</p>
+
+      <h2 id="deploy-early">3. Deploy a Boring Skeleton Early and Freeze Features Before the End</h2>
+      <p>Every organizer who has watched submission portals knows the panic spike during the final two hours. Environment variables go missing in production. CORS headers pass on localhost and fail on the deployed domain. A video upload stalls at 94 percent because venue bandwidth dropped (a risk <a href="https://info.devpost.com/blog/6-tips-for-making-a-hackathon-demo-video" target="_blank" rel="noopener">Devpost’s demo video guide</a> flags explicitly).</p>
+      <p>Treat deployment as step two, right after creating the repository. Push a blank page and one health-check endpoint to your host within the first ninety minutes. Configure your environment variables in the dashboard immediately. Every time a teammate finishes a slice, verify the deployed URL behaves the same way your laptop does.</p>
+      <p>Then set a hard feature freeze at least two to three hours before submission. Write the exact clock time on paper and tape it beside the laptop. After that minute, nobody adds a new dependency, refactors a working helper, or rewrites CSS animations. The final window belongs to testing edge cases, cleaning up seed data, writing a clear README, recording a backup screen capture, and rehearsing your explanation.</p>
+      <p>To keep setup friction close to zero, pick tools you already debug comfortably. Our breakdown of the <a href="/blog/best-hackathon-tech-stack/">best hackathon tech stack for speed</a> walks through where managed services beat custom plumbing.</p>
+
+      <h2 id="safety-net">4. Keep a Recovery Safety Net Next to Every External Dependency</h2>
+      <p>Modern student projects often lean on public APIs, cloud databases, or hosted language models. They make ambitious demos possible in a single weekend. They also introduce points of failure outside your laptop. Rate limits trigger right when twenty teams hit the same sponsor endpoint during judging prep. Venue networks choke on large uploads.</p>
+      <p>Build a clean fallback toggle during hour twelve while you are still clear-headed. Cache two or three real API responses locally as JSON files. Pre-load realistic sample accounts and inputs into your database so nobody wastes thirty seconds typing an email address during a presentation. Keep a sharp, unedited screen recording of the working flow saved locally on disk.</p>
+      <p>None of this means faking a product. Be transparent if you have to switch to a cached recording because the Wi-Fi died. Reviewers generally respect honesty and preparation far more than watching someone refresh a broken spinner in silence for two awkward minutes.</p>
+
+      <h2 id="tired-reader">5. Optimize the Repo and Submission for a Tired Reader</h2>
+      <p>By the time someone evaluates your project, they may have scanned fifteen other repositories or watched a dozen short demos back to back. Fatigue rewards clarity.</p>
+      <p>A clean project README takes twenty minutes and saves your work from looking half-finished:</p>
+      <ul>
+        <li>One plain sentence explaining what the project does and who hits the problem.</li>
+        <li>A screenshot or short GIF right near the top.</li>
+        <li>Exact local setup commands, checked in a fresh terminal tab so you know no hidden step is missing.</li>
+        <li>An honest note listing what actually works today and what remains rough or mocked.</li>
+      </ul>
+      <p>If you are submitting through a portal, check repository visibility twice. Private GitHub links silently disqualify otherwise great builds every single weekend. Submit your draft entry early, verify every URL in an incognito window, and then update details before the cutoff if needed.</p>
+
+      <h2 id="at-a-glance">The Five Practices at a Glance</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Practice</th><th scope="col">What fails without it</th><th scope="col">Time cost upfront</th><th scope="col">Time saved late</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">One vertical slice first</th><td>Six pretty screens that share zero real state</td><td>15 minutes</td><td>3 to 5 hours</td></tr>
+            <tr><th scope="row">Written JSON contract</th><td>Silent key mismatches and stalled integration</td><td>5 minutes</td><td>45 to 90 minutes</td></tr>
+            <tr><th scope="row">First-90-minute deploy</th><td>Production build and CORS crashes at hour 23</td><td>20 minutes</td><td>1 to 2 hours</td></tr>
+            <tr><th scope="row">Cached API fallback</th><td>Dead spinner during judging on congested Wi-Fi</td><td>15 minutes</td><td>Saves the demo</td></tr>
+            <tr><th scope="row">Early draft submission</th><td>Broken private links or stalled video uploads</td><td>15 minutes</td><td>Eliminates DQ risk</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="sleep">What Sleep Actually Does to Debugging</h2>
+      <p>Student teams love wearing sleeplessness like a badge, yet a brain running on twenty-six hours without rest writes bugs faster than it removes them. Past hour eighteen, three tired engineers staring at a React state loop often miss a single missing <code>await</code> for forty minutes.</p>
+      <p>Rotating two- or three-hour naps works far better when your team has three or four people. One person sleeps while the others push cleanly scoped commits, leaving a short handoff note in Discord or Slack before crashing. A rested pair of eyes at 7 AM spots in three minutes what an exhausted room fought since 3 AM.</p>
+      <p>Good team division makes that rotation painless. Read <a href="/blog/form-a-hackathon-team/">how to form a hackathon team</a> if you want a practical way to assign ownership before writing line one. When it comes time to show the finished build, our guide on <a href="/blog/pitch-a-hackathon-project/">how to pitch a hackathon project</a> breaks down how to turn a working slice into a tight three-minute demo.</p>
+
+      <section class="faq-block" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Frequently Asked Questions</h2>
+        <h3>What are the most important hackathon best practices for beginners?</h3>
+        <p>Start with one small problem you can state in one sentence, wire a single working user flow end to end before polishing visuals, deploy early so you avoid last-hour environment surprises, and record a backup demo video at least an hour before submission closes.</p>
+        <h3>Should students prepare boilerplate code before a hackathon starts?</h3>
+        <p>Check the specific event rules first. Most events forbid reusing pre-built project features, while encouraging you to practice with your tools, check editor setups, and know your preferred frameworks ahead of time. When rules require starting from a blank repo, follow them strictly.</p>
+        <h3>When should a team stop coding during a 24-hour hackathon?</h3>
+        <p>A hard feature freeze two to three hours before the submission deadline gives you room to fix regressions, test the deployed URL, clean up sample data, write a readable README, and rehearse the pitch.</p>
+        <h3>How can student teams avoid Git merge conflicts during a sprint?</h3>
+        <p>Assign each person ownership of distinct folders or feature slices, agree on data formats early, commit small changes frequently, and pull from main before opening any new branch.</p>
+      </section>
+    </div>
+
+    <aside class="article-cta cut has-field" aria-label="About HackRow">
+      <p class="cta-title">HackRow</p>
+      <p>HackRow is a hackathon club run by students and open to students, in school or college.</p>
+      <div class="article-cta-actions">
+        <a class="btn btn--green" href="/register/">Get notified</a>
+        <a class="btn btn--ink" href="/hackathon/">The first hackathon</a>
+      </div>
+    </aside>
+  </article>
+
+  <section class="related wrap" aria-labelledby="more-title">
+    <h2 id="more-title">More from the blog</h2>
+    <div class="blog-grid">
+      <a class="post-card bracket-panel" href="/blog/scope-a-24-hour-hackathon-mvp/">
+        <div class="panel-in">
+          <p class="post-cat">Scoping &amp; MVP</p>
+          <h3>How to Scope a 24-Hour Hackathon MVP You Will Actually Finish</h3>
+          <p class="post-excerpt">A practical scoping guide and hour-by-hour 24-hour hackathon timeline that teaches student teams what to cut, what to keep, and how to ship a finished MVP.</p>
+          <span class="post-more">Read the post</span>
+        </div>
+      </a>
+      <a class="post-card bracket-panel" href="/blog/pitch-a-hackathon-project/">
+        <div class="panel-in">
+          <p class="post-cat">Demo &amp; pitching</p>
+          <h3>How to Pitch a Hackathon Project in 3 Minutes Without Losing the Room</h3>
+          <p class="post-excerpt">A concrete 180-second hackathon pitch structure, live demo safety checklist, and Q&amp;A habits to explain what you built clearly under strict time limits.</p>
+          <span class="post-more">Read the post</span>
+        </div>
+      </a>
+      <a class="post-card bracket-panel" href="/blog/best-hackathon-tech-stack/">
+        <div class="panel-in">
+          <p class="post-cat">Engineering &amp; stack</p>
+          <h3>Choosing the Best Hackathon Tech Stack for Speed and Stability</h3>
+          <p class="post-excerpt">Pick the best tech stack for hackathons by debugging speed, managed defaults, project shape, and deployment reliability under tight clocks.</p>
+          <span class="post-more">Read the post</span>
+        </div>
+      </a>
+    </div>
+  </section>
+</main>
+
+<!--include:footer-->
+</body>
+</html>

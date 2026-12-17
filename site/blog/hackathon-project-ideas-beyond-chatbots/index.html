@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hackathon Project Ideas Beyond Chatbots | HackRow</title>
+  <meta name="description" content="A guide to finding strong hackathon project ideas for students, plus 12 scoped build blueprints across beginner, web, data, and tooling tracks.">
+  <meta name="author" content="Raanesh">
+  <meta property="article:published_time" content="2026-12-15">
+  <meta property="article:author" content="Raanesh">
+  <meta property="article:section" content="Project ideas">
+  <!--include:theme-script-->
+  <script type="module" src="/src/js/blog-post.js"></script>
+</head>
+<body data-page="blog">
+<!--include:header page=blog-->
+<!--include:drawer-->
+
+<main id="main" class="blog-page">
+  <article class="blog-article wrap" data-section data-title="Project ideas beyond chatbots">
+    <a class="blog-back" href="/blog/">All posts</a>
+    <header class="article-head">
+      <p class="page-tag">Project ideas</p>
+      <h1>Hackathon Project Ideas Beyond Chatbots: Finding Problems Worth Building</h1>
+      <p class="post-meta">By Raanesh · <time datetime="2026-12-15">December 15, 2026</time> · 8 min read</p>
+      <p class="article-lead">A guide to finding strong hackathon project ideas for students, plus 12 scoped build blueprints across beginner, web, data, and tooling tracks.</p>
+    </header>
+
+    <nav class="toc" aria-label="In this post">
+      <p class="toc-title">In this post</p>
+      <ol>
+        <li><a href="#friction">Start with friction you can point at</a></li>
+        <li><a href="#language-models">Where language models help and where they hurt</a></li>
+        <li><a href="#twelve-ideas">12 finishable hackathon project ideas (with the hard part named)</a></li>
+        <li><a href="#stack-by-track">Fastest stack by idea track</a></li>
+        <li><a href="#stress-test">A 10-minute stress test before you commit</a></li>
+        <li><a href="#faq">Frequently asked questions</a></li>
+      </ol>
+    </nav>
+
+    <div class="prose">
+      <p>Scroll through recent submissions on any major competition portal and a familiar blur sets in. Study buddy chatbot. Legal PDF chatbot. Mental health journal chatbot. Recipe generator chatbot. Same dark gradient background, same floating text box, same three-line prompt wrapper wired to a hosted model API.</p>
+      <p>If you are hunting for hackathon project ideas for students right now, the fastest way to stand out is to walk past the chat box completely. Reviewers sit through dozens of nearly identical text interfaces in a single afternoon. Projects that solve one small, verifiable annoyance with visible input, deterministic logic, and clear output wake a tired room up inside ten seconds.</p>
+
+      <h2 id="friction">Start With Friction You Can Point At</h2>
+      <p>Good ideas rarely appear during a blank-page brainstorming circle where everyone yells broad nouns like “healthcare” or “sustainability.” Broad nouns push you toward vague platforms nobody can finish over a weekend.</p>
+      <p>Look instead for narrow tasks where you already watched somebody swear at a spreadsheet, a PDF, a browser tab, or a campus notice board:</p>
+      <ol>
+        <li><strong>Format translation:</strong> Messy inputs entering one system that another system refuses to read (handwritten notices, inconsistent CSV exports, chaotic PDF exam schedules).</li>
+        <li><strong>Silent mistakes:</strong> Errors people only catch after sending an email, deploying a page, or double-booking a room.</li>
+        <li><strong>Comparison fatigue:</strong> Decisions spread across six tabs with mismatched units, dates, or hidden rules.</li>
+        <li><strong>Verification:</strong> Claims, citations, links, or accessibility contrast numbers that software can check objectively.</li>
+      </ol>
+      <p>Notice the pattern. Every strong weekend project has a clear pass or fail condition. You know instantly whether the output is right.</p>
+
+      <h2 id="language-models">Where Language Models Help and Where They Hurt</h2>
+      <p>AI APIs belong in a hackathon build when the input is genuinely messy and unstructured, such as pulling line items out of crumpled receipts, classifying open-ended feedback, or summarizing raw logs before deterministic code checks the result.</p>
+      <p>Skip calling a model when plain code handles the job faster and with zero hallucination. Calculating bus arrival overlaps, validating CSS color contrast, checking broken links inside a repository, or parsing clean CSV columns should run deterministically every single time. Calling an LLM for arithmetic burns latency, risks random demo failures, and signals shallow technical judgment.</p>
+
+      <h2 id="twelve-ideas">12 Finishable Hackathon Project Ideas (With the Hard Part Named)</h2>
+      <p>Each blueprint below fits inside a realistic weekend when trimmed down using the method in <a href="/blog/scope-a-24-hour-hackathon-mvp/">how to scope a 24-hour hackathon MVP</a>. Notice the “Hard part” line under each one: naming the hardest technical step before coding stops surprises at hour twelve.</p>
+
+      <h3>Beginner-Friendly Builds (Strong First-Weekend Scope)</h3>
+      <ol>
+        <li><strong>Exam Timetable Clash Detector:</strong> Upload a college or school timetable PDF or CSV, parse room and time slots, flag overlaps, and export a clean <code>.ics</code> calendar file.<br><strong>Hard part:</strong> Handling merged table cells and inconsistent time formats (<code>2:00 PM</code> vs <code>14:00</code>).</li>
+        <li><strong>Notice Board Digest Filter:</strong> Scrape or ingest campus announcements and route each line into clean calendar reminders, deadline lists, and department tags using simple keyword plus date extraction.<br><strong>Hard part:</strong> Resolving relative dates like “next Tuesday” or “submitted by Friday evening.”</li>
+        <li><strong>README Linter for Student Repos:</strong> Paste a GitHub URL and score whether a repository includes working setup commands, license info, working image links, and clear dependency notes, outputting copy-ready fixes.<br><strong>Hard part:</strong> Distinguishing broken internal links from intentional code snippets and badges.</li>
+        <li><strong>Mess and Canteen Split Calculator:</strong> Snap a group bill or enter shared items, assign uneven portions across friends, round cleanly to the nearest rupee, and generate ready-to-paste settlement lines showing the fewest transfers.<br><strong>Hard part:</strong> Minimizing total pairwise transfers cleanly while showing rounding remainders transparently.</li>
+      </ol>
+
+      <h3>Intermediate Web &amp; Data Projects</h3>
+      <ol start="5">
+        <li><strong>Public Transit Delay Pattern Map:</strong> Combine open transit schedules or crowdsourced delay timestamps to highlight which specific stops drift behind schedule most often by hour of day.<br><strong>Hard part:</strong> Normalizing dirty timestamps and building clear empty states when a stop has sparse records.</li>
+        <li><strong>Color-Blind &amp; Low-Light Poster Checker:</strong> Upload an event poster or slide image, simulate deuteranopia, protanopia, and projector glare washes, and highlight exact text regions that fall below readable contrast ratios.<br><strong>Hard part:</strong> Sampling actual foreground-to-background pixels reliably around stylized fonts.</li>
+        <li><strong>Scholarship Eligibility Rule Engine:</strong> Turn dense PDF eligibility rules into a structured JSON questionnaire that filters schemes cleanly and shows which exact clause disqualified a student.<br><strong>Hard part:</strong> Modeling nested boolean rules accurately and linking every result back to its source sentence.</li>
+        <li><strong>Audio Lecture Chapterizer:</strong> Take a recorded class lecture, detect natural silence gaps and topic shifts, and output clickable timestamp chapters alongside search across spoken keywords.<br><strong>Hard part:</strong> Keeping transcription fast enough on free compute tiers for a live demo file.</li>
+      </ol>
+
+      <h3>Tooling, Systems &amp; Applied AI Builds</h3>
+      <ol start="9">
+        <li><strong>Local API Rate-Limit Replay Proxy:</strong> Wrap any external API during development so student teams can record live responses once, replay them offline deterministically, and inject artificial latency or 429 errors to test UI recovery.<br><strong>Hard part:</strong> Preserving headers, streaming chunks, and HTTP status semantics accurately across retries.</li>
+        <li><strong>Diff Explainer for Pull Requests:</strong> Read a raw Git diff, pair modified functions with the tests that cover them (or flag changed lines with zero test coverage), and display risk highlights side by side.<br><strong>Hard part:</strong> Mapping changed line ranges reliably back to AST function boundaries across multiple languages.</li>
+        <li><strong>Invoice &amp; Receipt Tax Anomaly Spotter:</strong> Extract structured line items from photographed receipts via OCR or a vision model, then run strict arithmetic checks for duplicate charges, wrong subtotal sums, or mismatched tax rates.<br><strong>Hard part:</strong> Separating OCR reading errors from real billing mistakes so false alarms stay rare.</li>
+        <li><strong>Zero-Config Screen Reader Tab Checker:</strong> Crawl a submitted web URL headlessly, trace actual keyboard Tab focus order, catch focus traps and missing accessible names, and render a numbered overlay showing where keyboard users get stuck.<br><strong>Hard part:</strong> Handling dynamic client-side modals and Single Page App route transitions reliably.</li>
+      </ol>
+
+      <h2 id="stack-by-track">Fastest Stack by Idea Track</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Idea track</th><th scope="col">Typical first failure mode</th><th scope="col">Fastest stack match</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">PDF / Form Utilities</th><td>Dirty source parsing eats 8 hours</td><td>Python + FastAPI + minimal React UI</td></tr>
+            <tr><th scope="row">Map / Civic Data</th><td>Empty datasets or slow map tiles</td><td>Vite + Leaflet + cached JSON snapshots</td></tr>
+            <tr><th scope="row">Developer Tooling</th><td>Overbuilding UI around a CLI core</td><td>Node or Python CLI + single clean report view</td></tr>
+            <tr><th scope="row">Applied AI / Vision</th><td>Unpredictable latency or API timeouts</td><td>FastAPI proxy + recorded local fallback JSON</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>For more guidance on pairing those tools reliably, read <a href="/blog/best-hackathon-tech-stack/">best hackathon tech stack for speed</a>.</p>
+
+      <h2 id="stress-test">A 10-Minute Stress Test Before You Commit</h2>
+      <p>Once three ideas sit on your notepad, pass each one through four fast filters:</p>
+      <ul>
+        <li><strong>Can we see a real result in one click?</strong> If understanding the app requires a five-minute backstory, shrink it.</li>
+        <li><strong>Can we test it on real messy data before hour six?</strong> Synthetic fake arrays hide bugs until demo time.</li>
+        <li><strong>Does it still make sense if an external AI call fails?</strong> Adding deterministic logic or cached fallback data protects you cleanly.</li>
+        <li><strong>Will we still want to put the repo on our resume in six months?</strong> Projects tied to real problems age well.</li>
+      </ul>
+      <p>National competitions like <a href="https://www.sih.gov.in/sih2026PS" target="_blank" rel="noopener">Smart India Hackathon</a> explicitly publish grounded problem statements around transport, civic logistics, education, and accessibility because real operational constraints produce sharper engineering than open-ended hype. Even at open weekend events with zero assigned prompts, borrowing that same grounded lens separates builders from copycats.</p>
+      <p>Pair your final concept with the discipline in <a href="/blog/top-5-hackathon-practices/">top 5 hackathon practices</a>, then study <a href="/blog/pitch-a-hackathon-project/">how to pitch a hackathon project</a> so your demo proves the idea in its first twenty seconds.</p>
+
+      <section class="faq-block" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Frequently Asked Questions</h2>
+        <h3>Are AI hackathon project ideas still worth building?</h3>
+        <p>Yes, when a model solves a genuinely messy input problem such as OCR cleanup, unstructured log extraction, or audio transcription. Pairing model output with deterministic verification rules creates far stronger projects than wrapping a prompt inside a blank chat window.</p>
+        <h3>What makes a strong beginner hackathon project?</h3>
+        <p>Pick a single input-to-output transformation using data you understand personally, like campus schedules, study notes, expense splits, or repository checks. Small scope frees you to finish, deploy, and explain every line of code clearly.</p>
+        <h3>How do I know if a hackathon idea is too big for one weekend?</h3>
+        <p>Try drawing the entire user flow in four boxes. If you need user accounts, background workers, multi-role permissions, and custom training pipelines just to demonstrate the main point, cut scope until only the core proof remains.</p>
+        <h3>Can we build a hackathon project based on an existing problem statement?</h3>
+        <p>Yes. Check event guidelines on originality and data sourcing, cite public datasets honestly, and build all submitted code during the event window.</p>
+      </section>
+    </div>
+
+    <aside class="article-cta cut has-field" aria-label="About HackRow">
+      <p class="cta-title">HackRow</p>
+      <p>HackRow is a hackathon club run by students and open to students, in school or college.</p>
+      <div class="article-cta-actions">
+        <a class="btn btn--green" href="/register/">Get notified</a>
+        <a class="btn btn--ink" href="/hackathon/">The first hackathon</a>
+      </div>
+    </aside>
+  </article>
+
+  <section class="related wrap" aria-labelledby="more-title">
+    <h2 id="more-title">More from the blog</h2>
+    <div class="blog-grid">
+      <a class="post-card bracket-panel" href="/blog/scope-a-24-hour-hackathon-mvp/">
+        <div class="panel-in">
+          <p class="post-cat">Scoping &amp; MVP</p>
+          <h3>How to Scope a 24-Hour Hackathon MVP You Will Actually Finish</h3>
+          <p class="post-excerpt">A practical scoping guide and hour-by-hour 24-hour hackathon timeline that teaches student teams what to cut, what to keep, and how to ship a finished MVP.</p>
+          <span class="post-more">Read the post</span>
+        </div>
+      </a>
+      <a class="post-card bracket-panel" href="/blog/best-hackathon-tech-stack/">
+        <div class="panel-in">
+          <p class="post-cat">Engineering &amp; stack</p>
+          <h3>Choosing the Best Hackathon Tech Stack for Speed and Stability</h3>
+          <p class="post-excerpt">Pick the best tech stack for hackathons by debugging speed, managed defaults, project shape, and deployment reliability under tight clocks.</p>
+          <span class="post-more">Read the post</span>
+        </div>
+      </a>
+      <a class="post-card bracket-panel" href="/blog/pitch-a-hackathon-project/">
+        <div class="panel-in">
+          <p class="post-cat">Demo &amp; pitching</p>
+          <h3>How to Pitch a Hackathon Project in 3 Minutes Without Losing the Room</h3>
+          <p class="post-excerpt">A concrete 180-second hackathon pitch structure, live demo safety checklist, and Q&amp;A habits to explain what you built clearly under strict time limits.</p>
+          <span class="post-more">Read the post</span>
+        </div>
+      </a>
+    </div>
+  </section>
+</main>
+
+<!--include:footer-->
+</body>
+</html>
