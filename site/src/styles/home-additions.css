@@ -277,6 +277,24 @@ html:not(.motion) .progress{display:none}
    fixed header and pushed the menu and colour buttons off the screen. Clipped on main, not body: a value on
    body is handed to the viewport, which does not stop the layout widening. */
 main{overflow-x:clip}
+
+/* ---- Team cards: the photo takes most of the card; the name and role stay underneath it.
+   !important because earlier rules size the frame at several breakpoints. ---- */
+@media (min-width: 901px){
+  .hier .hcard .hc-frame,.hier .hcard[data-tier="1"] .hc-frame{width:100%!important}
+}
+@media (min-width: 901px) and (max-height: 820px){
+  .hier .hcard .hc-frame,.hier .hcard[data-tier="1"] .hc-frame{width:84%!important}
+}
+@media (max-width: 900px){
+  .hier .hcard:not([data-tier="1"]) .hc-frame{width:100%!important;max-width:140px}
+  .hier .hcard[data-tier="1"] .hc-frame{width:88px!important}
+  .is-tight .hier .hcard:not([data-tier="1"]) .hc-frame{width:80%!important}
+  .is-tight .hier .hcard[data-tier="1"] .hc-frame{width:72px!important}
+}
+@media (max-width: 600px){
+  .hier .hcard:not([data-tier="1"]) .hc-frame{max-width:120px}
+}
 /* Phones: the team is a plain two-column grid with readable text, the open seat keeps its link */
 @media (max-width: 600px){
   .hier{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
