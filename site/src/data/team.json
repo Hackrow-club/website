@@ -7,15 +7,15 @@
       "people": [
         { "name": "Rishabh", "role": "President", "lead": true },
         { "name": "Manveer", "role": "Vice President" },
-        { "name": "Shubhra", "role": "Vice President" }
+        { "name": "Shubhra", "role": "Vice President", "photo": "/team/shubhra.jpg" }
       ]
     },
     {
       "id": "partnerships-outreach",
       "name": "Partnerships and Outreach",
       "people": [
-        { "name": "Akelesh", "role": "Partnerships" },
-        { "name": "Ishika", "role": "Outreach" }
+        { "name": "Akelesh", "role": "Partnerships", "photo": "/team/akelesh.jpg" },
+        { "name": "Ishika", "role": "Outreach", "photo": "/team/ishika.jpg" }
       ]
     },
     {
@@ -29,25 +29,25 @@
       "id": "programs",
       "name": "Programs",
       "people": [
-        { "name": "Kartik", "role": "Programs" }
+        { "name": "Kartik", "role": "Programs", "photo": "/team/kartik.jpg" }
       ]
     },
     {
       "id": "tech",
       "name": "Technology",
       "people": [
-        { "name": "Parth", "role": "Lead", "lead": true },
-        { "name": "Dwij", "role": "Tech" },
-        { "name": "Shubhra", "role": "Tech" },
-        { "name": "Dheyay", "role": "Tech" }
+        { "name": "Parth", "role": "Lead", "lead": true, "photo": "/team/parth.jpeg" },
+        { "name": "Dwij", "role": "Tech", "photo": "/team/dwij.jpg" },
+        { "name": "Shubhra", "role": "Tech", "photo": "/team/shubhra.jpg" },
+        { "name": "Dheyay", "role": "Tech", "photo": "/team/dheyay.jpg" }
       ]
     },
     {
       "id": "design",
       "name": "Design",
       "people": [
-        { "name": "Namra", "role": "Lead", "lead": true },
-        { "name": "Vamsi", "role": "Design" },
+        { "name": "Namra", "role": "Lead", "lead": true, "photo": "/team/namra.png" },
+        { "name": "Vamsi", "role": "Design", "photo": "/team/vamsi.jpeg" },
         { "name": "Shivaansh", "role": "Design" }
       ]
     },
@@ -55,7 +55,7 @@
       "id": "content-social",
       "name": "Marketing",
       "people": [
-        { "name": "Raanesh", "role": "Content and social" }
+        { "name": "Raanesh", "role": "Content and social", "photo": "/team/raanesh.png" }
       ]
     }
   ]
