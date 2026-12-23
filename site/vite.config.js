@@ -63,7 +63,7 @@ const CLUB_SOCIAL = [
 /** Plain facts for llms.txt. Keep them in step with the About and Hackathon pages when those change. */
 const CLUB_FACTS = [
   'HackRow is a hackathon club run by students. It is open to students in school or college.',
-  'HackRow is new and has not run an event yet. The first hackathon is being planned and will be free to enter. Its date, city and format are to be announced.',
+  'HackRow is new and has not run an event yet. The first hackathon is being planned. Entry: To be announced. Its date, city and format are to be announced.',
   'A Chairman and a Vice Chairman lead the club. The work is shared between six departments: Partnerships and Outreach, Finance, Programs, Technology, Design and Marketing.',
   'Students run every part of the club. HackRow is recruiting team members: students, undergraduates included, who can give 3 or more hours a week.',
 ];
