@@ -52,8 +52,7 @@
       "id": "content-social",
       "name": "Marketing",
       "people": [
-        { "name": "Raanesh", "role": "Content and social", "photo": "/team/raanesh.png" },
-        { "name": "Maddy", "role": "Head of Content" }
+        { "name": "Raanesh", "role": "Content and social", "photo": "/team/raanesh.png" }
       ]
     }
   ]
