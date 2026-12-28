@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>HackRow (hybrid test): a hackathon club run by students</title>
+<link rel="icon" href="public/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&family=Tektur:wght@600..800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBFBF7;--fg:#11261E;--g:#13805A;--mint:#DDF1E6;--a:#F2B33D;--mu:#3A4A43;--ln:#11261e22;--cut:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+:root[data-mode=dark]{--bg:#163329;--fg:#FBFBF7;--mint:#214b3b;--mu:#c9d6cf;--ln:#ffffff29}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}h1,h2,p{margin:0}h2,.big{font-family:Tektur,Onest,sans-serif;font-weight:800;letter-spacing:-.03em;line-height:1.05}h2{font-size:clamp(2.4rem,6vw,5.5rem);margin-bottom:24px}
+.w{width:min(1240px,90%);margin:auto}
+.btn{display:inline-block;background:var(--g);color:#fff;font:600 15px Onest,sans-serif;padding:13px 24px;border:0;clip-path:var(--cut);cursor:pointer}.btn.i{background:var(--fg);color:var(--bg)}
+.journey{height:230svh}.stage{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
+.front,.wash{position:absolute;inset:0}.front{z-index:2}.wash{background:var(--g);clip-path:circle(0% at 73% 51%)}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;height:76px}header img{width:143px}nav{display:flex;gap:28px;font-size:14px}
+.sw{background:none;border:1.5px solid;color:inherit;width:36px;height:36px;border-radius:50%;cursor:pointer}
+h1{position:absolute;top:19svh;left:8%;width:84%}h1 svg{width:100%;overflow:visible}
+.lg{fill:var(--g)}.bar{fill:var(--a);animation:bar .7s .5s both cubic-bezier(.16,1,.3,1)}#ack{animation:wipe .9s 1s both}#ack .k{fill:var(--fg)}#ack .e{fill:var(--g)}
+.hl{animation:l .7s both}.hr{animation:r .7s both}@keyframes l{from{translate:-60px;opacity:0}}@keyframes r{from{translate:60px;opacity:0}}@keyframes bar{from{translate:-380px;opacity:0}}@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.base{position:absolute;bottom:4svh;left:5%;right:5%;display:flex;justify-content:space-between;align-items:end;gap:16px}.base p{max-width:18em;font-size:1.2rem}.base div{display:flex;gap:10px;flex-wrap:wrap;justify-content:end}
+.art{position:absolute;z-index:3;left:50%;top:60%;width:min(55vw,62svh);aspect-ratio:1;translate:-50% -50%;pointer-events:none}.art>*{width:100%;height:100%;display:block}
+.seal,.pass{position:absolute;z-index:4}.seal{left:8%;top:53%;width:130px}.seal svg{animation:spin 18s linear infinite}@keyframes spin{to{rotate:360deg}}
+.pass{right:8%;top:52%;background:var(--mint);padding:20px 26px;clip-path:var(--cut);rotate:8deg;border-top:6px solid var(--a)}.pass b{display:block;font:800 1.5rem Tektur,sans-serif}
+.event{position:absolute;z-index:1;left:6%;top:50%;width:min(46%,600px);translate:0 -50%;color:#fff;opacity:0;visibility:hidden}.event p{font-size:1.2rem;margin-bottom:24px}.event .btn{background:#FBFBF7;color:#11261E}
+.tick{overflow:hidden;background:#11261E;color:#FBFBF7;white-space:nowrap;padding:20px 0;font:800 clamp(1.4rem,3vw,2.6rem) Tektur,sans-serif}.tick span{display:inline-block;animation:mq 30s linear infinite}.tick i{color:var(--a);font-style:normal;margin:0 .6em}@keyframes mq{to{translate:-100%}}
+section.w{padding-block:100px}.split{display:grid;grid-template-columns:1fr 1fr;gap:6%}
+.box{background:var(--mint);padding:26px;clip-path:var(--cut);margin-top:24px}.box p{margin-bottom:16px}
+details{border-bottom:1px solid var(--ln)}summary{font:700 1.2rem Tektur,sans-serif;padding:20px 0;cursor:pointer}details p{padding-bottom:20px;color:var(--mu)}details a{text-decoration:underline}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}.chips button{font:600 14px Onest,sans-serif;border:1.5px solid var(--ln);background:none;color:inherit;padding:8px 14px;cursor:pointer}.chips [aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-bottom:32px}.people article{background:var(--mint);padding:16px;clip-path:var(--cut)}[hidden]{display:none!important}
+.people img,.people em{width:100%;aspect-ratio:1;object-fit:cover;display:grid;place-items:center;font:800 4rem Tektur,sans-serif;font-style:normal;color:#fff;background:var(--g);margin-bottom:10px}.people b{display:block;font:800 1.3rem Tektur,sans-serif}
+.sp{background:#11261E url(public/brand/pattern-ink.svg);color:#FBFBF7;padding:100px 0}.sp .split{background:#11261E;padding:48px;clip-path:var(--cut)}.sp p{margin-bottom:24px}
+footer{overflow:hidden;padding-top:64px}.cols{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px}.cols a{display:block;padding:4px 0}footer>img{display:block;width:min(80%,900px);margin:48px auto -5%}
+@media(max-width:850px){nav,.seal,.pass{display:none}header .btn{margin-left:auto}.split{display:block}.art{top:52%;width:min(90vw,48svh)}.base{flex-direction:column;align-items:center;text-align:center}.event{width:90%;left:5%;top:74%;text-align:center}.event h2{font-size:2.2rem;margin-bottom:8px}.event p{font-size:1rem;margin-bottom:12px}.sp .split{padding:28px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.journey,.stage{height:auto}.stage{overflow:visible}.front{position:relative;height:100svh}.art,.wash{display:none}.event{position:static;opacity:1;visibility:visible;translate:none;width:auto;background:var(--g);padding:60px 5%}}
+</style>
+<style>
+h1{top:15svh;left:2%;width:96%}h1 svg{filter:drop-shadow(0 8px 0 #13805a33)}h1 path,h1 use{transition:translate .3s cubic-bezier(.3,2,.5,1)}h1 .k:hover,h1 .e:hover{translate:0 -10px}h1:hover .hl{translate:-10px}h1:hover .hr{translate:10px}
+.front:before,.front:after{content:'';position:absolute;inset:0;z-index:-1;background:var(--g);opacity:.1;-webkit-mask:url(public/brand/hackrow-icon-mark.svg) 0 0/56px 62px;mask:url(public/brand/hackrow-icon-mark.svg) 0 0/56px 62px}
+.front:after{opacity:1;-webkit-mask-composite:source-in;mask-composite:intersect;-webkit-mask-image:url(public/brand/hackrow-icon-mark.svg),radial-gradient(circle 180px at var(--x,-300px) var(--y,-300px),#000,transparent);mask-image:url(public/brand/hackrow-icon-mark.svg),radial-gradient(circle 180px at var(--x,-300px) var(--y,-300px),#000,transparent);-webkit-mask-size:56px 62px,100% 100%;mask-size:56px 62px,100% 100%}
+.orbit{position:absolute;left:0;top:40%;width:100%;z-index:-1;fill:none;stroke:var(--g);stroke-width:2;stroke-dasharray:14 8;animation:run 2s linear infinite}@keyframes run{to{stroke-dashoffset:-44}}
+.art{top:63%;width:min(58vw,66svh)}.art>*{animation:bob 4s ease-in-out infinite}@keyframes bob{50%{translate:0 -16px;rotate:3deg}}
+.seal{width:190px;left:6%}.pass{right:5%;padding:30px 40px;font-size:1.1rem;box-shadow:inset 0 0 0 2px var(--g);animation:wig 3s ease-in-out infinite}.pass b{font-size:2.2rem}@keyframes wig{50%{rotate:-4deg}}
+h2{font-size:clamp(3.4rem,9vw,9rem);letter-spacing:-.05em;line-height:.95}.event h2{font-size:clamp(3rem,7vw,7rem)}
+section.w{padding-block:150px}.base p{font-size:1.5rem}.btn{font-size:17px;padding:16px 30px;transition:translate .2s,rotate .2s}.btn:hover{translate:0 -5px;rotate:-3deg}
+.tick{font-size:clamp(2.4rem,6vw,5.5rem);padding:28px 0;rotate:-3deg;width:110%;margin-left:-5%;background:var(--g);position:relative}.tick.two{rotate:2deg;background:#11261E;margin-top:-50px}.tick.two span{animation-direction:reverse}
+summary{font-size:1.7rem;padding:28px 0}.box{font-size:1.4rem;padding:40px}
+.rail{display:flex;gap:20px;width:max-content;margin:20px 0 48px}.rail img{width:clamp(200px,26vw,380px);aspect-ratio:4/5;object-fit:cover;clip-path:var(--cut);rotate:-3deg}.rail img:nth-child(even){rotate:4deg;translate:0 30px}
+.people{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.people article{transition:rotate .25s,translate .25s}.people article:hover{rotate:-2deg;translate:0 -10px}.people img{filter:grayscale(1);transition:filter .3s}.people article:hover img{filter:none}
+.sp{padding:160px 0}.sp .btn{background:var(--a);color:#11261E}
+footer>img{width:96%;max-width:none}
+#read{position:fixed;top:0;left:0;height:7px;width:100%;background:var(--a);transform-origin:left;scale:0 1;z-index:9}
+.pop{opacity:0;transform:translateY(70px) rotate(3deg)}.go{transition:opacity .5s,transform .7s cubic-bezier(.2,1.6,.4,1)}
+@media(max-width:850px){.orbit{display:none}.art{top:52%;width:min(96vw,52svh)}h1{top:18svh}.event h2{font-size:2.8rem}section.w{padding-block:90px}}
+</style>
+</head>
+<body id="top">
+<main>
+<div class="journey"><div class="stage">
+<div class="wash"></div>
+<div class="front">
+<header class="w"><a href="#top"><img src="public/brand/hackrow-logo.svg" alt="HackRow" id="logo"></a>
+<nav><a href="#about">About</a><a href="#hack">Hackathon</a><a href="#team">Team</a><a href="/sponsors/">Sponsors</a><a href="/schools/">Schools</a><a href="/blog/">Blog</a></nav>
+<a class="btn" href="/register/">Get notified</a><button class="sw" aria-label="Invert colours">◐</button></header>
+<h1><svg viewBox="0 0 717.19 100" role="img" aria-label="HackRow">
+<path class="lg hl" d="M0 0H36L46 10V90L36 100H0V78H20V22H0Z"/><path class="lg hr" d="M118 0H82L72 10V90L82 100H118V78H98V22H118Z"/><rect class="bar" x="46" y="39" width="26" height="22"/>
+<g id="ack"><g transform="translate(131 0) scale(.952381) translate(-46.25 -67.5)">
+<defs>
+<path id="A" transform="matrix(.001,0,0,-.001,0,0)" d="M8 0 152.4-700H505.6L650 0H443.6L420-140H238L214.4 0ZM259.6-275.6H398.4L351.8-548.4H306.2Z"/>
+<path id="C" transform="matrix(.001,0,0,-.001,0,0)" d="M40-136V-564L176-700H522V-523.6H242V-176.4H532V0H176Z"/>
+<path id="K" transform="matrix(.001,0,0,-.001,0,0)" d="M44 0V-700H238V-439H315.8L433.4-700H645.8L483.8-370 660.8 0H445.6L322.6-271H238V0Z"/>
+<path id="R" transform="matrix(.001,0,0,-.001,0,0)" d="M238-336H428V-548H238ZM622-564V-326.4L536.6-241 657 0H439.2L358.2-184H238V0H44V-700H486Z"/>
+<path id="O" transform="matrix(.001,0,0,-.001,0,0)" d="M40-136V-564L176-700H504L640-564V-136L504 0H176ZM242-532V-168H438V-532Z"/>
+<path id="W" transform="matrix(.001,0,0,-.001,0,0)" d="M116 0 4-700H213.8L277.2-208H298L364-590H488L554-208H574.8L638.2-700H848L736 0H485.8L426-335.2 366.2 0Z"/>
+</defs>
+<use class="k" href="#A" transform="matrix(150,0,0,-150,45,172.5)"/><use class="k" href="#C" transform="matrix(150,0,0,-150,144.9,172.5)"/><use class="k" href="#K" transform="matrix(150,0,0,-150,230.1,172.5)"/>
+<use class="e" href="#R" transform="matrix(150,0,0,-150,330.9,172.5)"/><use class="e" href="#O" transform="matrix(150,0,0,-150,431.1,172.5)"/><use class="e" href="#W" transform="matrix(150,0,0,-150,534.6,172.5)"/>
+</g></g></svg></h1>
+<a class="seal" href="#team" aria-label="Meet the team"><svg viewBox="0 0 140 140"><path id="ring" fill="none" d="M18 70a52 52 0 1 1 104 0a52 52 0 1 1-104 0"/><circle cx="70" cy="70" r="68" fill="#13805A"/><text fill="#fff" font-size="13" font-weight="700"><textPath href="#ring" textLength="322">BY STUDENTS • FOR STUDENTS • </textPath></text><path fill="#fff" transform="translate(46.4 50) scale(.4)" d="M0 0H36L46 10V90L36 100H0V78H20V22H0ZM118 0H82L72 10V90L82 100H118V78H98V22H118ZM46 39H72V61H46Z"/></svg></a>
+<a class="pass" href="#hack">HackRow Club<b>First hackathon</b>Being planned now</a>
+<div class="base"><p>A hackathon club run by students, open to students in school or college.</p><span>Scroll to explore ↓</span><div><a class="btn" href="/register/">Get notified</a><a class="btn i" href="/sponsors/">Sponsor us</a></div></div>
+</div>
+<div class="art" aria-hidden="true"><svg id="chip" viewBox="0 0 200 200"><path stroke="#F2B33D" stroke-width="8" stroke-dasharray="7 9" d="M45 30H155M45 170H155M30 45V155M170 45V155"/><path fill="#13805A" d="M54 34H166V146L146 166H34V54Z"/><path fill="#DDF1E6" transform="translate(64.6 70) scale(.6)" d="M0 0H36L46 10V90L36 100H0V78H20V22H0ZM118 0H82L72 10V90L82 100H118V78H98V22H118Z"/><path fill="#F2B33D" d="M92 93h16v14H92z"/></svg></div>
+<section class="event" id="hack"><h2>Our first hackathon</h2><p>Open to students in school or college. Date, city, format and entry are to be announced.</p><a class="btn" href="/register/">Get notified</a></section>
+</div></div>
+
+<div class="tick" aria-hidden="true"></div>
+
+<section class="w split" id="about">
+<div><h2>First time?</h2><p>Pick a problem with your team, then build a working solution before time runs out.</p><div class="box"><p id="prompt" aria-live="polite">Two classmates have the same free period. Build a way for them to find each other and study together.</p><button class="btn" id="next">Try another prompt</button></div></div>
+<div id="faq"></div>
+</section>
+
+<section class="w" id="team"><h2>Who runs HackRow?</h2><div class="chips"></div><div class="people"></div><p>We are looking for students who can give 3 or more hours a week. <a class="btn" href="/join/">Join the team</a></p></section>
+
+<section class="sp"><div class="w split"><h2>Sponsor the first HackRow hackathon</h2><div><p>We are a new club, so we will tell you plainly what we can offer. Write to hello@hackrow.club.</p><a class="btn" href="/sponsors/">Sponsor us</a></div></div></section>
+</main>
+<footer><div class="w cols"><p>© HackRow 2026</p><div><a href="/about/">About</a><a href="/hackathon/">Hackathon</a><a href="/team/">Team</a><a href="/blog/">Blog</a></div><div><a href="/schools/">Register your school</a><a href="/join/">Join the team</a><a href="/contact/">Contact</a></div><div><a href="https://instagram.com/hackrow.club">Instagram</a><a href="https://linkedin.com/company/hackrow">LinkedIn</a><a href="https://x.com/hackrowclub">X</a><a href="https://youtube.com/@hackrow-club">YouTube</a></div><div><a href="/conduct/">Code of conduct</a><a href="/privacy/">Privacy</a><a href="#top">Back to top</a></div></div><img src="public/brand/hackrow-icon-mark.svg" alt=""></footer>
+<script>
+const $=s=>document.querySelector(s),root=document.documentElement;
+$('.sw').onclick=()=>{const d=root.dataset.mode!=='dark';root.dataset.mode=d?'dark':'';$('#logo').src='public/brand/hackrow-logo'+(d?'-on-ink':'')+'.svg'};
+$('.tick').innerHTML=('<span>'+['Hackathons','Student run','Beginner friendly','School and college'].map(t=>t+'<i>[ - ]</i>').join('').repeat(2)+'</span>').repeat(2);
+$('#faq').innerHTML=[['Who can take part?','Students, in school or college. It can be your first hackathon.'],['Does it cost anything?','We are yet to announce whether it will be free or have an entry fee.'],['When and where is it?','To be announced. <a href="/register/">Leave your email</a> and we will write to you.'],['How can my school take part?','<a href="/schools/">Register your school</a>.'],['Can I help organise it?','Yes, if you can give 3 or more hours a week. <a href="/join/">See how to join</a>.']].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+const team='Rishabh,Chairman,Leadership;Manveer,Vice Chairman,Leadership;Akelesh,Chief Partnerships Officer,Partnerships,jpg;Parth,Chief Technology Officer,Technology,jpeg;Kartik,Chief Financial Officer,Finance,jpg;Namra,Chief Design Officer,Design,png;Tanishka,Chief Programs Officer,Programs;Raanesh,Chief Marketing Officer,Marketing,png;Shubhra,Head of Outreach,Partnerships,jpg;Dwij,Head of Platforms,Technology,jpg;Vamsi,Associate,Design,jpeg;Dheyay,Associate,Technology,jpg;Maddy,Head of Content,Marketing;Could be you,Head of People and Recruitment,People'.split(';').map(x=>x.split(','));
+$('.people').innerHTML=team.map(([n,r,d,x])=>`<article data-d="${d}">${x?`<img loading="lazy" alt="" src="public/team/${n.toLowerCase()}.${x}">`:`<em>${n[0]}</em>`}<b>${n}</b>${r}</article>`).join('');
+for(const d of ['All',...new Set(team.map(t=>t[2]))]){const b=document.createElement('button');b.textContent=d;b.setAttribute('aria-pressed',d==='All');b.onclick=()=>{for(const c of b.parentNode.children)c.setAttribute('aria-pressed',c===b);document.querySelectorAll('.people article').forEach(a=>a.hidden=d!=='All'&&a.dataset.d!==d)};$('.chips').append(b)}
+const prompts=[$('#prompt').textContent,'Your school loses dozens of water bottles each week. Build a lost-and-found that never posts anyone’s phone number.','The canteen queue eats half of lunch break. Show students when to go.','Two clubs need the same room. Build a timetable that spots clashes and suggests a free slot.'];let pi=0;$('#next').onclick=()=>$('#prompt').textContent=prompts[++pi%prompts.length];
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+const art=$('.art'),front=$('.front'),wash=$('.wash'),ev=$('.event'),frames=[];let p=0;
+const clamp=x=>Math.min(1,Math.max(0,x)),src=i=>`test-hybrid-assets/chip/${i}.webp`;
+const draw=()=>{const f=frames[Math.round(p*89)];if(f&&art.firstElementChild!==f)art.replaceChildren(f)};
+const load=i=>{const m=new Image();m.alt='';m.onload=()=>{frames[i]=m;draw();if(!i)for(let j=1;j<90;j++)load(j)};m.src=src(i)};load(0);
+const update=()=>{const tall=innerWidth<=850;p=clamp(scrollY/(innerHeight*1.25));const out=clamp(p/.42),q=clamp((p-.22)/.68),e=clamp((p-.5)/.4);
+front.style.opacity=1-out;front.style.translate=`0 ${-20*out}%`;front.inert=out>.98;
+wash.style.clipPath=`circle(${q*130}% at ${tall?'50% 34%':'73% 51%'})`;
+art.style.transform=`translate(${tall?0:23*q}vw,${(tall?-26:-9)*q}svh) scale(${1+Math.sin(p*Math.PI)*(tall?.1:.35)-(tall?.2:0)*q})`;
+ev.style.opacity=e;ev.style.visibility=e?'visible':'hidden';draw()};
+addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update()}
+</script>
+<div id="read"></div>
+<script>
+(()=>{
+$('.front').insertAdjacentHTML('beforeend','<svg class="orbit" viewBox="0 0 1100 350" aria-hidden="true"><path d="M490 135H307l-55 55H108l-40 40H0M490 165H320l-70 70H90M610 215h183l55-55h144l40-40h68M610 185h170l70-70h160"/></svg>');
+const rail=document.createElement('div');rail.className='rail';rail.setAttribute('aria-hidden','true');
+rail.innerHTML=team.filter(t=>t[3]).map(([n,,,x])=>`<img alt="" src="public/team/${n.toLowerCase()}.${x}">`).join('');
+$('#team h2').after(rail);
+const t=$('.tick'),t2=t.cloneNode(true);t2.classList.add('two');t.after(t2);
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const front=$('.front');front.onpointermove=e=>{const r=front.getBoundingClientRect();front.style.setProperty('--x',e.clientX-r.left+'px');front.style.setProperty('--y',e.clientY-r.top+'px')};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go');e.target.classList.remove('pop');io.unobserve(e.target);setTimeout(()=>e.target.classList.remove('go'),800)}}));
+document.querySelectorAll('section.w h2,.sp h2,.box,details,.people article').forEach(el=>{el.classList.add('pop');io.observe(el)});
+const move=()=>{$('#read').style.scale=scrollY/(root.scrollHeight-innerHeight)+' 1';
+const r=rail.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight-r.top)/(innerHeight+r.height)));
+rail.style.translate=-p*Math.max(0,rail.scrollWidth-rail.parentElement.clientWidth)+'px';
+const s=$('.seal');s.style.rotate=scrollY*.3+'deg'};
+addEventListener('scroll',move,{passive:true});move();
+})();
+</script>
+</body>
+</html>
