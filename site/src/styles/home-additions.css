@@ -307,3 +307,10 @@ main{overflow-x:clip}
   .hier .hcard[data-tier="1"] .hc-frame{width:64px}
   .hier .hcard.is-open a{display:inline-block;margin-top:2px;font-size:12.5px}
 }
+/* ---- 20. First time?: a practice problem you can swap ---- */
+.first{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center;gap:var(--s16);padding:var(--s16) var(--inset-r) var(--s24) var(--inset-l)}
+.first-copy h2{font-size:clamp(40px,5vw,64px)}
+.first-copy p{max-width:40ch;margin-top:var(--s4);color:var(--muted);font-size:18px}
+.first-box{--c:24px;display:grid;justify-items:start;align-content:space-between;gap:var(--s6);min-height:300px;padding:var(--s12);background:var(--hr-mint);color:var(--hr-ink)}
+.first-prompt{max-width:30ch;font:700 clamp(20px,2vw,28px)/1.35 var(--hr-font-head)}
+@media (max-width: 900px){.first{grid-template-columns:minmax(0,1fr);gap:var(--s8);padding-top:var(--s12);padding-bottom:var(--s16)}.first-box{min-height:320px;padding:var(--s8) var(--s6)}}

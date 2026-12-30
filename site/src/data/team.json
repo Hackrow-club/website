@@ -13,15 +13,15 @@
       "id": "partnerships-outreach",
       "name": "Partnerships and Outreach",
       "people": [
-        { "name": "Akelesh", "role": "Partnerships", "photo": "/team/akelesh.jpg" },
-        { "name": "Shubhra", "role": "Head of Outreach", "photo": "/team/shubhra.jpg" }
+        { "name": "Akelesh", "role": "Partnerships", "photo": "/team/small/akelesh.webp" },
+        { "name": "Shubhra", "role": "Head of Outreach", "photo": "/team/small/shubhra.webp" }
       ]
     },
     {
       "id": "finance-fundraising",
       "name": "Finance",
       "people": [
-        { "name": "Kartik", "role": "Finance", "photo": "/team/kartik.jpg" }
+        { "name": "Kartik", "role": "Finance", "photo": "/team/small/kartik.webp" }
       ]
     },
     {
@@ -35,24 +35,24 @@
       "id": "tech",
       "name": "Technology",
       "people": [
-        { "name": "Parth", "role": "Lead", "lead": true, "photo": "/team/parth.jpeg" },
-        { "name": "Dwij", "role": "Tech", "photo": "/team/dwij.jpg" },
-        { "name": "Dheyay", "role": "Tech", "photo": "/team/dheyay.jpg" }
+        { "name": "Parth", "role": "Lead", "lead": true, "photo": "/team/small/parth.webp" },
+        { "name": "Dwij", "role": "Tech", "photo": "/team/small/dwij.webp" },
+        { "name": "Dheyay", "role": "Tech", "photo": "/team/small/dheyay.webp" }
       ]
     },
     {
       "id": "design",
       "name": "Design",
       "people": [
-        { "name": "Namra", "role": "Lead", "lead": true, "photo": "/team/namra.png" },
-        { "name": "Vamsi", "role": "Design", "photo": "/team/vamsi.jpeg" }
+        { "name": "Namra", "role": "Lead", "lead": true, "photo": "/team/small/namra.webp" },
+        { "name": "Vamsi", "role": "Design", "photo": "/team/small/vamsi.webp" }
       ]
     },
     {
       "id": "content-social",
       "name": "Marketing",
       "people": [
-        { "name": "Raanesh", "role": "Content and social", "photo": "/team/raanesh.png" }
+        { "name": "Raanesh", "role": "Content and social", "photo": "/team/small/raanesh.webp" }
       ]
     }
   ]

@@ -2,7 +2,7 @@
 // 1. the field of small H marks fades in from the centre
 // 2. a light runs along the middle row and stops on the centre mark
 // 3. the centre mark becomes a drawing: guides, outlines, handles
-// 4. the amber bar streaks in and locks between the brackets, the H fills
+// 4. the amber bar streaks in and locks in the middle, the chip appears
 // 5. ACKROW slides out, the line and the buttons come in
 import gsap from 'gsap';
 
@@ -10,11 +10,11 @@ const NS = 'http://www.w3.org/2000/svg';
 const q = (s, r = document) => r.querySelector(s);
 const qa = (s, r = document) => [...r.querySelectorAll(s)];
 
-// Construction lines of the H, in the mark's own 118 x 100 units.
-const GUIDE_Y = [0, 22, 39, 61, 78, 100];
-const GUIDE_X = [0, 20, 46, 72, 98, 118];
-const LOGO_W = 717.19; // viewBox width of the full logo
-const H_CENTRE_X = 59; // centre of the H inside it
+// Construction lines of the chip that stands in for the H, in the logo's own units.
+const GUIDE_Y = [-10, 14, 42, 60, 86, 110];
+const GUIDE_X = [-14, 10, 33, 59, 82, 106];
+const LOGO_W = 749.19; // viewBox width of the full logo
+const H_CENTRE_X = 78; // centre of the chip, measured from the left edge of the viewBox
 const LIT_COUNT = 12; // marks the light runs over, last one is the centre
 const LIT_COUNT_PHONE = 6;
 const PHONE_SECONDS = 1.6; // DESIGN-FLOW section 12: on phones the whole intro is this long
@@ -118,7 +118,7 @@ export function initHero({ reduced, onDone }) {
     gsap.set('.fillg', { opacity: 0 });
     gsap.set('.out', { opacity: 0 });
     outlines.forEach((o) => (o.style.strokeDashoffset = o.getTotalLength()));
-    gsap.set('#bar', { attr: { x: 46, width: 26 }, opacity: 0 });
+    gsap.set('#bar', { attr: { x: 33, width: 26 }, opacity: 0 });
     gsap.set('#ackrow', { opacity: 0, x: -40 });
     gsap.set(logo, { x: shiftX() });
     gsap.set(field, { opacity: 0 });
@@ -127,7 +127,7 @@ export function initHero({ reduced, onDone }) {
   function showFinal() {
     gsap.set('.fillg', { opacity: 1 });
     gsap.set('.out, .guide, .hd', { opacity: 0 });
-    gsap.set('#bar', { opacity: 1, attr: { x: 46, width: 26 } });
+    gsap.set('#bar', { opacity: 0, attr: { x: 33, width: 26 } });
     gsap.set('#ackrow', { opacity: 1, x: 0 });
     gsap.set(logo, { x: 0 });
     gsap.set(['.hero .under', '.hero .cue'], { opacity: 1, y: 0 });
@@ -199,13 +199,13 @@ export function initHero({ reduced, onDone }) {
       .fromTo(
         '#bar',
         { attr: { x: -700, width: 600 }, opacity: 1 },
-        { attr: { x: 46, width: 26 }, duration: 0.6, ease: 'expo.out', immediateRender: false },
+        { attr: { x: 33, width: 26 }, duration: 0.6, ease: 'expo.out', immediateRender: false },
         'streak'
       )
       .to('.fillg', { opacity: 1, duration: 0.5, ease: 'power3.out' }, 'streak+=0.45')
-      .to(['.out', '.hd'], { opacity: 0, duration: 0.4 }, 'streak+=0.55')
+      .to(['.out', '.hd', '#bar'], { opacity: 0, duration: 0.4 }, 'streak+=0.55')
       .to('.guide', { opacity: 0, duration: 0.5 }, 'streak+=0.6')
-      .fromTo('#hg', { scale: 1, svgOrigin: '59 50' }, { scale: 1.04, duration: 0.18, yoyo: true, repeat: 1, ease: 'power2.out' }, 'streak+=0.5');
+      .fromTo('#hg', { scale: 1, svgOrigin: '46 50' }, { scale: 1.04, duration: 0.18, yoyo: true, repeat: 1, ease: 'power2.out' }, 'streak+=0.5');
 
     // 5. ACKROW slides out, the logo re-centres, the line and buttons come in
     tl.addLabel('out', 'streak+=0.95')

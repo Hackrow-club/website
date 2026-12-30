@@ -12,7 +12,7 @@ import '../styles/home-additions.css'; // the redesigned boxes, team, questions 
 const root = document.documentElement;
 const canvas = document.getElementById('gl');
 
-// op opacity, sc scale, rx/ry rotation, px/py offset (screens). See h3d.js.
+// op opacity, sc scale, rx/ry rotation, px/py offset (screens). See chip.js.
 const s = { op: 0, sc: 1.1, rx: 0.1, ry: -0.5, px: 0, py: 0 };
 
 // The hero intro never uses the 3D H (it only fades in as you scroll out of the hero),
@@ -29,11 +29,10 @@ async function start3D() {
   started3D = true;
   if (wantsStill()) return root.classList.add('no-3d');
   try {
-    const { createH, webglAvailable } = await import('./h3d.js');
-    if (!webglAvailable()) return root.classList.add('no-3d');
-    createH(canvas, s);
+    const { createChip } = await import('./chip.js');
+    createChip(canvas, s);
   } catch (err) {
-    console.warn('3D H not started:', err);
+    console.warn('chip not started:', err);
     root.classList.add('no-3d');
   }
 }
@@ -66,10 +65,14 @@ if (!reduced) gsap.matchMedia().add({ wide: '(min-width: 701px)', narrow: '(max-
     .to('.hero .stage, .hero .cue', { opacity: 0, y: -48, ease: 'none' }, 0)
     .fromTo(s, { op: 0, sc: 1.1, rx: 0.1, ry: -0.5 }, { op: 1, sc: 1.1, rx: 0.12, ry: -0.2, ease: 'none', immediateRender: false }, 0);
 
+  // The pinned sections share `s`. After a fast flick a section's smoothing could still be catching up and
+  // overwrite the next one (a washed-out chip), so each one jumps to its end the moment it is left.
+  const finish = self => self.getTween()?.progress(1);
+
   // 6.2 statements: one at a time, the H turning behind them and bumping on each line
   const lines = gsap.utils.toArray('.st-line'), steps = gsap.utils.toArray('.st-steps li'), gap = narrow ? 32 : 48;
   const setStep = i => steps.forEach((el, k) => el.classList.toggle('is-on', k === i));
-  const st = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.statements-stage', start: 'top top', end: narrow ? '+=110%' : '+=230%', pin: true, scrub: 1, invalidateOnRefresh: true, onUpdate: ({ progress: p }) => setStep(p < 0.32 ? 0 : p < 0.62 ? 1 : 2) } });
+  const st = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.statements-stage', onLeave: finish, onLeaveBack: finish, start: 'top top', end: narrow ? '+=110%' : '+=230%', pin: true, scrub: 1, invalidateOnRefresh: true, onUpdate: ({ progress: p }) => setStep(p < 0.32 ? 0 : p < 0.62 ? 1 : 2) } });
   // CHANGED 11: the H stays faint behind the statements so the lines read cleanly; on phones it sits lower
   const stOp = 0.18, stBump = 0.3, stPy = narrow ? 0.2 : 0;
   st.to(s, { op: stOp, sc: 0.6, rx: 0.1, ry: -0.2, py: stPy, duration: 0.06, immediateRender: false }, 0);
@@ -103,7 +106,7 @@ if (!reduced) gsap.matchMedia().add({ wide: '(min-width: 701px)', narrow: '(max-
     } else gsap.to(p, { autoAlpha: 0, rotation: -side * tilt * 0.5, duration: 0.3, ease: 'power2.in', overwrite: true });
   });
   let current = -2;
-  const what = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.what-stage', start: 'top top', end: narrow ? '+=190%' : '+=330%', pin: true, scrub: 1, invalidateOnRefresh: true,
+  const what = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.what-stage', onLeave: finish, onLeaveBack: finish, start: 'top top', end: narrow ? '+=190%' : '+=330%', pin: true, scrub: 1, invalidateOnRefresh: true,
     onUpdate: ({ progress: p }) => { const idx = p < 0.015 ? -1 : p < 0.28 ? 0 : p < 0.52 ? 1 : p < 0.76 ? 2 : -1; if (idx !== current) { current = idx; showPair(idx); } } } });
   // CHANGED 11: a little smaller on wide screens so the turning H passes between the boxes, not over them
   // (phones: a little under 1, so the H sits fully below the header with room above "Build")
@@ -212,7 +215,7 @@ if (!reduced) gsap.matchMedia().add({ wide: '(min-width: 701px)', narrow: '(max-
     cards.forEach(c => { c.style.left = '50%'; c.style.top = '50%'; c.style.opacity = '0'; });
     undo.push(() => { cards.forEach(c => { c.style.cssText = ''; c.classList.remove('is-back'); }); hier.style.transform = ''; });
     const onRefresh = () => { measureRing(); settled = false; render(); };
-    const team = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.team-stage', start: 'top top', end: '+=380%', pin: true, scrub: 1, invalidateOnRefresh: true, onRefresh } });
+    const team = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.team-stage', onLeave: finish, onLeaveBack: finish, start: 'top top', end: '+=380%', pin: true, scrub: 1, invalidateOnRefresh: true, onRefresh } });
     team.fromTo('.team-head', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.06, ease: 'power2.out' }, 0);
     team.fromTo(state, { p: 0 }, { p: 1, duration: 1, onUpdate: () => { settled = false; render(); } }, 0);
     // the spiral leans towards the mouse: only while the spiral is still turning
@@ -284,3 +287,16 @@ if (!reduced) {
   /* CHANGED 12: closing band: the two halves rise in once, nothing clipped or scrubbed */
   gsap.fromTo('.closing-copy, .closing-side', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.1, ease: 'power3.out', scrollTrigger: { trigger: '.closing', start: 'top 80%', once: true } });
 }
+
+/* First time?: another practice problem on each press */
+const PROMPTS = [
+  document.getElementById('prompt').textContent,
+  'Your school loses dozens of water bottles each week. Build a lost-and-found that works without posting anyone’s phone number.',
+  'The canteen queue eats up half of lunch break. Show students when to go using only a few taps from people in line.',
+  'Two clubs need the same classroom. Build a timetable that spots clashes and suggests a free slot.',
+  'Your classroom’s projector is hard to read from the back row. Build a slide checker that flags small text and faint colours.',
+];
+let promptAt = 0;
+document.getElementById('prompt-next').addEventListener('click', () => {
+  document.getElementById('prompt').textContent = PROMPTS[++promptAt % PROMPTS.length];
+});
