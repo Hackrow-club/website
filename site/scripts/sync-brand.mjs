@@ -10,6 +10,7 @@ const pub = resolve(here, '../public');
 const out = resolve(pub, 'brand');
 mkdirSync(out, { recursive: true });
 
+copyFileSync(resolve(kit, 'og.png'), resolve(pub, 'og.png'));
 for (const name of ['hackrow-logo', 'hackrow-logo-on-ink', 'hackrow-icon-mark', 'hackrow-icon-mark-white']) {
   copyFileSync(resolve(kit, '01-logo', `${name}.svg`), resolve(out, `${name}.svg`));
 }
