@@ -385,6 +385,8 @@ export default defineConfig(({ mode }) => {
           ...(existsSync(resolve(root, 'admin/index.html')) ? { admin: resolve(root, 'admin/index.html') } : {}),
           // sponsor-deck/ goes to sponsors by link, so it is kept out of PAGES the same way (also noindex).
           sponsorDeck: resolve(root, 'sponsor-deck/index.html'),
+          // tshirt/ goes to T-shirt sponsors by link, handled the same way.
+          tshirt: resolve(root, 'tshirt/index.html'),
           // blog/ and every blog post (blog/<name>/) are in PAGES above, so they are in the sitemap and llms.txt.
           // schools/ is built like every other page (it is in PAGES above).
         },
